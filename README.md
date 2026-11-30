@@ -24,4 +24,4 @@ HTML5, CSS3, Vanilla JavaScript, Bootstrap 5.3, Vite, Fetch API, Browser History
 9. Laravel and Go API Integrations
 10. Testing, Documentation, and Release
 
-See `docs/architecture-review.md` for the initial architecture review and decisions to finalize.
+See `docs/architecture/overview.md` for the initial architecture review and decisions to finalize.
