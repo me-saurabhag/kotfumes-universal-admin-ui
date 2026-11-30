@@ -6,7 +6,8 @@
   "main": "./dist/admin-ui-core.js",
   "module": "./dist/admin-ui-core.js",
   "exports": {
-    ".": "./src/index.js"
+    ".": "./src/index.js",
+    "./styles/core.css": "./styles/core.css"
   },
   "files": [
     "dist",
