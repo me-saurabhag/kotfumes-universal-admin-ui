@@ -1,0 +1,78 @@
+# Universal Admin UI — Architecture Overview
+
+## 1. Product boundary
+
+The repository contains two separate products:
+
+- **Admin UI Core** (`packages/core`): reusable framework capabilities only.
+- **Demo Admin** (`apps/demo-admin`): an example application consuming Core through its public API.
+
+Core must not contain demo pages, application navigation configuration, or business-specific services. Demo Admin must not reach into Core's private source modules; it should use public exports only.
+
+## 2. Runtime responsibility
+
+The frontend owns initialization, routing, component rendering, UI state, layouts, forms, tables, dashboard widgets, authentication UI, API communication, themes, and user interactions.
+
+A backend provides REST APIs, authentication, database operations, business logic, authorization, file storage, and server-side validation. The frontend must not assume Laravel- or Go-specific behavior outside the agreed API contract.
+
+## 3. Technology constraints
+
+HTML5, CSS3, Vanilla JavaScript ES Modules, Bootstrap 5.3, Vite, npm Workspaces, Fetch API, Browser History API, JSON, Vitest, and Playwright.
+
+Do not introduce React, Next.js, Vue, Angular, Lit, Alpine.js, jQuery, Redux, Tailwind CSS, or mandatory TypeScript. Add dependencies only when justified and reviewed.
+
+## 4. Core module boundaries
+
+| Module | Responsibility |
+| --- | --- |
+| core | Initialization, configuration, public API, module lifecycle |
+| components | Registration, rendering, props, lifecycle, safe DOM behavior |
+| router | History navigation, route matching, guards, lazy loading |
+| state | Lightweight observable state and subscriptions |
+| events | Event registration, delegation, custom events, cleanup |
+| api | Fetch wrapper, request options, parsing, errors, cancellation |
+| auth | Session state and configurable authentication integration |
+| theme | Framework-level theme tokens and theme application |
+| storage | Explicitly scoped browser storage helpers |
+| utilities | Small framework-independent helpers |
+
+These are boundaries, not permission to implement every module in the foundation commit. Each module will be implemented in its planned phase.
+
+## 5. Dependency direction
+
+```text
+Demo Admin Application
+        |
+        | imports public API only
+        v
+Admin UI Core
+        |
+        | Fetch API / Browser APIs
+        v
+Backend API (Laravel / Go / other)
+```
+
+Core must not import files from Demo Admin. Backend responses must follow the documented API contract.
+
+## 6. Security and performance constraints
+
+- Prefer safe DOM APIs and text nodes for untrusted content.
+- Avoid untrusted data in `innerHTML`; do not use `eval()` or arbitrary dynamic code execution.
+- Support CSRF integration and secure request credentials.
+- Prefer HttpOnly cookie sessions where appropriate; do not put sensitive auth tokens in localStorage.
+- Treat frontend permissions as presentation only; backend authorization is mandatory.
+- Validate uploads, audit dependencies, cancel obsolete requests, clean up listeners, lazy-load pages, and paginate large datasets server-side.
+
+## 7. Decisions to finalize before engine implementation
+
+The initial specification requires the following public contracts to be finalized and reviewed before their implementation:
+
+1. Core initialization and public API.
+2. Component registration, rendering, update, mount, and destroy lifecycle.
+3. Router registration, navigation, route parameters, guards, and not-found behavior.
+4. State creation, update, subscribe, and unsubscribe API.
+5. API client request options and normalized success/error response handling.
+6. Authentication strategy configuration and session behavior.
+7. Standard API response, validation, pagination, and error contract.
+
+No fundamental architectural decision is changed by this initial folder scaffold.
