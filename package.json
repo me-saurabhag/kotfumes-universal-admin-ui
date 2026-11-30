@@ -9,10 +9,13 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace @universal-admin-ui/demo-admin",
-    "build": "npm run build --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
+    "build:core": "npm run build --workspace @universal-admin-ui/core",
+    "build:demo": "npm run build --workspace @universal-admin-ui/demo-admin",
+    "build": "npm run build:core && npm run build:demo",
+    "test:unit": "vitest run",
+    "test": "npm run test:unit",
     "test:e2e": "playwright test",
-    "check": "npm run build && npm run test"
+    "check": "npm run build && npm run test:unit"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",
