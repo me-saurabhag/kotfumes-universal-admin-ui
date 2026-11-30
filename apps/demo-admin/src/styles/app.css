@@ -1,0 +1,18 @@
+:root {
+  --admin-primary: #044e0b;
+  --admin-dark: #011f04;
+  --admin-accent: #fcce03;
+  --admin-font-family: "Instrument Sans", sans-serif;
+  --admin-font-size: 14px;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--admin-font-family);
+  font-size: var(--admin-font-size);
+}
