@@ -14,10 +14,11 @@ Establish the repository and workspace foundation only. Do not implement the Com
 - [x] Add Demo Admin HTML and JavaScript entry points.
 - [x] Add initial architecture overview.
 - [x] Add changelog and ignore rules.
-- [ ] Generate and commit npm lockfile after dependency installation.
-- [ ] Install dependencies and verify workspace resolution.
+- [ ] Install dependencies and generate/commit the npm lockfile (requires npm registry access).
+- [ ] Verify workspace resolution after dependency installation.
 - [ ] Run Core and Demo production builds.
-- [ ] Add Vitest and Playwright baseline configuration and smoke tests.
+- [x] Add Vitest configuration and a Core public-entry smoke test.
+- [x] Add Playwright configuration and a Demo Admin startup smoke test.
 - [ ] Review and approve public API contracts before Phase 2 implementation.
 
 ## Exit criteria
