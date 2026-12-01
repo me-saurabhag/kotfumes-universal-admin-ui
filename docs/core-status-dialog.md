@@ -9,7 +9,15 @@ import { StatusDialog } from "@universal-admin-ui/core";
 import "@universal-admin-ui/core/styles/status-dialog.css";
 ```
 
-Bootstrap's JavaScript and CSS must be available in the host app. The modal markup must be present once in the page; see `createStatusDialogMarkup()` in the Demo Admin Component Playground for the required data attributes.
+Bootstrap's JavaScript and CSS must be available in the host app. Include the modal markup once in the page. The modal's icon area can contain an image with `data-status-gif` and the five GIF source attributes. The bundled asset paths are:
+
+- `/assets/status-dialog/success.gif`
+- `/assets/status-dialog/failed.gif`
+- `/assets/status-dialog/pending.gif`
+- `/assets/status-dialog/error_yellow.gif`
+- `/assets/status-dialog/location_map.gif`
+
+The five original GIF animations are included in this package under `packages/core/assets/status-dialog/`. Copy them to the host app's public `assets/status-dialog` directory (Vite Demo Admin already serves them from `/assets/status-dialog/`). If a host does not provide the GIF element or its data attributes, StatusDialog falls back to its built-in SVG icon.
 
 ## Methods
 
@@ -30,4 +38,4 @@ StatusDialog.dismiss();
 
 ## Demo
 
-Open `/components` in Demo Admin and use the StatusDialog buttons to preview all five states, callback behavior, and the two-second auto-close example.
+Open `/components` in Demo Admin and use the StatusDialog buttons to preview all five states, their bundled GIF animations, callback behavior, and the two-second auto-close example.
