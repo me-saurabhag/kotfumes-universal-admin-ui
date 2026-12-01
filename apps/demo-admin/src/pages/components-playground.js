@@ -1,4 +1,4 @@
-import { PinInput, DatePicker, StatusDialog } from "@universal-admin-ui/core";
+import { PinInput, DatePicker, StatusDialog, OtpManager } from "@universal-admin-ui/core";
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -7,13 +7,7 @@ function el(tag, className, text) {
   return node;
 }
 
-const componentCards = [
-  {
-    id: "otp-manager", number: "04", title: "OtpManager",
-    description: "OTP entry, verification callback, resend callback और countdown.",
-    checks: ["4–8 digit OTP", "Paste OTP", "Verify loading state", "Resend countdown"],
-  },
-];
+const componentCards = [];
 
 function renderPinInputCard() {
   const card = el("section", "playground-card playground-card--live");
@@ -316,6 +310,144 @@ function createStatusDialogMarkup() {
   return modal;
 }
 
+function createOtpDialogMarkup() {
+  const modal = el("div", "modal fade rai-otp-modal");
+  modal.id = "admin-ui-otp-modal";
+  modal.tabIndex = -1;
+  modal.setAttribute("aria-labelledby", "adminUiOtpTitle");
+  modal.setAttribute("aria-hidden", "true");
+  modal.dataset.defaultTimer = "10";
+  modal.dataset.defaultTopImage = "https://bot.kotfumes.com/assets/app/images/otp_top_graphic.webp";
+
+  const dialog = el("div", "modal-dialog modal-dialog-centered otp-modal-dialog");
+  const content = el("div", "modal-content otp-modal");
+  const close = el("button", "otp-close-btn", "×");
+  close.type = "button";
+  close.dataset.otpClose = "";
+  close.setAttribute("aria-label", "Close verification dialog");
+  close.hidden = true;
+
+  const banner = el("div", "otp-banner");
+  banner.dataset.otpBanner = "";
+  const image = el("img", "otp-graphic");
+  image.dataset.otpTopImage = "";
+  image.alt = "OTP verification";
+  banner.append(image);
+
+  const body = el("div", "modal-body");
+  const header = el("div", "text-center otp-header");
+  const title = el("h4", "otp-title", "Verify OTP");
+  title.id = "adminUiOtpTitle";
+  const subtitle = el("p", "otp-subtext mb-0", "We have sent a 6-digit verification code to");
+  subtitle.dataset.otpSubtitle = "";
+  const mobileRow = el("div", "otp-mobile-row");
+  const mobile = el("strong", "otp-mobile", "+91 98765 43210");
+  mobile.dataset.otpMobile = "";
+  const edit = el("button", "otp-edit-btn", "Edit");
+  edit.type = "button";
+  edit.dataset.otpEdit = "";
+  edit.hidden = true;
+  mobileRow.append(mobile, edit);
+  header.append(title, subtitle, mobileRow);
+
+  const inputs = el("div", "otp-inputs");
+  inputs.dataset.otpInputs = "";
+  inputs.setAttribute("role", "group");
+  inputs.setAttribute("aria-label", "OTP verification code");
+  for (let i = 0; i < 6; i += 1) {
+    const input = el("input", "otp-input");
+    input.type = "text";
+    input.maxLength = 1;
+    input.inputMode = "numeric";
+    input.autocomplete = i === 0 ? "one-time-code" : "off";
+    input.pattern = "[0-9]*";
+    input.placeholder = "•";
+    input.setAttribute("aria-label", `OTP digit ${i + 1}`);
+    input.dataset.otpDigit = "";
+    inputs.append(input);
+  }
+
+  const verify = el("button", "otp-verify-btn");
+  verify.type = "button";
+  verify.dataset.otpVerify = "";
+  verify.disabled = true;
+  const verifyLabel = el("span", "", "Verify OTP");
+  verifyLabel.dataset.otpVerifyLabel = "";
+  verify.append(verifyLabel, el("span", "", "→"));
+
+  const divider = el("div", "otp-divider");
+  const prompt = el("span", "", "Didn't receive the code?");
+  prompt.dataset.otpResendPrompt = "";
+  divider.append(prompt);
+
+  const resendWrap = el("div", "otp-resend-wrapper text-center");
+  const resend = el("button", "otp-resend-btn", "Resend OTP ");
+  resend.type = "button";
+  resend.dataset.otpResend = "";
+  resend.disabled = true;
+  const countdown = el("span", "", "(00:10)");
+  countdown.dataset.otpCountdown = "";
+  resend.append(countdown);
+  resendWrap.append(resend);
+
+  body.append(header, inputs, verify, divider, resendWrap);
+  content.append(close, banner, body);
+  dialog.append(content);
+  modal.append(dialog);
+  return modal;
+}
+
+function renderOtpManagerCard() {
+  const card = el("section", "playground-card playground-card--live");
+  card.id = "otp-manager";
+  const header = el("div", "playground-card__header");
+  const identity = el("div", "playground-card__identity");
+  identity.append(el("span", "playground-card__number", "04"));
+  const heading = el("div");
+  heading.append(
+    el("h2", "playground-card__title", "OtpManager"),
+    el("p", "playground-card__description", "OTP entry, paste, verification/resend callbacks और countdown वाला Bootstrap dialog.")
+  );
+  identity.append(heading);
+  header.append(identity, el("span", "playground-status playground-status--live", "Live component"));
+  card.append(header);
+
+  const demo = el("div", "playground-live-demo");
+  demo.append(el("p", "text-secondary small mb-3", "यह simulated demo है। कोई SMS नहीं भेजा जाएगा और server पर OTP verify नहीं होगा।"));
+  const actions = el("div", "d-flex flex-wrap gap-2");
+  const open = el("button", "btn btn-sm btn-success", "Open OTP Dialog");
+  open.type = "button";
+  const output = el("div", "playground-output mt-3");
+  output.setAttribute("aria-live", "polite");
+  output.textContent = "Demo तैयार है। OTP dialog खोलें।";
+  actions.append(open);
+  demo.append(actions, output);
+  card.append(demo, el("p", "playground-card__note", "Test: कोई भी 6 digits डालकर Verify करें। Resend timer केवल 10 seconds का है। Edit Mobile और Close callbacks भी उपलब्ध हैं।"));
+
+  const manager = new OtpManager({ modalId: "admin-ui-otp-modal", otpLength: 6, timer: 10 });
+  open.addEventListener("click", () => {
+    manager.open({
+      mobile: "+91 98765 43210",
+      timer: 10,
+      isCancellable: true,
+      onVerify: async (otp) => {
+        output.textContent = `Demo verify callback चला। Entered OTP: ${otp}`;
+        await new Promise((resolve) => window.setTimeout(resolve, 650));
+        output.textContent = "Demo verification successful (simulated).";
+        manager.close();
+      },
+      onResend: async () => {
+        await new Promise((resolve) => window.setTimeout(resolve, 350));
+        output.textContent = "Demo resend callback चला। कोई SMS नहीं भेजा गया।";
+      },
+      onEditMobile: () => { output.textContent = "Edit mobile callback चला। यहाँ Host app अपना mobile edit flow खोलेगा।"; },
+      onClose: () => { output.textContent = "OTP dialog बंद हो गया।"; },
+      onError: (message, title) => { output.textContent = `${title}: ${message}`; },
+    });
+  });
+  return card;
+}
+
 function renderPendingCard(component) {
   const card = el("section", "playground-card");
   card.id = component.id;
@@ -368,13 +500,13 @@ export function renderComponentsPlayground(root) {
   }
 
   const grid = el("div", "playground-grid");
-  grid.append(renderPinInputCard(), renderDatePickerCard(), renderStatusDialogCard());
+  grid.append(renderPinInputCard(), renderDatePickerCard(), renderStatusDialogCard(), renderOtpManagerCard());
   for (const component of componentCards) grid.append(renderPendingCard(component));
 
   const footer = el("footer", "playground-footer");
   footer.textContent = "कोई real OTP, PIN verification या backend request नहीं भेजी जाती।";
 
-  page.append(topbar, intro, summary, grid, footer, createStatusDialogMarkup());
+  page.append(topbar, intro, summary, grid, footer, createStatusDialogMarkup(), createOtpDialogMarkup());
   root.replaceChildren(page);
   document.title = "Component Playground — Universal Admin UI";
   return page;
