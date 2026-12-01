@@ -1,8 +1,16 @@
-const svg = {
-  email: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
-  lock: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="11" x="4" y="10" stroke="currentColor" stroke-width="1.8" rx="2"/><path stroke="currentColor" stroke-width="1.8" d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>',
-  eye: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>'
-};
+function spriteIcon(name, className = "uaui-icon", size = 18, spriteUrl = "/assets/svg/icons.svg") {
+  const namespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(namespace, "svg");
+  svg.setAttribute("class", className);
+  svg.setAttribute("width", String(size));
+  svg.setAttribute("height", String(size));
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(namespace, "use");
+  use.setAttribute("href", `${spriteUrl}#${name}`);
+  svg.append(use);
+  return svg;
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -65,7 +73,7 @@ export function renderLoginPage(root, config) {
       const item = element("div", "feature-item d-flex");
       const icon = element("div", "feature-icon");
       icon.setAttribute("aria-hidden", "true");
-      icon.textContent = feature.iconText ?? "✓";
+      icon.append(spriteIcon(feature.icon ?? "stroke-chat", "uaui-feature-svg", 22, config.assets?.iconSprite));
       const copy = element("div");
       copy.append(element("h2", "feature-title mb-1", feature.title ?? ""));
       copy.append(element("p", "feature-desc mb-0", feature.description ?? ""));
@@ -119,7 +127,7 @@ export function renderLoginPage(root, config) {
   email.autofocus = true;
   const emailIcon = element("span", "input-group-text custom-input-icon");
   emailIcon.setAttribute("aria-hidden", "true");
-  appendSvg(emailIcon, svg.email);
+  emailIcon.append(spriteIcon("stroke-email", "uaui-input-svg", 18, config.assets?.iconSprite));
   emailInputGroup.append(email, emailIcon);
   emailGroup.append(emailLabel, emailInputGroup);
 
@@ -129,7 +137,7 @@ export function renderLoginPage(root, config) {
   const passwordInputGroup = element("div", "input-group custom-input-group");
   const lockIcon = element("span", "input-group-text custom-input-icon border-end-0 order-first");
   lockIcon.setAttribute("aria-hidden", "true");
-  appendSvg(lockIcon, svg.lock);
+  lockIcon.append(spriteIcon("stroke-key", "uaui-input-svg", 16, config.assets?.iconSprite));
   const password = element("input", "form-control custom-input border-start-0 ps-0");
   password.type = "password";
   password.id = "password";
@@ -143,7 +151,7 @@ export function renderLoginPage(root, config) {
   toggle.dataset.passwordToggle = "";
   toggle.setAttribute("aria-label", "Show password");
   toggle.setAttribute("aria-pressed", "false");
-  appendSvg(toggle, svg.eye);
+  toggle.append(spriteIcon("eye", "uaui-input-svg", 18, config.assets?.iconSprite));
   toggle.addEventListener("click", () => {
     const visible = password.type === "password";
     password.type = visible ? "text" : "password";
