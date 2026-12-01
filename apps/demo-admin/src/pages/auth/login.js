@@ -59,6 +59,18 @@ export function renderLoginPage(root, config) {
   if (appearance.buttonBackground) page.style.setProperty("--login-button-background", appearance.buttonBackground);
   if (appearance.buttonText) page.style.setProperty("--login-button-text", appearance.buttonText);
   if (appearance.text) page.style.setProperty("--login-text-color", appearance.text);
+  if (appearance.buttonBackground) page.style.setProperty("--login-button-background", appearance.buttonBackground);
+  if (appearance.buttonHoverBackground) page.style.setProperty("--login-button-hover-background", appearance.buttonHoverBackground);
+  if (appearance.buttonText) page.style.setProperty("--login-button-text", appearance.buttonText);
+  if (appearance.inputBackground) page.style.setProperty("--login-input-background", appearance.inputBackground);
+  if (appearance.inputText) page.style.setProperty("--login-input-text", appearance.inputText);
+  if (appearance.inputBorder) page.style.setProperty("--login-input-border", appearance.inputBorder);
+  if (appearance.inputFocusBorder) page.style.setProperty("--login-input-focus-border", appearance.inputFocusBorder);
+  if (appearance.labelText) page.style.setProperty("--login-label-text", appearance.labelText);
+  if (appearance.linkText) page.style.setProperty("--login-link-text", appearance.linkText);
+  if (appearance.rightPanelBackground) page.style.setProperty("--login-right-panel-background", appearance.rightPanelBackground);
+  if (appearance.rightPanelText) page.style.setProperty("--login-right-panel-text", appearance.rightPanelText);
+  if (appearance.rightPanelMutedText) page.style.setProperty("--login-right-panel-muted-text", appearance.rightPanelMutedText);
 
   const container = element("div", "container-fluid p-0 h-100");
   const row = element("div", "row g-0 auth-row");
