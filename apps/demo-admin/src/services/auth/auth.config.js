@@ -8,9 +8,9 @@ const authConfig = {
   strategy: "cookie",
 
   cookie: {
-    // Use "include" when the API is on another origin and CORS allows credentials.
-    // Keep "same-origin" when the API shares this origin.
-    credentials: "same-origin",
+    // The Demo Admin runs on a different origin from the News Networks API.
+    // The backend must allow credentialed CORS requests from the Demo Admin origin.
+    credentials: "include",
   },
 
   token: {
