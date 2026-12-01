@@ -5,4 +5,12 @@
  * Keep application-specific pages and business logic out of this package.
  */
 
-export {};
+export {
+  ApiClient,
+  apiClient,
+  configureApiClient,
+  ApiResponse,
+  ApiResponseBody,
+  API_DEFAULTS,
+  API_CONTENT_TYPES,
+} from "./api/index.js";
