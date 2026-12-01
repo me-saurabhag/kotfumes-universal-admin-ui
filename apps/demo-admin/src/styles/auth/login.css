@@ -1141,3 +1141,68 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+
+/* V5 appearance options are controlled by auth.login.variants.v5.colors. */
+.rai-auth-login--v5 {
+    --login-button-background: #17866c;
+    --login-button-hover-background: #116b57;
+    --login-button-text: #ffffff;
+    --login-input-background: #ffffff;
+    --login-input-text: #263a35;
+    --login-input-border: #dce3df;
+    --login-input-focus-border: #17866c;
+    --login-label-text: #697771;
+    --login-link-text: #147b63;
+    --login-right-panel-background: #075b49;
+    --login-right-panel-text: #edf8f4;
+    --login-right-panel-muted-text: #b8d6ce;
+}
+
+/* On desktop this branding panel is visually positioned on the right. */
+.rai-auth-login--v5 .left-panel {
+    background-color: var(--login-right-panel-background);
+    background-image:
+        radial-gradient(circle at 15% 12%, rgba(255,255,255,.07), transparent 30%),
+        radial-gradient(circle at 80% 85%, rgba(0,0,0,.10), transparent 34%),
+        linear-gradient(145deg, var(--login-right-panel-background), var(--login-right-panel-background));
+}
+.rai-auth-login--v5 .headline,
+.rai-auth-login--v5 .feature-title {
+    color: var(--login-right-panel-text);
+}
+.rai-auth-login--v5 .subtext,
+.rai-auth-login--v5 .v5-trusted-copy,
+.rai-auth-login--v5 .v5-author-copy small {
+    color: var(--login-right-panel-muted-text);
+}
+.rai-auth-login--v5 .welcome-title { color: var(--login-text-color, #263a35); }
+.rai-auth-login--v5 .field-label { color: var(--login-label-text); }
+.rai-auth-login--v5 .custom-input-group {
+    border-color: var(--login-input-border);
+    background: var(--login-input-background);
+}
+.rai-auth-login--v5 .custom-input {
+    color: var(--login-input-text);
+    background: transparent;
+}
+.rai-auth-login--v5 .custom-input-group:focus-within {
+    border-color: var(--login-input-focus-border);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--login-input-focus-border) 16%, transparent);
+}
+.rai-auth-login--v5 .forgot-link,
+.rai-auth-login--v5 .signup-link {
+    color: var(--login-link-text);
+}
+.rai-auth-login--v5 .btn-signin,
+.rai-auth-login--v5 .btn-signin:hover,
+.rai-auth-login--v5 .btn-signin:focus,
+.rai-auth-login--v5 .btn-signin:active {
+    background: var(--login-button-background);
+    color: var(--login-button-text);
+}
+.rai-auth-login--v5 .btn-signin:hover,
+.rai-auth-login--v5 .btn-signin:focus {
+    background: var(--login-button-hover-background);
+}
+.rai-auth-login--v5 .v5-keep-signed-in { color: var(--login-label-text); }
