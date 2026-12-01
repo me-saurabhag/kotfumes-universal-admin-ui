@@ -7,7 +7,7 @@ describe("Core helpers", () => {
   it("exports all shared helper classes", () => {
     for (const helper of [ViewBinding,Validation,LocationManager,Toast,Loader,FieldError,BasePage,LocationAwarePage]) expect(helper).toBeDefined();
   });
-  it.skipIf(typeof document === "undefined")("reads and writes basic view values", () => {
+  it("reads and writes basic view values", () => {
     document.body.innerHTML = '<input id="name" value=" Alice "><input id="active" type="checkbox"><select id="roles" multiple><option value="admin">Admin</option><option value="editor">Editor</option></select>';
     const view = new ViewBinding(document);
     expect(view.getValue("name")).toBe(" Alice ");
@@ -32,7 +32,7 @@ describe("Core helpers", () => {
     Loader.dismiss(); expect(Loader.counter).toBe(1);
     Loader.dismiss(); expect(Loader.counter).toBe(0);
   });
-  it.skipIf(typeof document === "undefined")("manages field errors and clears them on edit", () => {
+  it("manages field errors and clears them on edit", () => {
     document.body.innerHTML = '<input id="email">';
     const field=document.querySelector("#email");
     expect(FieldError.show(field,"Invalid email")).toBe(true);
@@ -40,7 +40,7 @@ describe("Core helpers", () => {
     FieldError.clear(field);
     expect(field.getAttribute("aria-invalid")).toBe(null);
   });
-  it.skipIf(typeof document === "undefined")("creates a page with form helper support and cleans listeners", () => {
+  it("creates a page with form helper support and cleans listeners", () => {
     document.body.innerHTML='<form id="form"><input name="email" value="person@example.com"><button type="submit">Save</button></form>';
     const page=new BasePage({root:document});
     page.attachFormHelpers(document.querySelector("form"));
