@@ -281,6 +281,16 @@ function createStatusDialogMarkup() {
   const badge = el("div", "rai-status-dialog-icon-badge");
   badge.dataset.statusIcon = "";
   badge.setAttribute("aria-hidden", "true");
+  const animation = el("img", "rai-status-dialog-animation");
+  animation.dataset.statusGif = "";
+  animation.dataset.gifSuccess = "/assets/status-dialog/success.gif";
+  animation.dataset.gifFailed = "/assets/status-dialog/failed.gif";
+  animation.dataset.gifPending = "/assets/status-dialog/pending.gif";
+  animation.dataset.gifWarning = "/assets/status-dialog/error_yellow.gif";
+  animation.dataset.gifLocation = "/assets/status-dialog/location_map.gif";
+  animation.src = animation.dataset.gifSuccess;
+  animation.alt = "success status";
+  badge.append(animation);
 
   const title = el("h3", "rai-status-dialog-title");
   title.id = "admin-ui-status-title";
