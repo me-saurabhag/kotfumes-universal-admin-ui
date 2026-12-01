@@ -17,6 +17,7 @@ let accessToken = null;
 function requestOptions({ authenticated = false } = {}) {
   if (authConfig.strategy === "cookie") {
     return {
+      baseURL: appConfig.api?.baseUrl ?? "",
       credentials: authConfig.cookie?.credentials ?? "same-origin",
     };
   }
@@ -30,6 +31,7 @@ function requestOptions({ authenticated = false } = {}) {
     }
 
     return {
+      baseURL: appConfig.api?.baseUrl ?? "",
       credentials: "omit",
       headers,
     };
