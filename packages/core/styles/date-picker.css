@@ -1,0 +1,26 @@
+/* Custom date picker — Bootstrap-friendly component styles */
+.rai-date-picker { position:relative; min-width:0; }
+.rai-date-picker__control-wrap { position:relative; width:100%; }
+.rai-date-picker__input { padding-right:42px !important; cursor:pointer; }
+.rai-date-picker__toggle { position:absolute; top:50%; right:9px; display:grid; place-items:center; width:28px; height:28px; padding:0; transform:translateY(-50%); color:var(--bs-secondary-color,#7b8494); background:transparent; border:0; cursor:pointer; }
+.rai-date-picker__toggle svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.rai-date-picker__calendar { position:absolute; z-index:1080; top:calc(100% + 5px); left:0; width:min(310px,calc(100vw - 32px)); padding:10px; color:var(--bs-body-color,#2c323f); background:var(--bs-body-bg,#fff); border:1px solid var(--bs-border-color,#e6e8ee); border-radius:9px; box-shadow:0 8px 24px rgb(28 36 51 / 13%); }
+.rai-date-picker__calendar[hidden] { display:none !important; }
+.rai-date-picker__header { display:flex; align-items:center; justify-content:space-between; gap:7px; padding:1px 0 10px; }
+.rai-date-picker__nav { display:grid; place-items:center; width:28px; height:28px; padding:0; color:#626b79; background:transparent; border:0; border-radius:5px; font-size:24px; line-height:1; cursor:pointer; }
+.rai-date-picker__nav:hover { color:var(--admin-primary,#044e0b); background:#f0f5f1; }
+.rai-date-picker__selectors { display:flex; align-items:center; justify-content:center; gap:5px; }
+.rai-date-picker__selectors select { max-width:112px; padding:4px 17px 4px 5px; color:var(--bs-body-color,#303642); background:var(--bs-body-bg,#fff); border:0; border-radius:4px; font:inherit; font-size:14px; cursor:pointer; }
+.rai-date-picker__weekdays,.rai-date-picker__days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; }
+.rai-date-picker__weekdays { padding:2px 0 5px; color:var(--bs-secondary-color,#858b96); font-size:11px; font-weight:600; }
+.rai-date-picker__day { display:grid; place-items:center; width:34px; height:34px; justify-self:center; padding:0; color:var(--bs-body-color,#343a46); background:transparent; border:0; border-radius:50%; font:inherit; font-size:13px; cursor:pointer; }
+.rai-date-picker__day:hover:not(:disabled) { color:var(--admin-primary,#044e0b); background:#edf5ee; }
+.rai-date-picker__day.is-outside { color:#c2c5cc; }
+.rai-date-picker__day.is-selected { color:#fff; background:var(--admin-primary,#044e0b); }
+.rai-date-picker__day.is-today:not(.is-selected) { box-shadow:inset 0 0 0 1px var(--admin-primary,#044e0b); }
+.rai-date-picker__day:disabled { color:#c9cbd1; cursor:not-allowed; text-decoration:line-through; }
+.rai-date-picker__day:focus-visible,.rai-date-picker__nav:focus-visible,.rai-date-picker__toggle:focus-visible { outline:2px solid rgb(4 78 11 / 40%); outline-offset:1px; }
+.rai-date-picker__footer { display:flex; justify-content:space-between; margin-top:7px; padding-top:7px; border-top:1px solid var(--bs-border-color,#f0f1f4); }
+.rai-date-picker__footer button { padding:4px 7px; color:var(--admin-primary,#044e0b); background:transparent; border:0; font:inherit; font-size:12px; cursor:pointer; }
+.rai-date-picker__footer button:hover { text-decoration:underline; }
+@media(max-width:420px) { .rai-date-picker__calendar {width:min(300px,calc(100vw - 32px));} .rai-date-picker__day {width:32px;height:32px;} }
