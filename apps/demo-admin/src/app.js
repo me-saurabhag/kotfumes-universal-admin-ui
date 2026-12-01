@@ -13,6 +13,16 @@ import { renderLoginPage } from "./pages/auth/login.js";
 
 const root = document.querySelector("#app");
 
+if (appConfig.app?.favicon) {
+  let favicon = document.querySelector('link[rel="icon"]');
+  if (!favicon) {
+    favicon = document.createElement("link");
+    favicon.rel = "icon";
+    document.head.append(favicon);
+  }
+  favicon.href = appConfig.app.favicon;
+}
+
 if (!root) {
   throw new Error('Demo Admin root element "#app" was not found.');
 }
