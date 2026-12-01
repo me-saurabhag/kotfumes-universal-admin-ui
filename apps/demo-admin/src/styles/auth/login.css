@@ -1,0 +1,358 @@
+.uaui-auth {
+  --uaui-brand: #075b2a;
+  --uaui-brand-deep: #063b20;
+  --uaui-accent: #f2c94c;
+  --uaui-ink: #18251d;
+  --uaui-muted: #748078;
+  --uaui-border: #e4eae6;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(440px, 0.92fr);
+  background: #fff;
+  color: var(--uaui-ink);
+}
+
+.uaui-auth-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(2.5rem, 7vw, 7rem);
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 85%, rgb(37 128 72 / 28%), transparent 34%),
+    linear-gradient(145deg, var(--uaui-brand), var(--uaui-brand-deep));
+}
+
+.uaui-auth-brand::after {
+  position: absolute;
+  right: -9rem;
+  bottom: -13rem;
+  width: 32rem;
+  height: 32rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3rem rgb(255 255 255 / 3%), 0 0 0 6rem rgb(255 255 255 / 2%);
+  content: "";
+  pointer-events: none;
+}
+
+.uaui-auth-brand-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 620px);
+  margin-inline: auto;
+}
+
+.uaui-auth-brand-name,
+.uaui-mobile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: inherit;
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -.03em;
+  text-decoration: none;
+}
+
+.uaui-auth-brand-name::before,
+.uaui-mobile-brand::before {
+  width: 2rem;
+  height: 2rem;
+  border: 5px solid var(--uaui-accent);
+  border-right-color: transparent;
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-35deg);
+}
+
+.uaui-auth-headline {
+  margin: clamp(3rem, 8vh, 5.5rem) 0 0;
+  font-size: clamp(2.4rem, 4.2vw, 4.25rem);
+  font-weight: 750;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+
+.uaui-auth-headline-accent {
+  display: block;
+  color: var(--uaui-accent);
+  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: 1.15;
+}
+
+.uaui-auth-description {
+  max-width: 34rem;
+  margin: 1.5rem 0 2.5rem;
+  color: rgb(255 255 255 / 76%);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+.uaui-feature-list {
+  display: grid;
+  gap: 1.35rem;
+  max-width: 35rem;
+}
+
+.uaui-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.uaui-feature-marker {
+  display: inline-grid;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgb(242 201 76 / 55%);
+  border-radius: 50%;
+  color: var(--uaui-accent);
+  font-size: .9rem;
+}
+
+.uaui-feature-title {
+  margin: 0 0 .25rem;
+  font-size: .98rem;
+  font-weight: 650;
+}
+
+.uaui-feature-description {
+  margin: 0;
+  color: rgb(255 255 255 / 68%);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+.uaui-auth-copyright {
+  margin: clamp(3rem, 8vh, 5rem) 0 0;
+  color: rgb(255 255 255 / 55%);
+  font-size: .78rem;
+}
+
+.uaui-auth-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 5rem);
+  background: #fff;
+}
+
+.uaui-login-card {
+  width: min(100%, 430px);
+}
+
+.uaui-mobile-brand {
+  display: none;
+  margin-bottom: 3rem;
+  color: var(--uaui-brand);
+}
+
+.uaui-eyebrow {
+  margin: 0 0 .75rem;
+  color: var(--uaui-brand);
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .15em;
+}
+
+.uaui-login-title {
+  margin: 0;
+  color: var(--uaui-ink);
+  font-size: clamp(2rem, 3vw, 2.55rem);
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+
+.uaui-login-subtitle {
+  margin: .65rem 0 2.2rem;
+  color: var(--uaui-muted);
+  font-size: .96rem;
+}
+
+.uaui-login-form .uaui-field {
+  margin-bottom: 1.25rem;
+}
+
+.uaui-login-form .form-label {
+  margin-bottom: .55rem;
+  color: #344239;
+  font-size: .86rem;
+  font-weight: 650;
+}
+
+.uaui-login-form .uaui-input {
+  min-height: 3.25rem;
+  padding: .8rem 1rem;
+  border-color: var(--uaui-border);
+  border-radius: .65rem;
+  background-color: #fbfcfb;
+  font-size: .92rem;
+  box-shadow: none;
+}
+
+.uaui-login-form .uaui-input:focus {
+  border-color: var(--uaui-brand);
+  background: #fff;
+  box-shadow: 0 0 0 .2rem rgb(7 91 42 / 10%);
+}
+
+.uaui-password-control {
+  position: relative;
+}
+
+.uaui-password-control .uaui-input {
+  padding-right: 4.5rem;
+}
+
+.uaui-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: .85rem;
+  padding: .25rem;
+  border: 0;
+  background: transparent;
+  color: var(--uaui-brand);
+  font-size: .78rem;
+  font-weight: 650;
+  transform: translateY(-50%);
+}
+
+.uaui-login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: .25rem 0 1.65rem;
+  font-size: .82rem;
+}
+
+.uaui-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: #58645c;
+}
+
+.uaui-remember .form-check-input {
+  margin: 0;
+}
+
+.uaui-remember .form-check-input:checked {
+  border-color: var(--uaui-brand);
+  background-color: var(--uaui-brand);
+}
+
+.uaui-text-link {
+  color: var(--uaui-brand);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.uaui-text-link:hover {
+  color: var(--uaui-brand-deep);
+  text-decoration: underline;
+}
+
+.uaui-submit {
+  width: 100%;
+  min-height: 3.2rem;
+  border: 0;
+  border-radius: .65rem;
+  background: var(--uaui-brand);
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 700;
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+.uaui-submit:hover,
+.uaui-submit:focus-visible {
+  background: var(--uaui-brand-deep);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.uaui-form-feedback {
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  border: 1px solid #d8e9dd;
+  border-radius: .6rem;
+  background: #f1f8f3;
+  color: #205b35;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.uaui-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  color: #9aa49d;
+  font-size: .78rem;
+}
+
+.uaui-divider::before,
+.uaui-divider::after {
+  height: 1px;
+  flex: 1;
+  background: var(--uaui-border);
+  content: "";
+}
+
+.uaui-social-button {
+  display: flex;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--uaui-border);
+  border-radius: .65rem;
+  background: #fff;
+  color: #344239;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.uaui-social-button:hover {
+  border-color: #c7d4ca;
+  background: #f9fbf9;
+  color: var(--uaui-ink);
+}
+
+.uaui-register {
+  margin: 1.75rem 0 0;
+  color: var(--uaui-muted);
+  font-size: .85rem;
+  text-align: center;
+}
+
+@media (max-width: 991.98px) {
+  .uaui-auth {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uaui-auth-brand {
+    display: none;
+  }
+
+  .uaui-auth-form-panel {
+    min-height: 100vh;
+    padding: 2.5rem 1.25rem;
+  }
+
+  .uaui-mobile-brand {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 420px) {
+  .uaui-login-options {
+    align-items: flex-start;
+  }
+}
