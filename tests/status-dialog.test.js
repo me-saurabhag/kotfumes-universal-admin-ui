@@ -50,6 +50,7 @@ describe("StatusDialog", () => {
     for (const [method, type] of [["failed", "failed"], ["pending", "pending"], ["location", "location"]]) {
       StatusDialog[method]({ title: type });
       expect(root.querySelector("[data-status-content]").classList.contains(`rai-status-dialog-${type}`)).toBe(true);
+      root.classList.remove("show");
     }
   });
 });
