@@ -88,6 +88,115 @@ const appConfig = {
         ],
         copyright: "© :year All rights reserved.",
       },
+
+      // Visual and copy overrides ported from the approved Laravel Admin UI.
+      variants: {
+        v1: {},
+
+        v2: {
+          branding: {
+            logoOnDark: "https://newsnetworksindia.com/assets/newsLogo.webp",
+            logoOnLight: "https://newsnetworksindia.com/assets/newsLogo.webp",
+            logoAlt: "News Networks India",
+            headline: "Every Story.",
+            headlineAccent: "One Newsroom.",
+            description: "A smarter workspace to publish, manage and grow your digital news platform.",
+            features: [
+              {
+                title: "Editorial Workflow",
+                description: "Coordinate stories, drafts and approvals from one workspace.",
+                icon: "stroke-file",
+              },
+              {
+                title: "Audience Insights",
+                description: "Understand readership and track your content performance.",
+                icon: "profit",
+              },
+              {
+                title: "Publishing Control",
+                description: "Keep your channels, contributors and publishing schedule aligned.",
+                icon: "stroke-calendar",
+              },
+            ],
+            copyright: "© :year News Networks India. All rights reserved.",
+          },
+          login: {
+            title: "Newsroom Admin · Sign In",
+            welcomeTitle: "Welcome to the Newsroom",
+            welcomeDescription: "Sign in to manage your publication.",
+            email: { name: "emailAddress", label: "Work Email", placeholder: "Enter your newsroom email" },
+            password: { name: "password", label: "Password", placeholder: "Enter your password" },
+            submitLabel: "Access Dashboard",
+            forgotPasswordLabel: "Forgot your password?",
+            registerUrl: "/register",
+            showRegisterLink: true,
+            dividerLabel: "or continue with",
+            brandPanelLabel: "Newsroom platform",
+          },
+        },
+
+        v3: {
+          branding: {
+            logoOnDark: "https://bot.kotfumes.com/assets/app/images/logo/kotbot2.webp",
+            logoOnLight: "https://bot.kotfumes.com/assets/app/images/logo/kotbot1.webp",
+            logoAlt: "Islamic Education Portal",
+            headline: "Knowledge for Life.",
+            headlineAccent: "Faith for the Journey.",
+            description: "A welcoming space to learn, reflect and grow through authentic Islamic education.",
+            features: [
+              {
+                title: "Learn with Purpose",
+                description: "Explore structured courses and carefully curated lessons.",
+                icon: "stroke-project",
+              },
+              {
+                title: "Trusted Resources",
+                description: "Access learning material prepared with care and clarity.",
+                icon: "profile-check",
+              },
+              {
+                title: "Grow Together",
+                description: "Build a consistent learning habit with your community.",
+                icon: "stroke-add-user",
+              },
+            ],
+            copyright: "© :year Islamic Education Portal. All rights reserved.",
+          },
+          login: {
+            title: "Islamic Education Portal · Sign In",
+            welcomeTitle: "Assalamu Alaikum",
+            welcomeDescription: "Sign in to continue your learning journey.",
+            email: { name: "emailAddress", label: "Email Address", placeholder: "Enter your registered email" },
+            password: { name: "password", label: "Password", placeholder: "Enter your password" },
+            submitLabel: "Continue Learning",
+            forgotPasswordLabel: "Forgot password?",
+            registerPrompt: "New to the learning portal?",
+            registerLabel: "Create an account",
+            dividerLabel: "or sign in with",
+            brandPanelLabel: "Islamic education",
+          },
+        },
+
+        v4: {
+          branding: {
+            logoOnDark: "https://bot.kotfumes.com/assets/app/images/logo/kotbot2.webp",
+            logoOnLight: "https://bot.kotfumes.com/assets/app/images/logo/kotbot1.webp",
+            logoAlt: "Application Logo",
+            headline: "",
+            headlineAccent: "",
+            description: "",
+            features: [],
+            copyright: "",
+          },
+          login: {
+            title: "Sign In",
+            welcomeTitle: "Welcome Back",
+            welcomeDescription: "Sign in to your account to continue.",
+            showSocialLogin: false,
+            showRegisterLink: true,
+          },
+        },
+      },
     },
   },
 
