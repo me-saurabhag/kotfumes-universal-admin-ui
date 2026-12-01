@@ -25,3 +25,5 @@ export { default as BasePage } from "./pages/base-page.js";
 export { default as LocationAwarePage } from "./pages/location-aware-page.js";
 
 export { default as PinInput } from "./components/pin-input.js";
+
+export { default as DatePicker } from "./components/date-picker.js";
