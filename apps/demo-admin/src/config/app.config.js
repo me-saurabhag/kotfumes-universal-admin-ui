@@ -23,6 +23,14 @@ const appConfig = {
     login: {
       enabled: true,
       variant: "v1",
+
+      // Login appearance defaults. Each variant can override these values.
+      colors: {
+        buttonBackground: "#267657",
+        buttonText: "#ffffff",
+        text: "#18382c",
+      },
+
       action: "",
       method: "POST",
       title: "Sign In",
@@ -178,6 +186,13 @@ const appConfig = {
         },
 
         v4: {
+          // Optional image behind the centered login card. Use a local path or HTTPS URL.
+          backgroundImage: "",
+          colors: {
+            buttonBackground: "#267657",
+            buttonText: "#ffffff",
+            text: "#18382c",
+          },
           branding: {
             logoOnDark: "https://bot.kotfumes.com/assets/app/images/logo/kotbot2.webp",
             logoOnLight: "https://bot.kotfumes.com/assets/app/images/logo/kotbot1.webp",
