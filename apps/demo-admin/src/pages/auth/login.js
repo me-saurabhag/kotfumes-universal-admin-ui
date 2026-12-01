@@ -39,6 +39,10 @@ export function renderLoginPage(root, config) {
       ...(loginConfig.branding ?? {}),
       ...(variantConfig.branding ?? {}),
     },
+    colors: {
+      ...(loginConfig.colors ?? {}),
+      ...(variantConfig.colors ?? {}),
+    },
   };
 
   if (!["v1", "v2", "v3", "v4"].includes(variant)) {
@@ -49,6 +53,12 @@ export function renderLoginPage(root, config) {
   const page = element("main", `rai-auth-login-v1 rai-auth-login--${variant}`);
   page.dataset.adminUiPage = "auth-login";
   page.dataset.adminUiVariant = variant;
+
+  // Apply optional appearance values from app.config.js without changing variant CSS.
+  const appearance = login.colors ?? {};
+  if (appearance.buttonBackground) page.style.setProperty("--login-button-background", appearance.buttonBackground);
+  if (appearance.buttonText) page.style.setProperty("--login-button-text", appearance.buttonText);
+  if (appearance.text) page.style.setProperty("--login-text-color", appearance.text);
 
   const container = element("div", "container-fluid p-0 h-100");
   const row = element("div", "row g-0 auth-row");
@@ -102,6 +112,16 @@ export function renderLoginPage(root, config) {
 
   // Right panel and form card.
   const right = element("section", "col-lg-6 right-panel d-flex align-items-center justify-content-center");
+  if (variant === "v4" && login.backgroundImage) {
+    try {
+      const imageUrl = new URL(login.backgroundImage, window.location.href);
+      if (imageUrl.protocol === "https:" || imageUrl.origin === window.location.origin) {
+        right.style.setProperty("--login-background-image", `url("${imageUrl.href.replaceAll('"', "%22")}")`);
+      }
+    } catch {
+      // Ignore invalid background image values and keep the default V4 background.
+    }
+  }
   const card = element("div", "form-card");
   const welcome = element("div", "text-center mb-3");
 
