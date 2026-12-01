@@ -45,8 +45,8 @@ export function renderLoginPage(root, config) {
     },
   };
 
-  if (!["v1", "v2", "v3", "v4"].includes(variant)) {
-    throw new Error(`Unknown login variant "${variant}". Choose v1, v2, v3 or v4.`);
+  if (!["v1", "v2", "v3", "v4", "v5"].includes(variant)) {
+    throw new Error(`Unknown login variant "${variant}". Choose v1, v2, v3, v4 or v5.`);
   }
 
   document.body.className = "rai-auth-body";
@@ -103,6 +103,29 @@ export function renderLoginPage(root, config) {
       list.append(item);
     }
     leftContent.append(list);
+  }
+
+  if (variant === "v5" && login.branding?.testimonial) {
+    const testimonial = element("blockquote", "v5-testimonial");
+    testimonial.append(element("p", "v5-testimonial-copy", `“${login.branding.testimonial}”`));
+    const author = element("div", "v5-testimonial-author");
+    author.append(element("span", "v5-author-avatar", "ML"));
+    const authorCopy = element("div", "v5-author-copy");
+    authorCopy.append(element("strong", "", login.branding.testimonialAuthor ?? ""));
+    authorCopy.append(element("small", "", login.branding.testimonialRole ?? ""));
+    author.append(authorCopy);
+    testimonial.append(author);
+    leftContent.append(testimonial);
+  }
+
+  if (variant === "v5" && login.branding?.trustedText) {
+    const trusted = element("div", "v5-trusted");
+    const avatars = element("div", "v5-avatar-stack");
+    for (const initials of (login.branding.trustedInitials ?? []).slice(0, 3)) {
+      avatars.append(element("span", "v5-trusted-avatar", initials));
+    }
+    trusted.append(avatars, element("span", "v5-trusted-copy", login.branding.trustedText));
+    leftContent.append(trusted);
   }
 
   const copyright = (login.branding?.copyright ?? "© :year All rights reserved.")
@@ -195,8 +218,22 @@ export function renderLoginPage(root, config) {
   passwordGroup.append(passwordLabel, passwordInputGroup);
 
   form.append(emailGroup, passwordGroup);
+
+  if (variant === "v5" && login.keepSignedIn) {
+    const keepRow = element("div", "v5-keep-signed-in");
+    const keep = element("input", "form-check-input");
+    keep.type = "checkbox";
+    keep.id = "keepSignedIn";
+    keep.name = "keepSignedIn";
+    keep.checked = true;
+    const keepLabel = element("label", "form-check-label", login.keepSignedInLabel ?? "Keep me signed in");
+    keepLabel.htmlFor = "keepSignedIn";
+    keepRow.append(keep, keepLabel);
+    form.append(keepRow);
+  }
+
   if (login.showForgotPassword !== false && login.forgotPasswordUrl) {
-    const forgotWrap = element("div", "text-end mb-4");
+    const forgotWrap = element("div", variant === "v5" ? "v5-forgot-wrap" : "text-end mb-4");
     const forgot = element("a", "forgot-link", login.forgotPasswordLabel ?? "Forgot Password?");
     forgot.href = login.forgotPasswordUrl;
     forgotWrap.append(forgot);
