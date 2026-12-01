@@ -1,3 +1,5 @@
+import { PinInput } from "@universal-admin-ui/core";
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -7,72 +9,121 @@ function el(tag, className, text) {
 
 const componentCards = [
   {
-    id: "pin-input",
-    number: "01",
-    title: "PinInput",
-    description: "Masked / unmasked digit input, keyboard navigation, paste, clear और completion state.",
-    checks: ["4–8 digit PIN", "Paste full PIN", "Backspace और arrow keys", "Disabled / invalid state"],
-    note: "Core component integration अगला चरण है।",
-  },
-  {
-    id: "date-picker",
-    number: "02",
-    title: "DatePicker",
+    id: "date-picker", number: "02", title: "DatePicker",
     description: "Calendar popup, month/year navigation और date restrictions.",
     checks: ["Min और max date", "Disabled dates", "Today और clear", "Display format"],
-    note: "Core component integration अगला चरण है।",
   },
   {
-    id: "status-dialog",
-    number: "03",
-    title: "StatusDialog",
+    id: "status-dialog", number: "03", title: "StatusDialog",
     description: "Success, Failed, Pending, Warning और Location dialogs.",
     checks: ["सभी पाँच dialog types", "Primary / secondary callbacks", "Cancellable mode", "Auto close"],
-    note: "Core component integration अगला चरण है।",
   },
   {
-    id: "otp-manager",
-    number: "04",
-    title: "OtpManager",
+    id: "otp-manager", number: "04", title: "OtpManager",
     description: "OTP entry, verification callback, resend callback और countdown.",
     checks: ["4–8 digit OTP", "Paste OTP", "Verify loading state", "Resend countdown"],
-    note: "Core component integration अगला चरण है।",
   },
 ];
 
-function renderComponentCard(component) {
-  const card = el("section", "playground-card");
-  card.id = component.id;
-  card.dataset.component = component.id;
-
+function renderPinInputCard() {
+  const card = el("section", "playground-card playground-card--live");
+  card.id = "pin-input";
   const header = el("div", "playground-card__header");
   const identity = el("div", "playground-card__identity");
-  identity.append(
-    el("span", "playground-card__number", component.number),
-    el("div", "playground-card__heading")
+  identity.append(el("span", "playground-card__number", "01"));
+  const heading = el("div");
+  heading.append(
+    el("h2", "playground-card__title", "PinInput"),
+    el("p", "playground-card__description", "PIN digit entry with auto-focus, paste, masking और keyboard navigation.")
   );
-  identity.lastChild.append(
+  identity.append(heading);
+  header.append(identity, el("span", "playground-status playground-status--live", "Live component"));
+  card.append(header);
+
+  const demo = el("div", "playground-live-demo");
+  const label = el("label", "form-label fw-semibold", "Transaction PIN");
+  label.htmlFor = "demo-pin-1";
+  demo.append(label, el("p", "text-secondary small mb-3", "6 अंकों का PIN टाइप करें या पूरा PIN paste करें।"));
+
+  const pinRoot = el("div", "rai-pin-input");
+  pinRoot.dataset.pinMasked = "true";
+  const fields = el("div", "rai-pin-input__fields");
+  fields.setAttribute("role", "group");
+  fields.setAttribute("aria-label", "Transaction PIN");
+  for (let i = 0; i < 6; i += 1) {
+    const input = el("input", "pin-box rai-pin-input__box");
+    input.id = `demo-pin-${i + 1}`;
+    input.type = "password";
+    input.inputMode = "numeric";
+    input.pattern = "[0-9]*";
+    input.autocomplete = "off";
+    input.maxLength = 1;
+    input.setAttribute("aria-label", `PIN digit ${i + 1} of 6`);
+    fields.append(input);
+  }
+  const hidden = el("input");
+  hidden.type = "hidden";
+  hidden.dataset.pinValue = "";
+  pinRoot.append(fields, hidden);
+  demo.append(pinRoot);
+
+  const actions = el("div", "d-flex flex-wrap gap-2 mt-3");
+  const clear = el("button", "btn btn-sm btn-outline-secondary", "Clear PIN");
+  clear.type = "button";
+  const toggle = el("button", "btn btn-sm btn-outline-secondary", "Show digits");
+  toggle.type = "button";
+  actions.append(clear, toggle);
+  demo.append(actions);
+
+  const output = el("div", "playground-output mt-3");
+  output.setAttribute("aria-live", "polite");
+  output.textContent = "PIN status: खाली";
+  demo.append(output);
+  card.append(demo);
+
+  const note = el("p", "playground-card__note", "Demo केवल local input को test करता है। PIN कहीं submit या store नहीं होता।");
+  card.append(note);
+
+  const instance = new PinInput(pinRoot, { masked: true });
+  clear.addEventListener("click", () => {
+    instance.clear();
+    output.textContent = "PIN status: खाली";
+  });
+  toggle.addEventListener("click", () => {
+    const show = pinRoot.querySelector(".pin-box").type === "password";
+    pinRoot.querySelectorAll(".pin-box").forEach((input) => { input.type = show ? "text" : "password"; });
+    toggle.textContent = show ? "Hide digits" : "Show digits";
+  });
+  pinRoot.addEventListener("rai:pin-input", (event) => {
+    const { value, complete } = event.detail;
+    output.textContent = complete
+      ? "PIN status: पूरा (6/6 digits entered)"
+      : `PIN status: ${value.length}/6 digits entered`;
+  });
+  return card;
+}
+
+function renderPendingCard(component) {
+  const card = el("section", "playground-card");
+  card.id = component.id;
+  const header = el("div", "playground-card__header");
+  const identity = el("div", "playground-card__identity");
+  identity.append(el("span", "playground-card__number", component.number));
+  const heading = el("div");
+  heading.append(
     el("h2", "playground-card__title", component.title),
     el("p", "playground-card__description", component.description)
   );
-  header.append(identity, el("span", "playground-status", "Integration pending"));
+  identity.append(heading);
+  header.append(identity, el("span", "playground-status", "Coming next"));
   card.append(header);
 
-  const demo = el("div", "playground-demo-slot");
-  demo.dataset.demoSlot = component.id;
-  demo.append(
-    el("span", "playground-demo-slot__icon", "＋"),
-    el("strong", "", "Component demo area"),
-    el("p", "", "यहाँ वास्तविक Core component mount होगा।")
-  );
-  card.append(demo);
-
-  const checklist = el("div", "playground-checks");
-  checklist.append(el("h3", "", "Test checklist"));
+  const checklist = el("div", "playground-checks mt-4");
+  checklist.append(el("h3", "", "Planned test cases"));
   const list = el("ul", "");
   for (const item of component.checks) list.append(el("li", "", item));
   checklist.append(list);
-  card.append(checklist, el("p", "playground-card__note", component.note));
+  card.append(checklist);
   return card;
 }
 
@@ -93,24 +144,22 @@ export function renderComponentsPlayground(root) {
   intro.append(
     el("span", "playground-eyebrow", "DEMO ADMIN · CORE COMPONENTS"),
     el("h1", "", "Component Playground"),
-    el("p", "", "यह एक dedicated test page है। चारों reusable components के demos और test cases यहीं रखे जाएँगे, ताकि हर module को अलग-अलग verify किया जा सके।")
+    el("p", "", "यहाँ Core के reusable components को live interact करके test किया जा सकता है। सभी demo interactions local sample data पर चलते हैं।")
   );
 
   const summary = el("div", "playground-summary");
-  summary.append(
-    el("div", "playground-summary__item", ""),
-    el("div", "playground-summary__item", ""),
-    el("div", "playground-summary__item", "")
-  );
-  summary.children[0].append(el("strong", "", "04"), el("span", "", "Components"));
-  summary.children[1].append(el("strong", "", "Core"), el("span", "", "Reusable modules"));
-  summary.children[2].append(el("strong", "", "Demo"), el("span", "", "No backend required"));
+  for (const [value, labelText] of [["04", "Components"], ["01", "Live demo"], ["Demo", "No backend required"]]) {
+    const item = el("div", "playground-summary__item");
+    item.append(el("strong", "", value), el("span", "", labelText));
+    summary.append(item);
+  }
 
   const grid = el("div", "playground-grid");
-  for (const component of componentCards) grid.append(renderComponentCard(component));
+  grid.append(renderPinInputCard());
+  for (const component of componentCards) grid.append(renderPendingCard(component));
 
   const footer = el("footer", "playground-footer");
-  footer.textContent = "Demo interactions will use local sample data only. कोई real OTP, PIN या backend request नहीं भेजी जाएगी।";
+  footer.textContent = "कोई real OTP, PIN verification या backend request नहीं भेजी जाती।";
 
   page.append(topbar, intro, summary, grid, footer);
   root.replaceChildren(page);
