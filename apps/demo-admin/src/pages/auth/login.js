@@ -1,206 +1,220 @@
-const createElement = (tag, className, text) => {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
-  return element;
+const svg = {
+  email: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+  lock: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="11" x="4" y="10" stroke="currentColor" stroke-width="1.8" rx="2"/><path stroke="currentColor" stroke-width="1.8" d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>',
+  eye: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>'
 };
 
-const appendText = (parent, tag, className, text) => {
-  const element = createElement(tag, className, text);
-  parent.append(element);
-  return element;
-};
-
-function createFeature(feature) {
-  const item = createElement("article", "uaui-feature");
-  const marker = createElement("span", "uaui-feature-marker", "✓");
-  marker.setAttribute("aria-hidden", "true");
-  const copy = createElement("div", "uaui-feature-copy");
-  appendText(copy, "h2", "uaui-feature-title", feature.title ?? "");
-  appendText(copy, "p", "uaui-feature-description", feature.description ?? "");
-  item.append(marker, copy);
-  return item;
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
 }
 
-function createField({ id, name, label, placeholder, type = "text", autocomplete }) {
-  const wrapper = createElement("div", "uaui-field");
-  const labelElement = createElement("label", "form-label", label);
-  labelElement.htmlFor = id;
-
-  const input = createElement("input", "form-control uaui-input");
-  input.id = id;
-  input.name = name;
-  input.type = type;
-  input.placeholder = placeholder ?? "";
-  input.autocomplete = autocomplete;
-  input.required = true;
-
-  wrapper.append(labelElement, input);
-  return { wrapper, input };
+function appendSvg(target, markup) {
+  const template = document.createElement("template");
+  template.innerHTML = markup;
+  target.append(template.content.cloneNode(true));
 }
 
-/**
- * Render the first login visual variant.
- * Authentication is deliberately delegated to the host application/API.
- */
+/** Render the approved Laravel Login V1 layout using framework-independent DOM APIs. */
 export function renderLoginPage(root, config) {
   const login = config?.auth?.login;
-  if (!root || !login) {
-    throw new TypeError("A root element and auth.login configuration are required.");
-  }
-
+  if (!root || !login) throw new TypeError("A root element and auth.login configuration are required.");
   if (login.variant !== "v1") {
-    throw new Error(
-      `Login variant "${login.variant}" is not implemented yet. Use "v1" for now.`,
-    );
+    throw new Error(`Login variant "${login.variant}" is not implemented yet. Use "v1" for now.`);
   }
 
-  const page = createElement("main", "uaui-auth uaui-auth-v1");
-  page.setAttribute("data-uaui-page", "login");
-  page.setAttribute("data-uaui-variant", "v1");
+  document.body.className = "rai-auth-body";
+  const page = element("main", "rai-auth-login-v1");
+  page.dataset.adminUiPage = "auth-login-v1";
+  page.dataset.adminUiVariant = "v1";
 
-  const brandPanel = createElement("section", "uaui-auth-brand");
-  brandPanel.setAttribute("aria-label", "Application information");
+  const container = element("div", "container-fluid p-0 h-100");
+  const row = element("div", "row g-0 auth-row");
 
-  const brandContent = createElement("div", "uaui-auth-brand-content");
-  const brand = createElement("a", "uaui-auth-brand-name", config.app?.name ?? "Admin UI");
-  brand.href = "#";
-  brand.addEventListener("click", (event) => event.preventDefault());
-  brandContent.append(brand);
-
-  appendText(brandContent, "h1", "uaui-auth-headline", login.branding?.headline ?? "");
-  appendText(brandContent, "span", "uaui-auth-headline-accent", login.branding?.headlineAccent ?? "");
-  appendText(brandContent, "p", "uaui-auth-description", login.branding?.description ?? "");
-
-  const featureList = createElement("div", "uaui-feature-list");
-  for (const feature of login.branding?.features ?? []) {
-    featureList.append(createFeature(feature));
+  // Left branding panel — same structure and CSS hooks as the approved Blade view.
+  const left = element("section", "col-lg-6 d-none d-lg-flex left-panel");
+  left.setAttribute("aria-label", login.brandPanelLabel ?? "About");
+  const leftContent = element("div", "left-panel-content");
+  const brand = element("div", "brand");
+  const darkLogo = login.branding?.logoOnDark;
+  if (darkLogo) {
+    const image = element("img", "brand-logo-full");
+    image.src = darkLogo;
+    image.alt = login.branding?.logoAlt ?? config.app?.name ?? "Brand";
+    brand.append(image);
+  } else {
+    const brandText = element("span", "brand-text", config.app?.name ?? "Universal Admin UI");
+    brand.append(brandText);
   }
-  brandContent.append(featureList);
+  leftContent.append(brand);
 
-  const copyright = (login.branding?.copyright ?? "© {year}").replace(
-    "{year}",
-    String(new Date().getFullYear()),
-  );
-  appendText(brandContent, "p", "uaui-auth-copyright", copyright);
-  brandPanel.append(brandContent);
+  const headline = element("h1", "headline");
+  headline.append(document.createTextNode(login.branding?.headline ?? "Manage Conversations."));
+  headline.append(document.createElement("br"));
+  const accent = element("span", "brand-accent", login.branding?.headlineAccent ?? "Delight Customers.");
+  headline.append(accent);
+  leftContent.append(headline);
+  leftContent.append(element("p", "subtext", login.branding?.description ?? "The all-in-one workspace to connect, engage and grow your business."));
 
-  const formPanel = createElement("section", "uaui-auth-form-panel");
-  const card = createElement("div", "uaui-login-card");
-  const mobileBrand = createElement("div", "uaui-mobile-brand", config.app?.name ?? "Admin UI");
-  card.append(mobileBrand);
+  const features = login.branding?.features ?? [];
+  if (features.length) {
+    const list = element("div", "feature-list");
+    for (const feature of features) {
+      const item = element("div", "feature-item d-flex");
+      const icon = element("div", "feature-icon");
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = feature.iconText ?? "✓";
+      const copy = element("div");
+      copy.append(element("h2", "feature-title mb-1", feature.title ?? ""));
+      copy.append(element("p", "feature-desc mb-0", feature.description ?? ""));
+      item.append(icon, copy);
+      list.append(item);
+    }
+    leftContent.append(list);
+  }
 
-  appendText(card, "p", "uaui-eyebrow", "ACCOUNT ACCESS");
-  appendText(card, "h2", "uaui-login-title", login.welcomeTitle ?? login.title ?? "Sign In");
-  appendText(card, "p", "uaui-login-subtitle", login.welcomeDescription ?? "");
+  const copyright = (login.branding?.copyright ?? "© :year All rights reserved.")
+    .replace(":year", String(new Date().getFullYear()));
+  leftContent.append(element("p", "copyright", copyright));
+  left.append(leftContent);
 
-  const form = createElement("form", "uaui-login-form");
-  form.noValidate = false;
-  form.method = String(login.method ?? "POST").toLowerCase() === "get" ? "get" : "post";
+  // Right panel and form card.
+  const right = element("section", "col-lg-6 right-panel d-flex align-items-center justify-content-center");
+  const card = element("div", "form-card");
+  const welcome = element("div", "text-center mb-3");
+
+  if (login.branding?.logoOnLight) {
+    const frame = element("div", "login-logo-frame");
+    const logo = element("img", "welcome-logo mb-2");
+    logo.src = login.branding.logoOnLight;
+    logo.alt = login.branding?.logoAlt ?? config.app?.name ?? "Brand";
+    frame.append(logo);
+    welcome.append(frame);
+  } else if (config.app?.name) {
+    welcome.append(element("div", "brand-text brand-text-dark mb-2", config.app.name));
+  }
+  welcome.append(element("h2", "welcome-title mb-1", login.welcomeTitle ?? "Welcome Back"));
+  welcome.append(element("p", "welcome-sub mb-0", login.welcomeDescription ?? "Sign in to your account"));
+  card.append(welcome);
+
+  const form = element("form", "");
+  form.id = "loginForm";
+  form.dataset.loginForm = "";
+  form.method = String(login.method ?? "POST").toUpperCase() === "GET" ? "GET" : "POST";
   if (login.action) form.action = login.action;
 
-  const emailField = createField({
-    id: "uaui-login-email",
-    name: login.email?.name ?? "email",
-    label: login.email?.label ?? "Email Address",
-    placeholder: login.email?.placeholder,
-    type: "email",
-    autocomplete: "username",
-  });
+  const emailGroup = element("div", "mb-3");
+  const emailLabel = element("label", "form-label field-label", login.email?.label ?? "Email Address");
+  emailLabel.htmlFor = "emailAddress";
+  const emailInputGroup = element("div", "input-group custom-input-group");
+  const email = element("input", "form-control custom-input");
+  email.type = "email";
+  email.id = "emailAddress";
+  email.name = login.email?.name ?? "emailAddress";
+  email.placeholder = login.email?.placeholder ?? "Enter Registered Email";
+  email.autocomplete = "username";
+  email.required = true;
+  email.autofocus = true;
+  const emailIcon = element("span", "input-group-text custom-input-icon");
+  emailIcon.setAttribute("aria-hidden", "true");
+  appendSvg(emailIcon, svg.email);
+  emailInputGroup.append(email, emailIcon);
+  emailGroup.append(emailLabel, emailInputGroup);
 
-  const passwordField = createField({
-    id: "uaui-login-password",
-    name: login.password?.name ?? "password",
-    label: login.password?.label ?? "Password",
-    placeholder: login.password?.placeholder,
-    type: "password",
-    autocomplete: "current-password",
-  });
-
-  const passwordControl = createElement("div", "uaui-password-control");
-  passwordControl.append(passwordField.input);
-  const toggle = createElement("button", "uaui-password-toggle", "Show");
+  const passwordGroup = element("div", "mb-2");
+  const passwordLabel = element("label", "form-label field-label", login.password?.label ?? "Password");
+  passwordLabel.htmlFor = "password";
+  const passwordInputGroup = element("div", "input-group custom-input-group");
+  const lockIcon = element("span", "input-group-text custom-input-icon border-end-0 order-first");
+  lockIcon.setAttribute("aria-hidden", "true");
+  appendSvg(lockIcon, svg.lock);
+  const password = element("input", "form-control custom-input border-start-0 ps-0");
+  password.type = "password";
+  password.id = "password";
+  password.name = login.password?.name ?? "password";
+  password.placeholder = login.password?.placeholder ?? "Enter your password";
+  password.autocomplete = "current-password";
+  password.dataset.passwordInput = "";
+  password.required = true;
+  const toggle = element("button", "input-group-text custom-input-icon toggle-password");
   toggle.type = "button";
-  toggle.setAttribute("aria-controls", passwordField.input.id);
+  toggle.dataset.passwordToggle = "";
+  toggle.setAttribute("aria-label", "Show password");
   toggle.setAttribute("aria-pressed", "false");
+  appendSvg(toggle, svg.eye);
   toggle.addEventListener("click", () => {
-    const visible = passwordField.input.type === "password";
-    passwordField.input.type = visible ? "text" : "password";
-    toggle.textContent = visible ? "Hide" : "Show";
+    const visible = password.type === "password";
+    password.type = visible ? "text" : "password";
+    toggle.classList.toggle("active", visible);
+    toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
     toggle.setAttribute("aria-pressed", String(visible));
   });
-  passwordControl.append(toggle);
-  passwordField.wrapper.append(passwordControl);
+  passwordInputGroup.append(lockIcon, password, toggle);
+  passwordGroup.append(passwordLabel, passwordInputGroup);
 
-  form.append(emailField.wrapper, passwordField.wrapper);
-
-  const options = createElement("div", "uaui-login-options");
-  if (login.showRememberMe) {
-    const rememberLabel = createElement("label", "uaui-remember");
-    const remember = createElement("input", "form-check-input");
-    remember.type = "checkbox";
-    remember.name = "remember";
-    rememberLabel.append(remember, document.createTextNode(login.rememberMeLabel ?? "Remember me"));
-    options.append(rememberLabel);
+  form.append(emailGroup, passwordGroup);
+  if (login.showForgotPassword !== false && login.forgotPasswordUrl) {
+    const forgotWrap = element("div", "text-end mb-4");
+    const forgot = element("a", "forgot-link", login.forgotPasswordLabel ?? "Forgot Password?");
+    forgot.href = login.forgotPasswordUrl;
+    forgotWrap.append(forgot);
+    form.append(forgotWrap);
   }
-  if (login.showForgotPassword) {
-    const forgot = createElement("a", "uaui-text-link", login.forgotPasswordLabel ?? "Forgot Password?");
-    forgot.href = login.forgotPasswordUrl || "#";
-    options.append(forgot);
-  }
-  if (options.childElementCount) form.append(options);
 
-  const submit = createElement("button", "btn uaui-submit", login.submitLabel ?? "Sign In");
-  submit.type = "submit";
+  const submit = element("button", "btn btn-signin w-100 mb-4", login.submitLabel ?? "Sign In");
+  submit.type = "button";
+  submit.id = "btnLogin";
   form.append(submit);
-
-  const feedback = createElement("div", "uaui-form-feedback");
+  const feedback = element("div", "alert alert-info mt-2");
   feedback.hidden = true;
   feedback.setAttribute("role", "status");
   form.append(feedback);
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  submit.addEventListener("click", () => {
     if (!form.reportValidity()) return;
-    feedback.textContent =
-      "Login form is ready. Connect an authentication API to enable sign-in.";
+    feedback.textContent = "Login API is not connected yet. This is the V1 design preview.";
     feedback.hidden = false;
   });
-
+  form.addEventListener("submit", (event) => event.preventDefault());
   card.append(form);
 
-  if (login.showSocialLogin && login.socialLogin?.enabled !== false) {
-    const divider = createElement("div", "uaui-divider");
-    appendText(divider, "span", "", "or continue with");
-    card.append(divider);
-
-    const social = createElement("a", "btn uaui-social-button", login.socialLogin?.label ?? "Continue with Google");
-    social.href = login.socialLogin?.url || "#";
-    if (!login.socialLogin?.url) {
-      social.addEventListener("click", (event) => {
-        event.preventDefault();
-        feedback.textContent = "Social sign-in is not configured yet.";
-        feedback.hidden = false;
-      });
+  const socialLogins = (login.socialLogins ?? []).filter((provider) => provider.enabled !== false);
+  if (login.showSocialLogin && socialLogins.length) {
+    const socialSection = element("div", "social-login-section");
+    const divider = element("div", "divider mb-3");
+    divider.append(element("span", "", login.dividerLabel ?? "or"));
+    socialSection.append(divider);
+    const socialList = element("div", "social-login-list");
+    for (const provider of socialLogins) {
+      const button = element("button", "btn btn-social-login w-100 d-flex align-items-center justify-content-center", provider.label ?? `Continue with ${provider.provider ?? "Social"}`);
+      button.type = "button";
+      if (provider.url) {
+        button.addEventListener("click", () => { window.location.href = provider.url; });
+      } else {
+        button.disabled = true;
+      }
+      socialList.append(button);
     }
-    card.append(social);
+    socialSection.append(socialList);
+    card.append(socialSection);
   }
 
-  if (login.showRegisterLink) {
-    const register = createElement("p", "uaui-register");
-    register.append(document.createTextNode(login.registerPrompt ?? "Don't have an account? "));
-    const link = createElement("a", "uaui-text-link", login.registerLabel ?? "Create Account");
-    link.href = login.registerUrl || "#";
-    register.append(link);
-    card.append(register);
+  if (login.showRegisterLink && login.registerUrl) {
+    const signup = element("div", "signup-section text-center");
+    const text = element("p", "signup-text mb-0", login.registerPrompt ?? "Don't have an account? ");
+    const link = element("a", "signup-link", login.registerLabel ?? "Create Account");
+    link.href = login.registerUrl;
+    text.append(" ", link);
+    signup.append(text);
+    card.append(signup);
   }
 
-  formPanel.append(card);
-  page.append(brandPanel, formPanel);
+  right.append(card);
+  row.append(left, right);
+  container.append(row);
+  page.append(container);
   root.replaceChildren(page);
-  document.title = login.title
-    ? `${login.title} — ${config.app?.name ?? "Admin UI"}`
-    : config.app?.documentTitle ?? "Admin UI";
-
+  document.title = login.title ?? config.app?.documentTitle ?? "Sign In";
   return page;
 }
