@@ -27,16 +27,28 @@ function appendSvg(target, markup) {
 
 /** Render the approved Laravel Login V1 layout using framework-independent DOM APIs. */
 export function renderLoginPage(root, config) {
-  const login = config?.auth?.login;
-  if (!root || !login) throw new TypeError("A root element and auth.login configuration are required.");
-  if (login.variant !== "v1") {
-    throw new Error(`Login variant "${login.variant}" is not implemented yet. Use "v1" for now.`);
+  const loginConfig = config?.auth?.login;
+  if (!root || !loginConfig) throw new TypeError("A root element and auth.login configuration are required.");
+
+  const variant = loginConfig.variant ?? "v1";
+  const variantConfig = loginConfig.variants?.[variant] ?? {};
+  const login = {
+    ...loginConfig,
+    ...(variantConfig.login ?? {}),
+    branding: {
+      ...(loginConfig.branding ?? {}),
+      ...(variantConfig.branding ?? {}),
+    },
+  };
+
+  if (!["v1", "v2", "v3", "v4"].includes(variant)) {
+    throw new Error(`Unknown login variant "${variant}". Choose v1, v2, v3 or v4.`);
   }
 
   document.body.className = "rai-auth-body";
-  const page = element("main", "rai-auth-login-v1");
-  page.dataset.adminUiPage = "auth-login-v1";
-  page.dataset.adminUiVariant = "v1";
+  const page = element("main", `rai-auth-login-v1 rai-auth-login--${variant}`);
+  page.dataset.adminUiPage = "auth-login";
+  page.dataset.adminUiVariant = variant;
 
   const container = element("div", "container-fluid p-0 h-100");
   const row = element("div", "row g-0 auth-row");
@@ -181,7 +193,7 @@ export function renderLoginPage(root, config) {
   form.append(feedback);
   submit.addEventListener("click", () => {
     if (!form.reportValidity()) return;
-    feedback.textContent = "Login API is not connected yet. This is the V1 design preview.";
+    feedback.textContent = "Login API is not connected yet. This is the ${variant.toUpperCase()} design preview.";
     feedback.hidden = false;
   });
   form.addEventListener("submit", (event) => event.preventDefault());
