@@ -29,3 +29,5 @@ export { default as PinInput } from "./components/pin-input.js";
 export { default as DatePicker } from "./components/date-picker.js";
 
 export { default as StatusDialog } from "./components/status-dialog.js";
+
+export { default as OtpManager } from "./components/otp-manager.js";
