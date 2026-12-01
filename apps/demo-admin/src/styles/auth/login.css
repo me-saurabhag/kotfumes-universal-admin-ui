@@ -1045,3 +1045,99 @@
     .rai-auth-login--v5 .right-panel { padding: 2.25rem 1.25rem; }
     .rai-auth-login--v5 .login-logo-frame { margin-bottom: 1.5rem; }
 }
+
+
+/* V5 layout refinements to match the supplied DreamsCore reference. */
+.rai-auth-login--v5 .right-panel {
+    align-items: center !important;
+    justify-content: center !important;
+}
+.rai-auth-login--v5 .form-card {
+    max-width: 450px;
+}
+.rai-auth-login--v5 .login-logo-frame {
+    justify-content: flex-start;
+    margin: 0 0 2.05rem;
+}
+.rai-auth-login--v5 .welcome-logo {
+    height: 54px;
+    max-width: 245px;
+}
+.rai-auth-login--v5 .welcome-title {
+    margin-top: 0;
+    font-size: 1.42rem;
+    font-weight: 750;
+}
+.rai-auth-login--v5 .social-login-section {
+    margin: 1.35rem 0 1.25rem;
+}
+.rai-auth-login--v5 .social-login-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+.rai-auth-login--v5 .btn-social-login {
+    width: 100%;
+    min-height: 40px;
+}
+.rai-auth-login--v5 .form-card form > .mb-3 {
+    margin-bottom: 1.05rem !important;
+}
+.rai-auth-login--v5 .form-card .field-label {
+    margin-bottom: .48rem;
+}
+.rai-auth-login--v5 .v5-password-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .48rem;
+}
+.rai-auth-login--v5 .v5-password-header .field-label {
+    margin: 0;
+}
+.rai-auth-login--v5 .v5-password-header .forgot-link {
+    flex: 0 0 auto;
+    font-size: .76rem;
+    font-weight: 600;
+}
+.rai-auth-login--v5 .custom-input-group {
+    min-height: 42px;
+}
+.rai-auth-login--v5 .v5-keep-signed-in {
+    margin: .8rem 0 1.05rem;
+}
+.rai-auth-login--v5 .btn-signin {
+    margin-top: .05rem;
+    margin-bottom: 1.2rem !important;
+}
+.rai-auth-login--v5 .signup-section {
+    text-align: center;
+}
+.rai-auth-login--v5 .left-panel-content {
+    justify-content: center;
+    margin-inline: auto;
+}
+.rai-auth-login--v5 .feature-list {
+    margin-top: .1rem;
+}
+.rai-auth-login--v5 .v5-testimonial {
+    margin-top: .65rem;
+    padding: .95rem 1rem;
+}
+.rai-auth-login--v5 .v5-trusted {
+    margin-top: .55rem;
+}
+@media (max-width: 991.98px) {
+    .rai-auth-login--v5 .left-panel {
+        min-height: 420px;
+    }
+    .rai-auth-login--v5 .right-panel {
+        min-height: auto;
+    }
+}
+@media (max-width: 575.98px) {
+    .rai-auth-login--v5 .social-login-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
