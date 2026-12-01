@@ -801,3 +801,28 @@
     display: block;
     margin-inline: auto;
 }
+
+
+/* Configurable login appearance overrides (app.config.js). */
+.rai-auth-login-v1 .btn-signin,
+.rai-auth-login-v1 .btn-signin:hover,
+.rai-auth-login-v1 .btn-signin:active {
+    background: var(--login-button-background, revert);
+    color: var(--login-button-text, #ffffff);
+}
+
+.rai-auth-login-v1 .welcome-title,
+.rai-auth-login-v1 .field-label {
+    color: var(--login-text-color, revert);
+}
+
+/* V4 supports an optional background image beneath its soft color overlays. */
+.rai-auth-login--v4 .right-panel {
+    background-image:
+        radial-gradient(circle at 12% 12%, rgba(38, 118, 87, .10), transparent 28%),
+        radial-gradient(circle at 88% 86%, rgba(38, 118, 87, .08), transparent 30%),
+        var(--login-background-image, none);
+    background-size: auto, auto, cover;
+    background-position: center, center, center;
+    background-repeat: no-repeat;
+}
