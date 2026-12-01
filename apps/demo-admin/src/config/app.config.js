@@ -1,8 +1,7 @@
 /**
  * Demo application configuration.
- *
- * Select a login design with auth.login.variant. Only v1 is implemented
- * in the first delivery; v2-v4 are reserved for later iterations.
+ * Keep the same configuration contract and visual defaults as the approved
+ * Laravel Admin UI Login V1. Login variants v2-v4 will be added later.
  */
 const appConfig = {
   app: {
@@ -25,37 +24,48 @@ const appConfig = {
       title: "Sign In",
       welcomeTitle: "Welcome Back",
       welcomeDescription: "Sign in to your account",
+
       email: {
-        name: "email",
+        name: "emailAddress",
         label: "Email Address",
-        placeholder: "Enter your email address",
+        placeholder: "Enter Registered Email",
       },
+
       password: {
         name: "password",
         label: "Password",
         placeholder: "Enter your password",
       },
+
       submitLabel: "Sign In",
-      showRememberMe: true,
-      rememberMeLabel: "Remember me",
       showForgotPassword: true,
       forgotPasswordUrl: "#forgot-password",
       forgotPasswordLabel: "Forgot Password?",
+
       showSocialLogin: true,
-      socialLogin: {
-        provider: "Google",
-        label: "Continue with Google",
-        url: "",
-      },
+      dividerLabel: "or",
+      socialLogins: [
+        {
+          provider: "google",
+          label: "Sign in with Google",
+          url: "",
+          enabled: true,
+        },
+      ],
+
       showRegisterLink: false,
       registerPrompt: "Don't have an account?",
       registerLabel: "Create Account",
       registerUrl: "#register",
+
       branding: {
-        headline: "Manage Everything.",
-        headlineAccent: "In One Place.",
+        logoOnDark: "",
+        logoOnLight: "",
+        logoAlt: "Universal Admin UI",
+        headline: "Manage Conversations.",
+        headlineAccent: "Delight Customers.",
         description:
-          "A clear, focused workspace to manage your operations and grow your business.",
+          "The all-in-one workspace to connect, engage and grow your business.",
         features: [
           {
             title: "One unified workspace",
@@ -70,7 +80,7 @@ const appConfig = {
             description: "Make informed decisions with a clear view of your work.",
           },
         ],
-        copyright: "© {year} Universal Admin UI. All rights reserved.",
+        copyright: "© :year All rights reserved.",
       },
     },
   },
