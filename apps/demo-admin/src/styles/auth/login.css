@@ -826,3 +826,222 @@
     background-position: center, center, center;
     background-repeat: no-repeat;
 }
+
+
+/* =========================================================
+   LOGIN V5 — DREAMSCORE-INSPIRED SPLIT SCREEN
+   Form remains on the left; product/benefit panel sits on the right.
+   Existing login form IDs and data hooks are intentionally preserved.
+   ========================================================= */
+.rai-auth-login--v5 {
+    --wa-green: #17866c;
+    --wa-green-dark: #116b57;
+    --wa-green-darker: #0b5948;
+    --panel-bg: #075b49;
+    --text-muted: #b8d6ce;
+    --card-radius: 0;
+    background: #ffffff;
+}
+.rai-auth-login--v5 .auth-row { min-height: 100%; }
+.rai-auth-login--v5 .left-panel {
+    order: 2;
+    flex: 0 0 50%;
+    max-width: 50%;
+    display: flex !important;
+    background-color: #075b49;
+    background-image:
+        radial-gradient(circle at 15% 12%, rgba(255,255,255,.07), transparent 30%),
+        radial-gradient(circle at 80% 85%, rgba(0,0,0,.10), transparent 34%),
+        linear-gradient(145deg, #075b49 0%, #075343 55%, #064b3d 100%);
+}
+.rai-auth-login--v5 .left-panel::before,
+.rai-auth-login--v5 .left-panel::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: .24;
+}
+.rai-auth-login--v5 .left-panel-content {
+    max-width: 560px;
+    padding: clamp(2rem, 5vw, 5rem) clamp(2rem, 5vw, 4.5rem);
+    gap: clamp(.8rem, 2vh, 1.35rem);
+}
+.rai-auth-login--v5 .brand { display: none; }
+.rai-auth-login--v5 .headline {
+    font-size: clamp(1.55rem, 2.3vw, 2.25rem);
+    line-height: 1.22;
+    letter-spacing: -.025em;
+}
+.rai-auth-login--v5 .subtext {
+    font-size: .96rem;
+    color: rgba(230, 245, 240, .72);
+}
+.rai-auth-login--v5 .feature-list { gap: .72rem; }
+.rai-auth-login--v5 .feature-item { align-items: center; gap: .65rem; }
+.rai-auth-login--v5 .feature-icon {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    color: #e1f5ef;
+}
+.rai-auth-login--v5 .feature-icon svg { width: 100%; height: 100%; }
+.rai-auth-login--v5 .feature-title {
+    font-size: .91rem;
+    font-weight: 500;
+    color: #edf8f4;
+}
+.rai-auth-login--v5 .feature-desc { display: none; }
+.rai-auth-login--v5 .v5-testimonial {
+    margin: .55rem 0 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 7px;
+    background: rgba(255,255,255,.10);
+    color: #f3faf7;
+}
+.rai-auth-login--v5 .v5-testimonial-copy {
+    margin: 0 0 .8rem;
+    font-size: .9rem;
+    line-height: 1.5;
+}
+.rai-auth-login--v5 .v5-testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+.rai-auth-login--v5 .v5-author-avatar,
+.rai-auth-login--v5 .v5-trusted-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #075343;
+    background: #d7e9df;
+    font-size: .62rem;
+    font-weight: 800;
+}
+.rai-auth-login--v5 .v5-author-copy { display: flex; flex-direction: column; gap: 2px; }
+.rai-auth-login--v5 .v5-author-copy strong { font-size: .76rem; }
+.rai-auth-login--v5 .v5-author-copy small { font-size: .68rem; color: rgba(230,245,240,.7); }
+.rai-auth-login--v5 .v5-trusted { display: flex; align-items: center; gap: .65rem; margin-top: .1rem; }
+.rai-auth-login--v5 .v5-avatar-stack { display: flex; padding-left: 4px; }
+.rai-auth-login--v5 .v5-trusted-avatar {
+    width: 29px;
+    height: 29px;
+    margin-left: -4px;
+    border: 2px solid #075343;
+    background: #d7e9df;
+}
+.rai-auth-login--v5 .v5-trusted-copy { color: rgba(230,245,240,.76); font-size: .78rem; }
+.rai-auth-login--v5 .copyright { display: none; }
+
+.rai-auth-login--v5 .right-panel {
+    order: 1;
+    flex: 0 0 50%;
+    max-width: 50%;
+    min-height: 100%;
+    height: auto;
+    padding: clamp(2rem, 5vw, 5rem) clamp(2rem, 5vw, 4.5rem);
+    background: #ffffff;
+}
+.rai-auth-login--v5 .form-card {
+    width: 100%;
+    max-width: 500px;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.rai-auth-login--v5 .text-center { text-align: left !important; }
+.rai-auth-login--v5 .login-logo-frame { justify-content: flex-start; margin: 0 0 2.1rem; }
+.rai-auth-login--v5 .welcome-logo { height: 52px; max-width: 230px; }
+.rai-auth-login--v5 .welcome-title { font-size: 1.45rem; color: #263a35; }
+.rai-auth-login--v5 .welcome-sub { color: #87938e; font-size: .88rem; }
+.rai-auth-login--v5 .social-login-section { margin: 1.45rem 0 1.1rem; }
+.rai-auth-login--v5 .divider { color: #87938e; font-size: .75rem; }
+.rai-auth-login--v5 .divider::before,
+.rai-auth-login--v5 .divider::after { border-color: #e8ecea; }
+.rai-auth-login--v5 .social-login-list { flex-direction: row; gap: .75rem; }
+.rai-auth-login--v5 .btn-social-login {
+    min-height: 40px;
+    padding: .55rem .9rem;
+    border: 1px solid #dfe5e2;
+    border-radius: 5px;
+    color: #25352f;
+    font-size: .78rem;
+}
+.rai-auth-login--v5 .field-label {
+    color: #697771;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+}
+.rai-auth-login--v5 .custom-input-group {
+    min-height: 42px;
+    border: 1px solid #dce3df;
+    border-radius: 5px;
+    background: #fff;
+}
+.rai-auth-login--v5 .custom-input { font-size: .88rem; }
+.rai-auth-login--v5 .custom-input-icon { padding-inline: .7rem; }
+.rai-auth-login--v5 .v5-keep-signed-in {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: .9rem 0 1.1rem;
+    color: #75817b;
+    font-size: .82rem;
+}
+.rai-auth-login--v5 .v5-keep-signed-in .form-check-input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: #16866c;
+}
+.rai-auth-login--v5 .v5-forgot-wrap { display: flex; justify-content: flex-end; margin: -.15rem 0 .7rem; }
+.rai-auth-login--v5 .forgot-link,
+.rai-auth-login--v5 .signup-link { color: #147b63; font-size: .78rem; }
+.rai-auth-login--v5 .btn-signin {
+    min-height: 43px;
+    border-radius: 5px;
+    background: linear-gradient(110deg, #219b7c, #11745e);
+    box-shadow: 0 8px 16px -10px rgba(17,116,94,.75);
+    font-size: .86rem;
+}
+.rai-auth-login--v5 .signup-section {
+    margin-top: .1rem;
+    padding-top: 0;
+    border: 0;
+}
+.rai-auth-login--v5 .signup-text { font-size: .82rem; color: #87938e; }
+.rai-auth-login--v5 .signup-link { font-weight: 700; }
+.rai-auth-login--v5 .form-card .mb-3 { margin-bottom: 1.05rem !important; }
+.rai-auth-login--v5 .form-card .mb-4 { margin-bottom: 1rem !important; }
+
+@media (max-width: 991.98px) {
+    .rai-auth-login--v5 .left-panel,
+    .rai-auth-login--v5 .right-panel {
+        flex: 0 0 100%;
+        max-width: 100%;
+        order: initial;
+    }
+    .rai-auth-login--v5 .left-panel { min-height: 430px; }
+    .rai-auth-login--v5 .right-panel { min-height: auto; padding: 2.5rem 1.5rem; }
+    .rai-auth-login--v5 .form-card { max-width: 520px; }
+}
+@media (max-width: 575.98px) {
+    .rai-auth-login--v5 .left-panel { min-height: 390px; }
+    .rai-auth-login--v5 .left-panel-content { padding: 2.5rem 1.5rem; }
+    .rai-auth-login--v5 .right-panel { padding: 2.25rem 1.25rem; }
+    .rai-auth-login--v5 .login-logo-frame { margin-bottom: 1.5rem; }
+}
