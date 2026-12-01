@@ -579,7 +579,8 @@
     }
 }
 
-LOGIN V2 — NEWSROOM / EDITORIAL THEME
+/* =========================================================
+   LOGIN V2 — NEWSROOM / EDITORIAL THEME
    Same markup and form hooks as V1; visual treatment only.
    ========================================================= */
 .rai-auth-login--v2 {
