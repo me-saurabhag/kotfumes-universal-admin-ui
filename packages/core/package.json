@@ -10,12 +10,14 @@
     "./styles/core.css": "./styles/core.css",
     "./styles/pin-input.css": "./styles/pin-input.css",
     "./styles/date-picker.css": "./styles/date-picker.css",
-    "./styles/status-dialog.css": "./styles/status-dialog.css"
+    "./styles/status-dialog.css": "./styles/status-dialog.css",
+    "./styles/otp-dialog.css": "./styles/otp-dialog.css"
   },
   "files": [
     "dist",
     "src",
-    "styles"
+    "styles",
+    "assets"
   ],
   "scripts": {
     "build": "vite build --config vite.config.js",
