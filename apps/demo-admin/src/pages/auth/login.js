@@ -314,3 +314,19 @@ export function renderLoginPage(root, config) {
   document.title = login.title ?? config.app?.documentTitle ?? "Sign In";
   return page;
 }
+
+
+/** Class wrapper for the existing Login UI renderer. */
+export class LoginPage {
+  constructor(root, config) {
+    if (!root) throw new TypeError("A Login Page root element is required.");
+    this.root = root;
+    this.config = config;
+    this.element = null;
+  }
+
+  render() {
+    this.element = renderLoginPage(this.root, this.config);
+    return this.element;
+  }
+}
