@@ -214,6 +214,22 @@ const appConfig = {
 
         // V5 — DreamsCore-inspired split screen with form on the left.
         v5: {
+          // V5 visual controls. The branding panel appears on the RIGHT on desktop.
+          colors: {
+            buttonBackground: "#17866c",
+            buttonText: "#ffffff",
+            buttonHoverBackground: "#116b57",
+            text: "#263a35",
+            inputBackground: "#ffffff",
+            inputText: "#263a35",
+            inputBorder: "#dce3df",
+            inputFocusBorder: "#17866c",
+            labelText: "#697771",
+            linkText: "#147b63",
+            rightPanelBackground: "#075b49",
+            rightPanelText: "#edf8f4",
+            rightPanelMutedText: "#b8d6ce",
+          },
           branding: {
             logoOnDark: "https://bot.kotfumes.com/assets/app/images/logo/kotbot2.webp",
             logoOnLight: "https://bot.kotfumes.com/assets/app/images/logo/kotbot1.webp",
