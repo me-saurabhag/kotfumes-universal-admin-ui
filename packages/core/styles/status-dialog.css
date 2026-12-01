@@ -1,0 +1,30 @@
+/* StatusDialog — Bootstrap 5.3 modal presentation */
+.rai-status-dialog:not(.show) { display:none !important; }
+.rai-status-dialog.show { display:block !important; }
+.rai-status-dialog .rai-status-dialog-dialog { width:100%; max-width:460px; margin-inline:auto; }
+.rai-status-dialog .rai-status-dialog-content { overflow:hidden; border:1px solid #e3eae4; border-radius:18px; background:#fff; box-shadow:0 20px 55px rgb(17 35 21 / 17%); }
+.rai-status-dialog .rai-status-dialog-body { padding:38px 34px 30px; text-align:center; }
+.rai-status-dialog .rai-status-dialog-icon-badge { position:relative; display:grid; width:108px; height:108px; place-items:center; margin:5px auto 22px; border-radius:50%; background:var(--status-soft); color:var(--status-color); }
+.rai-status-dialog .rai-status-dialog-icon-badge::before,.rai-status-dialog .rai-status-dialog-icon-badge::after { position:absolute; inset:-7px; border:1px solid var(--status-color); border-radius:50%; content:""; opacity:.45; pointer-events:none; }
+.rai-status-dialog .rai-status-dialog-icon-badge::after { animation:rai-status-ping 2.4s ease-out infinite; }
+.rai-status-dialog .rai-status-dialog-icon-badge svg { width:58px; height:58px; }
+@keyframes rai-status-ping { 0%{transform:scale(1);opacity:.4} 100%{transform:scale(1.35);opacity:0} }
+.rai-status-dialog .rai-status-dialog-title { margin:0 0 9px; color:#19291d; font-size:22px; font-weight:750; line-height:1.25; letter-spacing:-.02em; }
+.rai-status-dialog .rai-status-dialog-title::before { display:block; margin-bottom:9px; color:var(--status-color); content:var(--status-label); font-size:10px; font-weight:800; letter-spacing:.16em; }
+.rai-status-dialog .rai-status-dialog-message { max-width:38ch; margin:0 auto; color:#637067; font-size:14px; line-height:1.65; }
+.rai-status-dialog .rai-status-dialog-actions { position:relative; display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:27px; padding-top:22px; }
+.rai-status-dialog .rai-status-dialog-actions::before { position:absolute; top:0; right:-34px; left:-34px; height:1px; background:#edf0ed; content:""; }
+.rai-status-dialog .rai-status-dialog-primary-button,.rai-status-dialog .rai-status-dialog-secondary-button { display:inline-flex; min-width:140px; min-height:42px; align-items:center; justify-content:center; padding:10px 22px; border-radius:8px; font-size:13px; font-weight:700; transition:transform .15s ease,background .15s ease; }
+.rai-status-dialog .rai-status-dialog-primary-button { border:1px solid var(--status-color); background:var(--status-color); color:#fff; }
+.rai-status-dialog .rai-status-dialog-primary-button:hover { filter:brightness(.92); color:#fff; transform:translateY(-1px); }
+.rai-status-dialog .rai-status-dialog-secondary-button { border:1px solid #dce5de; background:#fff; color:#34483a; }
+.rai-status-dialog .rai-status-dialog-secondary-button:hover { background:#f5f8f5; color:#243b2a; }
+.rai-status-dialog .rai-status-dialog-primary-button[hidden],.rai-status-dialog .rai-status-dialog-secondary-button[hidden] { display:none !important; }
+.rai-status-dialog-content.rai-status-dialog-success { --status-color:#16834a; --status-soft:#eaf6ee; --status-label:"STATUS — SUCCESSFUL"; }
+.rai-status-dialog-content.rai-status-dialog-failed { --status-color:#c43d4b; --status-soft:#fff0f1; --status-label:"STATUS — FAILED"; }
+.rai-status-dialog-content.rai-status-dialog-pending { --status-color:#b7791f; --status-soft:#fff6e5; --status-label:"STATUS — PENDING"; }
+.rai-status-dialog-content.rai-status-dialog-warning { --status-color:#b7791f; --status-soft:#fff6e5; --status-label:"ACTION — WARNING"; }
+.rai-status-dialog-content.rai-status-dialog-location { --status-color:#2877a8; --status-soft:#eaf5fb; --status-label:"ACTION — LOCATION"; }
+.rai-status-dialog-content.rai-status-dialog-failed .rai-status-dialog-icon-badge::after { animation:none; }
+@media(max-width:575.98px) { .rai-status-dialog .rai-status-dialog-dialog{max-width:calc(100% - 28px)} .rai-status-dialog .rai-status-dialog-body{padding:32px 22px 26px} .rai-status-dialog .rai-status-dialog-title{font-size:20px} .rai-status-dialog .rai-status-dialog-message{font-size:13px} .rai-status-dialog .rai-status-dialog-actions::before{right:-22px;left:-22px} .rai-status-dialog .rai-status-dialog-primary-button,.rai-status-dialog .rai-status-dialog-secondary-button{flex:1 1 120px;min-width:0} }
+@media(prefers-reduced-motion:reduce){.rai-status-dialog .rai-status-dialog-icon-badge::after{animation:none}.rai-status-dialog .rai-status-dialog-primary-button,.rai-status-dialog .rai-status-dialog-secondary-button{transition:none}}
