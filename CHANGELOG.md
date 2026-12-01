@@ -5,25 +5,21 @@ All notable project changes will be documented here.
 ## [Unreleased]
 
 ### Added
-- Demo Admin login UI controller separated from authentication API services.
-- Host-owned authentication configuration for cookie and access-token strategies.
-- Host-owned backend response mapper with example success, OTP, and error outcomes.
-- Login integration documentation and response-mapper unit tests.
-- Browser geolocation collection for the News Networks India login payload.
+- Class-based LoginPage, LoginController, and Host Application AuthService.
+- LoginController event-listener cleanup through AbortController.
+- Documentation for backend-managed authentication and class responsibilities.
 
 ### Changed
-- News Networks India login is configured as POST https://newsnetworksindia.com/login.
-- Login payload now includes browser latitude and longitude and sends geoLocation as "NA".
-- Cross-origin cookie credentials are configured as include; backend credentialed CORS support is required.
-- Login form now uses a semantic submit event and exposes an accessible feedback region.
-- Demo Admin initializes the login controller after rendering the Login UI.
-- API Client now returns every received HTTP response in the backend-independent { httpStatus, response } wrapper.
-- Backend response bodies are preserved without enforcing a shared success, error, or validation schema.
-- API response status helpers now inspect HTTP status only.
+- Login UI markup, CSS hooks, and V1–V5 rendering variants are retained while exposing the renderer through LoginPage.
+- Demo Admin now initializes the Login Module through class instances.
+- Host Application authentication configuration now declares the backend-managed strategy.
+- Current News Networks India cross-origin request credentials remain configured as include, pending confirmation of the backend session contract.
+- Login response mapping remains Host Application-specific and illustrative until the actual backend response is supplied.
 
-### Added
-- ApiClientError for network failures, timeouts, and request cancellation when no HTTP response is available.
-- API Client tests for 2xx, 401, 403, 422, 500, text, empty-body, and network-error responses.
+### Existing API transport behavior
+- API Client returns every received HTTP response in the backend-independent { httpStatus, response } wrapper.
+- Backend response bodies are preserved without enforcing a shared success, error, or validation schema.
+- ApiClientError represents network failures, timeouts, and request cancellation when no HTTP response is available.
 
 ## [0.1.0] - 2026-11-30
 
