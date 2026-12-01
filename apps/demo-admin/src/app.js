@@ -6,6 +6,7 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@universal-admin-ui/core/styles/core.css";
 import "@universal-admin-ui/core/styles/pin-input.css";
+import "@universal-admin-ui/core/styles/date-picker.css";
 import "./styles/app.css";
 import "./styles/auth/login.css";
 import "./styles/components-playground.css";
