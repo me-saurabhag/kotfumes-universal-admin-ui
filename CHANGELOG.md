@@ -9,13 +9,15 @@ All notable project changes will be documented here.
 - Host-owned authentication configuration for cookie and access-token strategies.
 - Host-owned backend response mapper with example success, OTP, and error outcomes.
 - Login integration documentation and response-mapper unit tests.
+- Browser geolocation collection for the News Networks India login payload.
 
 ### Changed
+- News Networks India login is configured as POST https://newsnetworksindia.com/login.
+- Login payload now includes browser latitude and longitude and sends geoLocation as "NA".
+- Cross-origin cookie credentials are configured as include; backend credentialed CORS support is required.
 - Login form now uses a semantic submit event and exposes an accessible feedback region.
 - Demo Admin initializes the login controller after rendering the Login UI.
-
-### Changed
-- API Client now returns every received HTTP response in the backend-independent `{ httpStatus, response }` wrapper.
+- API Client now returns every received HTTP response in the backend-independent { httpStatus, response } wrapper.
 - Backend response bodies are preserved without enforcing a shared success, error, or validation schema.
 - API response status helpers now inspect HTTP status only.
 
@@ -28,7 +30,7 @@ All notable project changes will be documented here.
 ### Added
 - Vitest baseline configuration and Core entry-point smoke test.
 - Playwright browser-test configuration and Demo Admin startup smoke test.
-- Explicit Core, Demo, unit-test, and validation scripts in the root workspace.
+- Explicit npm Workspaces, Core, Demo, unit-test, and validation scripts.
 - Initial npm Workspaces monorepo foundation.
 - Separate package boundary for Admin UI Core and Demo Admin application.
 - Initial architecture and development documentation.
