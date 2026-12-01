@@ -1,6 +1,5 @@
 import { API_CONTENT_TYPES, API_DEFAULTS } from "./config.js";
 import ApiResponse from "./api-response.js";
-import ApiResponseBody from "./api-response-body.js";
 
 function isFormData(value) {
   return typeof FormData !== "undefined" && value instanceof FormData;
@@ -34,20 +33,28 @@ function buildQuery(url, params) {
   return parsed.toString();
 }
 
-function makeErrorResponse(httpStatus, errorCode, message, data = null) {
-  return new ApiResponse(httpStatus, new ApiResponseBody({
-    error: true,
-    errorCode,
-    message,
-    data,
-  }));
+/**
+ * Error raised when an HTTP response could not be received.
+ * HTTP error statuses (401, 422, 500, etc.) do not throw this error:
+ * they are returned as ordinary ApiResponse instances.
+ */
+export class ApiClientError extends Error {
+  constructor(message, { code = "NETWORK_ERROR", cause = null } = {}) {
+    super(message);
+    this.name = "ApiClientError";
+    this.code = code;
+    this.httpStatus = 0;
+    this.response = null;
+    if (cause) this.cause = cause;
+  }
 }
 
 /**
  * Reusable Fetch API client.
  *
- * The client does not own application routes, login redirects, token storage,
- * or business rules. Supply those policies from the consuming application.
+ * The client handles HTTP transport and parsing only. It does not interpret
+ * backend response fields or own application routes, authentication policy,
+ * token storage, or business rules.
  */
 export class ApiClient {
   constructor(options = {}) {
@@ -91,14 +98,14 @@ export class ApiClient {
 
   upload(url, formData, options = {}) {
     if (!isFormData(formData)) {
-      return Promise.resolve(makeErrorResponse(0, 0, "Upload data must be a FormData instance."));
+      return Promise.reject(new TypeError("Upload data must be a FormData instance."));
     }
     return this.request("POST", url, formData, options);
   }
 
   uploadImage(url, fileType, file, options = {}) {
     if (typeof FormData === "undefined") {
-      return Promise.resolve(makeErrorResponse(0, 0, "FormData is not supported in this environment."));
+      return Promise.reject(new TypeError("FormData is not supported in this environment."));
     }
     const formData = new FormData();
     formData.append("fileType", fileType);
@@ -166,7 +173,7 @@ export class ApiClient {
       if (settings.showLoader && typeof settings.showLoader === "function") settings.showLoader();
 
       timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-      const response = await fetch(finalUrl, {
+      const httpResponse = await fetch(finalUrl, {
         method,
         headers,
         body,
@@ -176,49 +183,28 @@ export class ApiClient {
         signal: controller.signal,
       });
 
-      if (response.status === 401 && typeof settings.onUnauthorized === "function") {
-        await settings.onUnauthorized(response);
+      const response = await this.parseResponse(httpResponse);
+
+      if (httpResponse.status === 401 && typeof settings.onUnauthorized === "function") {
+        await settings.onUnauthorized(httpResponse);
       }
 
-      if (response.redirected) {
-        return new ApiResponse(302, new ApiResponseBody({
-          error: false,
-          errorCode: 302,
-          message: "Redirect",
-          data: { url: response.url },
-        }));
-      }
-
-      let payload;
-      const contentType = response.headers.get("content-type") ?? "";
-      if (response.status === 204 || response.status === 205) {
-        payload = { error: false, errorCode: 200, message: "Request completed.", data: null };
-      } else if (contentType.includes("application/json") || contentType.includes("+json")) {
-        try {
-          payload = await response.json();
-        } catch {
-          payload = { error: true, errorCode: response.status, message: "Invalid JSON response.", data: null };
-        }
-      } else {
-        const text = await response.text();
-        payload = {
-          error: !response.ok,
-          errorCode: response.status,
-          message: text || (response.ok ? "Request completed." : response.statusText),
-          data: null,
-        };
-      }
-
-      const normalized = new ApiResponseBody(payload);
-      if (!response.ok && !normalized.error) normalized.error = true;
-      if (!normalized.errorCode) normalized.errorCode = response.status;
-      return new ApiResponse(response.status, normalized);
+      return new ApiResponse(httpResponse.status, response);
     } catch (error) {
+      if (error instanceof ApiClientError) throw error;
+
       if (error?.name === "AbortError") {
         const wasCancelled = settings.signal?.aborted;
-        return makeErrorResponse(0, wasCancelled ? 499 : 408, wasCancelled ? "Request cancelled." : "Request timeout.");
+        throw new ApiClientError(
+          wasCancelled ? "Request cancelled." : "Request timeout.",
+          { code: wasCancelled ? "REQUEST_CANCELLED" : "REQUEST_TIMEOUT", cause: error },
+        );
       }
-      return makeErrorResponse(0, 0, "Unable to connect to server.");
+
+      throw new ApiClientError("Unable to connect to server.", {
+        code: "NETWORK_ERROR",
+        cause: error,
+      });
     } finally {
       if (timeoutId) clearTimeout(timeoutId);
       if (settings.signal && externalAbortHandler) {
@@ -227,6 +213,29 @@ export class ApiClient {
       if (typeof settings.loader?.dismiss === "function") settings.loader.dismiss();
       if (typeof settings.onRequestEnd === "function") settings.onRequestEnd();
     }
+  }
+
+  /**
+   * Parse the transport body without imposing a backend-specific schema.
+   * JSON bodies become JavaScript values; non-JSON bodies remain text.
+   */
+  async parseResponse(httpResponse) {
+    if (httpResponse.status === 204 || httpResponse.status === 205) return null;
+
+    const rawText = await httpResponse.text();
+    if (!rawText) return null;
+
+    const contentType = httpResponse.headers.get("content-type") ?? "";
+    if (contentType.includes("application/json") || contentType.includes("+json")) {
+      try {
+        return JSON.parse(rawText);
+      } catch {
+        // Keep malformed JSON available to the caller instead of replacing it.
+        return rawText;
+      }
+    }
+
+    return rawText;
   }
 }
 
