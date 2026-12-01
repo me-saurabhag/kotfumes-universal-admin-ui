@@ -1,12 +1,13 @@
 /**
  * Universal Admin UI Core
  *
- * Public exports will be added module by module after the Core API is finalized.
+ * Public exports are added module by module.
  * Keep application-specific pages and business logic out of this package.
  */
 
 export {
   ApiClient,
+  ApiClientError,
   apiClient,
   configureApiClient,
   ApiResponse,
@@ -25,9 +26,6 @@ export { default as BasePage } from "./pages/base-page.js";
 export { default as LocationAwarePage } from "./pages/location-aware-page.js";
 
 export { default as PinInput } from "./components/pin-input.js";
-
 export { default as DatePicker } from "./components/date-picker.js";
-
 export { default as StatusDialog } from "./components/status-dialog.js";
-
 export { default as OtpManager } from "./components/otp-manager.js";
