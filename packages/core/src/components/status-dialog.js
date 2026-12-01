@@ -111,8 +111,16 @@ export default class StatusDialog {
       message.hidden = !String(config.message ?? "").trim();
     }
     if (icon) {
-      icon.replaceChildren(makeIcon(type));
-      icon.setAttribute("aria-label", `${type} status`);
+      const gif = icon.querySelector("[data-status-gif]");
+      const gifUrl = gif?.dataset[`gif${type.charAt(0).toUpperCase()}${type.slice(1)}`];
+      if (gif && gifUrl) {
+        gif.src = gifUrl;
+        gif.alt = `${type} status`;
+        icon.setAttribute("aria-label", `${type} status`);
+      } else {
+        icon.replaceChildren(makeIcon(type));
+        icon.setAttribute("aria-label", `${type} status`);
+      }
     }
 
     this.#configureButton(element.querySelector("[data-status-primary]"), config.primaryButton);
