@@ -260,19 +260,15 @@ export function renderLoginPage(root, config) {
   }
 
   const submit = element("button", "btn btn-signin w-100 mb-4", login.submitLabel ?? "Sign In");
-  submit.type = "button";
+  submit.type = "submit";
   submit.id = "btnLogin";
   form.append(submit);
-  const feedback = element("div", "alert alert-info mt-2");
+  const feedback = element("div", "alert alert-danger mt-2");
+  feedback.id = "loginFeedback";
   feedback.hidden = true;
-  feedback.setAttribute("role", "status");
+  feedback.setAttribute("role", "alert");
+  feedback.setAttribute("aria-live", "polite");
   form.append(feedback);
-  submit.addEventListener("click", () => {
-    if (!form.reportValidity()) return;
-    feedback.textContent = "Login API is not connected yet. This is the ${variant.toUpperCase()} design preview.";
-    feedback.hidden = false;
-  });
-  form.addEventListener("submit", (event) => event.preventDefault());
   card.append(form);
 
   const socialLogins = (login.socialLogins ?? []).filter((provider) => provider.enabled !== false);
