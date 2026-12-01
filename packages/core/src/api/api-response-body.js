@@ -1,21 +1,11 @@
 /**
- * Normalized application response body.
+ * @deprecated Backend response bodies are no longer normalized.
  *
- * Standard backend contract:
- * { error: boolean, errorCode: number, message: string, data: any }
- *
- * This mirrors the response helper used in the Laravel framework while
- * remaining independent of Laravel or any specific backend.
+ * ApiClient returns the original parsed body directly as ApiResponse.response.
+ * This compatibility class is retained temporarily for existing imports only.
  */
 export default class ApiResponseBody {
-  constructor(payload = {}) {
-    const source = payload && typeof payload === "object" && !Array.isArray(payload)
-      ? payload
-      : {};
-
-    this.error = Boolean(source.error ?? false);
-    this.errorCode = Number(source.errorCode ?? 400);
-    this.message = String(source.message ?? "");
-    this.data = source.data ?? null;
+  constructor(payload = null) {
+    this.payload = payload;
   }
 }
