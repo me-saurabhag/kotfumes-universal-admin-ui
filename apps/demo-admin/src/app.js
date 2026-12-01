@@ -14,8 +14,9 @@ import "./styles/auth/login.css";
 import "./styles/components-playground.css";
 
 import appConfig from "./config/app.config.js";
-import { renderLoginPage } from "./pages/auth/login.js";
-import { initializeLoginController } from "./pages/auth/login-controller.js";
+import { LoginPage } from "./pages/auth/login.js";
+import { LoginController } from "./pages/auth/login-controller.js";
+import { AuthService } from "./services/auth/auth.service.js";
 import { renderComponentsPlayground } from "./pages/components-playground.js";
 
 const root = document.querySelector("#app");
@@ -39,8 +40,12 @@ const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 if (currentPath === "/components" || currentPath === "/components-playground") {
   renderComponentsPlayground(root);
 } else if (appConfig.auth.login.enabled) {
-  const loginPage = renderLoginPage(root, appConfig);
-  initializeLoginController(loginPage, appConfig.auth.login);
+  const loginPage = new LoginPage(root, appConfig).render();
+  const authService = new AuthService();
+  new LoginController(loginPage, {
+    authService,
+    ...appConfig.auth.login,
+  }).initialize();
 } else {
   root.textContent = "Authentication pages are disabled in app.config.js.";
 }
