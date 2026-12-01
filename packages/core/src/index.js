@@ -23,3 +23,5 @@ export { default as Loader } from "./components/loader.js";
 export { default as FieldError } from "./components/field-error.js";
 export { default as BasePage } from "./pages/base-page.js";
 export { default as LocationAwarePage } from "./pages/location-aware-page.js";
+
+export { default as PinInput } from "./components/pin-input.js";
