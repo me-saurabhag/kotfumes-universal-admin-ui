@@ -1,358 +1,582 @@
-.uaui-auth {
-  --uaui-brand: #075b2a;
-  --uaui-brand-deep: #063b20;
-  --uaui-accent: #f2c94c;
-  --uaui-ink: #18251d;
-  --uaui-muted: #748078;
-  --uaui-border: #e4eae6;
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(440px, 0.92fr);
-  background: #fff;
-  color: var(--uaui-ink);
+/* Login V1 — styles are isolated to this page. */
+.rai-auth-body { height: 100vh; height: 100dvh; margin: 0; overflow: hidden; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #F4F6F5; color: #1a1a1a; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.rai-auth-login-v1 { height: 100vh; height: 100dvh; overflow: hidden; }
+/* =========================================================
+   WhatsApp CRM — Sign In Page
+   ========================================================= */
+
+.rai-auth-login-v1{
+    --wa-green: #25D366;
+    --wa-green-dark: #1DA851;
+    --wa-green-darker: #128C4A;
+    --panel-bg: #0B1F17;
+    --panel-bg-2: #0E2A1E;
+    --text-muted: #9FB8AC;
+    --card-radius: 20px;
 }
 
-.uaui-auth-brand {
-  position: relative;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  padding: clamp(2.5rem, 7vw, 7rem);
-  color: #fff;
-  background:
-    radial-gradient(circle at 15% 85%, rgb(37 128 72 / 28%), transparent 34%),
-    linear-gradient(145deg, var(--uaui-brand), var(--uaui-brand-deep));
+.rai-auth-login-v1,
+.rai-auth-login-v1 *{
+    box-sizing: border-box;
 }
 
-.uaui-auth-brand::after {
-  position: absolute;
-  right: -9rem;
-  bottom: -13rem;
-  width: 32rem;
-  height: 32rem;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3rem rgb(255 255 255 / 3%), 0 0 0 6rem rgb(255 255 255 / 2%);
-  content: "";
-  pointer-events: none;
+
+
+
+
+
+.rai-auth-login-v1 input[type="number"]{
+    width: 200px;
+    padding: 10px;
+    font-size: 16px;
+    /* Firefox */
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+/* Chrome, Safari, Edge, Opera */
+.rai-auth-login-v1 input[type="number"]::-webkit-outer-spin-button,
+.rai-auth-login-v1 input[type="number"]::-webkit-inner-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
 }
 
-.uaui-auth-brand-content {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 620px);
-  margin-inline: auto;
+.rai-auth-login-v1 a:focus-visible,
+.rai-auth-login-v1 button:focus-visible,
+.rai-auth-login-v1 input:focus-visible{
+    outline: 2px solid var(--wa-green);
+    outline-offset: 2px;
 }
 
-.uaui-auth-brand-name,
-.uaui-mobile-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .65rem;
-  color: inherit;
-  font-size: 1.15rem;
-  font-weight: 750;
-  letter-spacing: -.03em;
-  text-decoration: none;
+/*@media (prefers-reduced-motion: reduce) {*/
+/*    * {*/
+/*        transition: none !important;*/
+/*        animation: none !important;*/
+/*    }*/
+/*}*/
+@media (prefers-reduced-motion: reduce) {
+    .rai-auth-login-v1,
+.rai-auth-login-v1 *{
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .rai-auth-login-v1 .loader-mofi *,
+.rai-auth-login-v1 .loader-mofi{
+        animation-play-state: running !important;
+    }
+
+    .rai-auth-login-v1 .loader-outter{
+        animation: loaderRotate 1.1s linear infinite !important;
+    }
+
+    .rai-auth-login-v1 .loader-inner{
+        animation: loaderRotateReverse .9s linear infinite !important;
+    }
+
+    .rai-auth-login-v1 .loader-inner-1{
+        animation: loaderPulse 1s ease infinite !important;
+    }
 }
 
-.uaui-auth-brand-name::before,
-.uaui-mobile-brand::before {
-  width: 2rem;
-  height: 2rem;
-  border: 5px solid var(--uaui-accent);
-  border-right-color: transparent;
-  border-radius: 50%;
-  content: "";
-  transform: rotate(-35deg);
+.rai-auth-login-v1{
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
 }
 
-.uaui-auth-headline {
-  margin: clamp(3rem, 8vh, 5.5rem) 0 0;
-  font-size: clamp(2.4rem, 4.2vw, 4.25rem);
-  font-weight: 750;
-  letter-spacing: -.055em;
-  line-height: 1.08;
+.rai-auth-login-v1 .auth-row{
+    height: 100%;
 }
 
-.uaui-auth-headline-accent {
-  display: block;
-  color: var(--uaui-accent);
-  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
-  font-weight: 700;
-  letter-spacing: -.05em;
-  line-height: 1.15;
+/* =========================================================
+   LEFT PANEL
+   ========================================================= */
+
+.rai-auth-login-v1 .left-panel{
+    position: relative;
+    background-color: var(--panel-bg);
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(37, 211, 102, 0.10) 0%, rgba(37, 211, 102, 0) 40%),
+        linear-gradient(160deg, rgba(11, 31, 23, 0.95) 0%, rgba(10, 41, 27, 0.92) 55%, rgba(11, 31, 23, 0.97) 100%),
+        url("https://bot.kotfumes.com/assets/images/background_1.webp");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
-.uaui-auth-description {
-  max-width: 34rem;
-  margin: 1.5rem 0 2.5rem;
-  color: rgb(255 255 255 / 76%);
-  font-size: 1.02rem;
-  line-height: 1.8;
+.rai-auth-login-v1 .left-panel::before,
+.rai-auth-login-v1 .left-panel::after{
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
 }
 
-.uaui-feature-list {
-  display: grid;
-  gap: 1.35rem;
-  max-width: 35rem;
+.rai-auth-login-v1 .left-panel::before{
+    width: 520px;
+    height: 520px;
+    right: -180px;
+    top: 45%;
+    transform: translateY(-50%);
+    background: radial-gradient(circle at center, rgba(37, 211, 102, 0.14) 0%, rgba(37, 211, 102, 0) 70%);
 }
 
-.uaui-feature {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
+.rai-auth-login-v1 .left-panel::after{
+    width: 260px;
+    height: 260px;
+    left: -100px;
+    bottom: -80px;
+    background: radial-gradient(circle at center, rgba(37, 211, 102, 0.10) 0%, rgba(37, 211, 102, 0) 70%);
 }
 
-.uaui-feature-marker {
-  display: inline-grid;
-  flex: 0 0 2rem;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 1px solid rgb(242 201 76 / 55%);
-  border-radius: 50%;
-  color: var(--uaui-accent);
-  font-size: .9rem;
+.rai-auth-login-v1 .left-panel-content{
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 620px;
+    height: 100%;
+    padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1.75rem, 3.5vw, 3.75rem);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(0.75rem, 2.3vh, 2rem);
 }
 
-.uaui-feature-title {
-  margin: 0 0 .25rem;
-  font-size: .98rem;
-  font-weight: 650;
+/* Brand / logo — full lockup image (icon + wordmark), shown at its
+   natural aspect ratio, not cropped or stretched. Sized off the
+   viewport height so it can go bigger without ever forcing a scroll. */
+.rai-auth-login-v1 .brand-logo-full{
+    height: clamp(70px, 11.5vh, 120px);
+    width: auto;
+    max-width: 250px;
+    object-fit: contain;
 }
 
-.uaui-feature-description {
-  margin: 0;
-  color: rgb(255 255 255 / 68%);
-  font-size: .88rem;
-  line-height: 1.55;
+/* On the light card background the dark-panel version of the logo
+   needs a touch more room to stay legible. */
+.rai-auth-login-v1 .brand-logo-full-dark{
+    height: clamp(56px, 9.5vh, 120px);
 }
 
-.uaui-auth-copyright {
-  margin: clamp(3rem, 8vh, 5rem) 0 0;
-  color: rgb(255 255 255 / 55%);
-  font-size: .78rem;
+.rai-auth-login-v1 .brand-text{
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
 }
 
-.uaui-auth-form-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(2rem, 5vw, 5rem);
-  background: #fff;
+.rai-auth-login-v1 .brand-text-dark{
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #14251d;
+    letter-spacing: -0.02em;
 }
 
-.uaui-login-card {
-  width: min(100%, 430px);
+.rai-auth-login-v1 .brand-accent{
+    color: var(--wa-green);
 }
 
-.uaui-mobile-brand {
-  display: none;
-  margin-bottom: 3rem;
-  color: var(--uaui-brand);
+/* Headline */
+.rai-auth-login-v1 .headline{
+    font-size: clamp(1.7rem, 4.4vh, 3.25rem);
+    font-weight: 800;
+    line-height: 1.16;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin: 0;
 }
 
-.uaui-eyebrow {
-  margin: 0 0 .75rem;
-  color: var(--uaui-brand);
-  font-size: .7rem;
-  font-weight: 750;
-  letter-spacing: .15em;
+.rai-auth-login-v1 .subtext{
+    font-size: clamp(0.9rem, 2.1vh, 1.2rem);
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0;
 }
 
-.uaui-login-title {
-  margin: 0;
-  color: var(--uaui-ink);
-  font-size: clamp(2rem, 3vw, 2.55rem);
-  font-weight: 750;
-  letter-spacing: -.045em;
+/* Feature list */
+.rai-auth-login-v1 .feature-list{
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.7rem, 2.1vh, 1.6rem);
 }
 
-.uaui-login-subtitle {
-  margin: .65rem 0 2.2rem;
-  color: var(--uaui-muted);
-  font-size: .96rem;
+.rai-auth-login-v1 .feature-item{
+    gap: 1rem;
+    align-items: flex-start;
 }
 
-.uaui-login-form .uaui-field {
-  margin-bottom: 1.25rem;
+.rai-auth-login-v1 .feature-icon{
+    flex: 0 0 auto;
+    width: clamp(36px, 4.8vh, 54px);
+    height: clamp(36px, 4.8vh, 54px);
+    border-radius: 12px;
+    background: linear-gradient(160deg, rgba(37, 211, 102, 0.18), rgba(37, 211, 102, 0.06));
+    border: 1px solid rgba(37, 211, 102, 0.28);
+    box-shadow: 0 4px 12px -4px rgba(37, 211, 102, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wa-green);
+    margin-top: 0.05rem;
 }
 
-.uaui-login-form .form-label {
-  margin-bottom: .55rem;
-  color: #344239;
-  font-size: .86rem;
-  font-weight: 650;
+.rai-auth-login-v1 .feature-icon svg{
+    width: 62%;
+    height: 62%;
 }
 
-.uaui-login-form .uaui-input {
-  min-height: 3.25rem;
-  padding: .8rem 1rem;
-  border-color: var(--uaui-border);
-  border-radius: .65rem;
-  background-color: #fbfcfb;
-  font-size: .92rem;
-  box-shadow: none;
+.rai-auth-login-v1 .feature-title{
+    font-size: clamp(0.92rem, 2vh, 1.2rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.2rem;
 }
 
-.uaui-login-form .uaui-input:focus {
-  border-color: var(--uaui-brand);
-  background: #fff;
-  box-shadow: 0 0 0 .2rem rgb(7 91 42 / 10%);
+.rai-auth-login-v1 .feature-desc{
+    font-size: clamp(0.8rem, 1.7vh, 1.02rem);
+    line-height: 1.45;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin: 0;
 }
 
-.uaui-password-control {
-  position: relative;
+.rai-auth-login-v1 .copyright{
+    font-size: clamp(0.78rem, 1.4vh, 0.92rem);
+    color: rgba(159, 184, 172, 0.7);
+    margin: 0;
 }
 
-.uaui-password-control .uaui-input {
-  padding-right: 4.5rem;
+/* =========================================================
+   RIGHT PANEL
+   ========================================================= */
+
+.rai-auth-login-v1 .right-panel{
+    background-color: #F4F6F5;
+    padding: clamp(1rem, 4vh, 3.5rem) 1.5rem;
+    height: 100%;
+    overflow: hidden;
 }
 
-.uaui-password-toggle {
-  position: absolute;
-  top: 50%;
-  right: .85rem;
-  padding: .25rem;
-  border: 0;
-  background: transparent;
-  color: var(--uaui-brand);
-  font-size: .78rem;
-  font-weight: 650;
-  transform: translateY(-50%);
+.rai-auth-login-v1 .form-card{
+    width: 100%;
+    max-width: 480px;
+    max-height: 100%;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid rgba(15, 40, 28, 0.06);
+    border-radius: var(--card-radius);
+    padding: clamp(1.15rem, 2.8vh, 2rem) clamp(1.5rem, 3.4vw, 3.25rem);
+    box-shadow: 0 30px 60px -25px rgba(15, 40, 28, 0.22), 0 8px 20px -12px rgba(15, 40, 28, 0.10);
 }
 
-.uaui-login-options {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: .25rem 0 1.65rem;
-  font-size: .82rem;
+.rai-auth-login-v1 .form-card::-webkit-scrollbar{
+    width: 0;
+    height: 0;
 }
 
-.uaui-remember {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  color: #58645c;
+/* Full logo shown above "Welcome Back", natural aspect ratio, scaled
+   with viewport height so it stays large without ever forcing scroll. */
+.rai-auth-login-v1 .welcome-logo{
+    height: clamp(60px, 10.5vh, 110px);
+    width: auto;
+    max-width: 250px;
+    object-fit: contain;
 }
 
-.uaui-remember .form-check-input {
-  margin: 0;
+.rai-auth-login-v1 .welcome-title{
+    font-size: clamp(1.3rem, 3.3vh, 1.9rem);
+    font-weight: 800;
+    color: #14251d;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.25rem;
 }
 
-.uaui-remember .form-check-input:checked {
-  border-color: var(--uaui-brand);
-  background-color: var(--uaui-brand);
+.rai-auth-login-v1 .welcome-sub{
+    font-size: clamp(0.85rem, 1.9vh, 1.08rem);
+    color: #6b7d75;
 }
 
-.uaui-text-link {
-  color: var(--uaui-brand);
-  font-weight: 650;
-  text-decoration: none;
+/* Form fields */
+.rai-auth-login-v1 .field-label{
+    font-size: clamp(0.85rem, 1.7vh, 1.02rem);
+    font-weight: 600;
+    color: #24352c;
+    margin-bottom: 0.45rem;
 }
 
-.uaui-text-link:hover {
-  color: var(--uaui-brand-deep);
-  text-decoration: underline;
+.rai-auth-login-v1 .custom-input-group{
+    border: 1.5px solid #E3E8E6;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #FAFBFA;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.uaui-submit {
-  width: 100%;
-  min-height: 3.2rem;
-  border: 0;
-  border-radius: .65rem;
-  background: var(--uaui-brand);
-  color: #fff;
-  font-size: .92rem;
-  font-weight: 700;
-  transition: background-color .2s ease, transform .2s ease;
+.rai-auth-login-v1 .custom-input-group:focus-within{
+    border-color: var(--wa-green);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.12);
 }
 
-.uaui-submit:hover,
-.uaui-submit:focus-visible {
-  background: var(--uaui-brand-deep);
-  color: #fff;
-  transform: translateY(-1px);
+.rai-auth-login-v1 .custom-input{
+    border: none;
+    padding: clamp(0.5rem, 1.7vh, 0.95rem) 0.95rem;
+    font-size: clamp(0.92rem, 1.8vh, 1.08rem);
+    color: #14251d;
+    background: transparent;
 }
 
-.uaui-form-feedback {
-  margin-top: 1rem;
-  padding: .8rem 1rem;
-  border: 1px solid #d8e9dd;
-  border-radius: .6rem;
-  background: #f1f8f3;
-  color: #205b35;
-  font-size: .85rem;
-  line-height: 1.5;
+.rai-auth-login-v1 .custom-input:focus{
+    box-shadow: none;
+    outline: none;
+    background: transparent;
 }
 
-.uaui-divider {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 1.5rem 0;
-  color: #9aa49d;
-  font-size: .78rem;
+.rai-auth-login-v1 .custom-input::placeholder{
+    color: #A6B2AC;
 }
 
-.uaui-divider::before,
-.uaui-divider::after {
-  height: 1px;
-  flex: 1;
-  background: var(--uaui-border);
-  content: "";
+.rai-auth-login-v1 .custom-input-icon{
+    background: transparent;
+    border: none;
+    color: #8B9A93;
 }
 
-.uaui-social-button {
-  display: flex;
-  min-height: 3.1rem;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--uaui-border);
-  border-radius: .65rem;
-  background: #fff;
-  color: #344239;
-  font-size: .88rem;
-  font-weight: 650;
+.rai-auth-login-v1 .toggle-password{
+    cursor: pointer;
 }
 
-.uaui-social-button:hover {
-  border-color: #c7d4ca;
-  background: #f9fbf9;
-  color: var(--uaui-ink);
+.rai-auth-login-v1 .toggle-password.active{
+    color: var(--wa-green-dark);
 }
 
-.uaui-register {
-  margin: 1.75rem 0 0;
-  color: var(--uaui-muted);
-  font-size: .85rem;
-  text-align: center;
+.rai-auth-login-v1 .forgot-link{
+    font-size: clamp(0.85rem, 1.6vh, 1rem);
+    font-weight: 600;
+    color: var(--wa-green-dark);
+    text-decoration: none;
 }
+
+.rai-auth-login-v1 .forgot-link:hover{
+    text-decoration: underline;
+}
+
+/* Sign in button */
+.rai-auth-login-v1 .btn-signin{
+    background: linear-gradient(135deg, var(--wa-green) 0%, var(--wa-green-dark) 100%);
+    border: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: clamp(0.98rem, 1.9vh, 1.15rem);
+    padding: clamp(0.55rem, 1.8vh, 1rem) 1rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px -8px rgba(29, 168, 81, 0.55);
+    transition: box-shadow 0.15s ease, transform 0.12s ease, filter 0.15s ease;
+}
+
+.rai-auth-login-v1 .btn-signin:hover{
+    filter: brightness(1.04);
+    color: #ffffff;
+    box-shadow: 0 12px 24px -8px rgba(29, 168, 81, 0.6);
+    transform: translateY(-1px);
+}
+
+.rai-auth-login-v1 .btn-signin:active{
+    transform: translateY(0);
+    box-shadow: 0 6px 14px -8px rgba(29, 168, 81, 0.5);
+}
+
+/* Divider */
+.rai-auth-login-v1 .divider{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #9AA6A0;
+    font-size: clamp(0.82rem, 1.5vh, 0.98rem);
+}
+
+.rai-auth-login-v1 .divider::before,
+.rai-auth-login-v1 .divider::after{
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #E3E8E6;
+}
+
+.rai-auth-login-v1 .divider span{
+    padding: 0 0.9rem;
+}
+
+/* Social login buttons */
+.rai-auth-login-v1 .social-login-list{
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.rai-auth-login-v1 .btn-social-login{
+    background: #ffffff;
+    border: 1.5px solid #E3E8E6;
+    color: #24352c;
+    font-weight: 600;
+    font-size: clamp(0.92rem, 1.7vh, 1.08rem);
+    padding: clamp(0.5rem, 1.7vh, 0.95rem) 1rem;
+    border-radius: 10px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.rai-auth-login-v1 .btn-social-login:hover:not(:disabled){
+    background: #F7F9F8;
+    border-color: #D3DAD7;
+    box-shadow: 0 6px 16px -10px rgba(15, 40, 28, 0.35);
+    transform: translateY(-1px);
+}
+
+.rai-auth-login-v1 .btn-social-login:disabled{
+    opacity: 1;
+    cursor: not-allowed;
+    background: #ffffff;
+    color: #24352c;
+}
+
+.rai-auth-login-v1 .signup-section{
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #E3E8E6;
+}
+
+/* Sign up text */
+.rai-auth-login-v1 .signup-text{
+    font-size: clamp(0.88rem, 1.6vh, 1.02rem);
+    color: #6b7d75;
+}
+
+.rai-auth-login-v1 .signup-link{
+    color: var(--wa-green-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rai-auth-login-v1 .signup-link:hover{
+    text-decoration: underline;
+}
+
+/* Compact, viewport-aware vertical rhythm for the form — overrides
+   Bootstrap's fixed rem spacing utilities so the whole card always
+   fits within the viewport height without needing to scroll, while
+   growing to fill taller viewports instead of leaving dead space. */
+.rai-auth-login-v1 .form-card .mb-4{
+    margin-bottom: clamp(0.6rem, 2.2vh, 2rem) !important;
+}
+
+.rai-auth-login-v1 .form-card .mb-3{
+    margin-bottom: clamp(0.5rem, 1.8vh, 1.5rem) !important;
+}
+
+.rai-auth-login-v1 .form-card .mb-2{
+    margin-bottom: clamp(0.35rem, 1.2vh, 0.75rem) !important;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 
 @media (max-width: 991.98px) {
-  .uaui-auth {
-    grid-template-columns: minmax(0, 1fr);
-  }
+    .rai-auth-login-v1 .right-panel{
+        height: 100%;
+        background:
+            linear-gradient(180deg, rgba(11, 31, 23, 0.04) 0%, rgba(11, 31, 23, 0) 220px),
+            #F4F6F5;
+    }
 
-  .uaui-auth-brand {
-    display: none;
-  }
-
-  .uaui-auth-form-panel {
-    min-height: 100vh;
-    padding: 2.5rem 1.25rem;
-  }
-
-  .uaui-mobile-brand {
-    display: inline-flex;
-  }
+    .rai-auth-login-v1 .form-card{
+        box-shadow: 0 12px 30px -12px rgba(15, 40, 28, 0.14);
+    }
 }
 
-@media (max-width: 420px) {
-  .uaui-login-options {
-    align-items: flex-start;
-  }
+@media (max-width: 575.98px) {
+    .rai-auth-login-v1 .right-panel{
+        padding: 1rem 1rem;
+    }
+
+    .rai-auth-login-v1 .form-card{
+        padding: clamp(1.25rem, 3.5vh, 1.75rem) 1.25rem;
+        border-radius: 16px;
+    }
+
+    .rai-auth-login-v1 .welcome-title{
+        font-size: clamp(1.1rem, 4vh, 1.35rem);
+    }
+
+    .rai-auth-login-v1 .welcome-logo{
+        height: clamp(48px, 9vh, 72px);
+    }
+
+    .rai-auth-login-v1 .brand-logo-full-dark{
+        height: clamp(38px, 7vh, 56px);
+    }
 }
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .rai-auth-login-v1 .left-panel-content{
+        padding: clamp(1.25rem, 4vh, 2.25rem) 2.25rem;
+    }
+}
+
+/* =========================================================
+   TABLET + MOBILE HEIGHT / SCROLL FIX
+   Keep the complete form reachable on short and narrow viewports.
+   The page grows with its content and the document scrolls naturally.
+   ========================================================= */
+@media (max-width: 991.98px) {
+    .rai-auth-body {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .rai-auth-login-v1 {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow: visible;
+    }
+
+    .rai-auth-login-v1 .auth-row {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+
+    .rai-auth-login-v1 .right-panel {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        overflow: visible;
+        padding: clamp(1.25rem, 4vh, 2.5rem) 1.25rem;
+    }
+
+    .rai-auth-login-v1 .form-card {
+        max-height: none;
+        overflow: visible;
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .rai-auth-login-v1 .right-panel {
+        padding: 1rem 0.875rem;
+    }
+
+    .rai-auth-login-v1 .form-card {
+        width: 100%;
+    }
+}
+
+/* =========================================================
