@@ -1,26 +1,18 @@
-import ApiResponseBody from "./api-response-body.js";
-
-/** HTTP status plus the normalized application response body. */
+/**
+ * Transport-level API response.
+ *
+ * `response` is the backend body as received (parsed JSON, text, or null).
+ * No backend-specific fields are inspected or normalized here.
+ */
 export default class ApiResponse {
-  constructor(httpStatus = 0, response = new ApiResponseBody()) {
+  constructor(httpStatus = 0, response = null) {
     this.httpStatus = Number(httpStatus) || 0;
-    this.response = response instanceof ApiResponseBody
-      ? response
-      : new ApiResponseBody(response);
+    this.response = response;
   }
 
+  /** True when the HTTP status is in the 2xx range. */
   get isSuccess() {
-    return this.httpStatus >= 200
-      && this.httpStatus < 300
-      && this.response.errorCode === 200
-      && !this.response.error;
-  }
-
-  get isOtp() {
-    return this.httpStatus >= 200
-      && this.httpStatus < 300
-      && this.response.errorCode === 201
-      && !this.response.error;
+    return this.httpStatus >= 200 && this.httpStatus < 300;
   }
 
   get isUnauthorized() {
@@ -28,18 +20,10 @@ export default class ApiResponse {
   }
 
   get hasError() {
-    return this.response.error || this.httpStatus >= 400 || this.httpStatus === 0;
+    return this.httpStatus === 0 || this.httpStatus >= 400;
   }
 
   get hasRedirect() {
-    return this.httpStatus === 302;
-  }
-
-  get message() {
-    return this.response.message;
-  }
-
-  get data() {
-    return this.response.data;
+    return this.httpStatus >= 300 && this.httpStatus < 400;
   }
 }
