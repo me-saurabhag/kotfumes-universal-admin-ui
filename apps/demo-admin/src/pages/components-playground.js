@@ -1,4 +1,4 @@
-import { PinInput } from "@universal-admin-ui/core";
+import { PinInput, DatePicker } from "@universal-admin-ui/core";
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -103,6 +103,110 @@ function renderPinInputCard() {
   return card;
 }
 
+function renderDatePickerCard() {
+  const card = el("section", "playground-card playground-card--live");
+  card.id = "date-picker";
+  const header = el("div", "playground-card__header");
+  const identity = el("div", "playground-card__identity");
+  identity.append(el("span", "playground-card__number", "02"));
+  const heading = el("div");
+  heading.append(
+    el("h2", "playground-card__title", "DatePicker"),
+    el("p", "playground-card__description", "Calendar popup with min/max limits, disabled dates और format support.")
+  );
+  identity.append(heading);
+  header.append(identity, el("span", "playground-status playground-status--live", "Live component"));
+  card.append(header);
+
+  const demo = el("div", "playground-live-demo");
+  const picker = el("div", "rai-date-picker");
+  picker.dataset.min = "2026-12-01";
+  picker.dataset.max = "2027-12-31";
+  picker.dataset.disabledDates = '["2026-12-25"]';
+  picker.dataset.displayFormat = "d/m/Y";
+
+  const label = el("label", "form-label fw-semibold", "Select a date");
+  label.htmlFor = "demo-date-input";
+  const wrap = el("div", "rai-date-picker__control-wrap");
+  const input = el("input", "form-control rai-date-picker__input");
+  input.id = "demo-date-input";
+  input.type = "text";
+  input.readOnly = true;
+  input.placeholder = "DD/MM/YYYY";
+  input.autocomplete = "off";
+  input.dataset.raiDatePickerInput = "";
+  input.setAttribute("aria-haspopup", "dialog");
+  input.setAttribute("aria-expanded", "false");
+
+  const toggle = el("button", "rai-date-picker__toggle");
+  toggle.type = "button";
+  toggle.dataset.raiDatePickerToggle = "";
+  toggle.setAttribute("aria-label", "Open calendar");
+  toggle.textContent = "▦";
+  wrap.append(input, toggle);
+
+  const calendar = el("div", "rai-date-picker__calendar");
+  calendar.dataset.raiDatePickerCalendar = "";
+  calendar.hidden = true;
+  calendar.setAttribute("role", "dialog");
+  calendar.setAttribute("aria-label", "Choose date");
+
+  const calHeader = el("div", "rai-date-picker__header");
+  const previous = el("button", "rai-date-picker__nav", "‹");
+  previous.type = "button";
+  previous.dataset.raiDatePickerPrev = "";
+  previous.setAttribute("aria-label", "Previous month");
+  const selectors = el("div", "rai-date-picker__selectors");
+  const month = el("select", "form-select form-select-sm");
+  month.dataset.raiDatePickerMonth = "";
+  month.setAttribute("aria-label", "Month");
+  const year = el("select", "form-select form-select-sm");
+  year.dataset.raiDatePickerYear = "";
+  year.setAttribute("aria-label", "Year");
+  selectors.append(month, year);
+  const next = el("button", "rai-date-picker__nav", "›");
+  next.type = "button";
+  next.dataset.raiDatePickerNext = "";
+  next.setAttribute("aria-label", "Next month");
+  calHeader.append(previous, selectors, next);
+
+  const weekdays = el("div", "rai-date-picker__weekdays");
+  weekdays.setAttribute("aria-hidden", "true");
+  for (const day of ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]) weekdays.append(el("span", "", day));
+  const days = el("div", "rai-date-picker__days");
+  days.dataset.raiDatePickerDays = "";
+
+  const footer = el("div", "rai-date-picker__footer");
+  const clear = el("button", "", "Clear");
+  clear.type = "button";
+  clear.dataset.raiDatePickerClear = "";
+  const today = el("button", "", "Today");
+  today.type = "button";
+  today.dataset.raiDatePickerToday = "";
+  footer.append(clear, today);
+
+  calendar.append(calHeader, weekdays, days, footer);
+  wrap.append(calendar);
+  picker.append(label, wrap);
+  demo.append(picker);
+
+  const output = el("div", "playground-output mt-3");
+  output.setAttribute("aria-live", "polite");
+  output.textContent = "Selected date: कोई तारीख नहीं";
+  demo.append(output);
+  card.append(demo);
+
+  card.append(el("p", "playground-card__note", "Demo limits: 01/12/2026 से 31/12/2027। 25/12/2026 को disabled रखा गया है। Date local browser पर ही रहती है।"));
+
+  const instance = new DatePicker(picker);
+  input.addEventListener("change", () => {
+    output.textContent = instance.getValue()
+      ? `Selected date: ${input.value} (ISO: ${instance.getValue()})`
+      : "Selected date: कोई तारीख नहीं";
+  });
+  return card;
+}
+
 function renderPendingCard(component) {
   const card = el("section", "playground-card");
   card.id = component.id;
@@ -155,7 +259,7 @@ export function renderComponentsPlayground(root) {
   }
 
   const grid = el("div", "playground-grid");
-  grid.append(renderPinInputCard());
+  grid.append(renderPinInputCard(), renderDatePickerCard());
   for (const component of componentCards) grid.append(renderPendingCard(component));
 
   const footer = el("footer", "playground-footer");
