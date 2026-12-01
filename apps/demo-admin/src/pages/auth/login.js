@@ -189,6 +189,13 @@ export function renderLoginPage(root, config) {
   const passwordGroup = element("div", "mb-2");
   const passwordLabel = element("label", "form-label field-label", login.password?.label ?? "Password");
   passwordLabel.htmlFor = "password";
+  const passwordHeader = element("div", "v5-password-header");
+  passwordHeader.append(passwordLabel);
+  if (variant === "v5" && login.showForgotPassword !== false && login.forgotPasswordUrl) {
+    const forgot = element("a", "forgot-link", login.forgotPasswordLabel ?? "Forgot Password?");
+    forgot.href = login.forgotPasswordUrl;
+    passwordHeader.append(forgot);
+  }
   const passwordInputGroup = element("div", "input-group custom-input-group");
   const lockIcon = element("span", "input-group-text custom-input-icon border-end-0 order-first");
   lockIcon.setAttribute("aria-hidden", "true");
@@ -215,7 +222,7 @@ export function renderLoginPage(root, config) {
     toggle.setAttribute("aria-pressed", String(visible));
   });
   passwordInputGroup.append(lockIcon, password, toggle);
-  passwordGroup.append(passwordLabel, passwordInputGroup);
+  passwordGroup.append(variant === "v5" ? passwordHeader : passwordLabel, passwordInputGroup);
 
   form.append(emailGroup, passwordGroup);
 
@@ -232,8 +239,8 @@ export function renderLoginPage(root, config) {
     form.append(keepRow);
   }
 
-  if (login.showForgotPassword !== false && login.forgotPasswordUrl) {
-    const forgotWrap = element("div", variant === "v5" ? "v5-forgot-wrap" : "text-end mb-4");
+  if (variant !== "v5" && login.showForgotPassword !== false && login.forgotPasswordUrl) {
+    const forgotWrap = element("div", "text-end mb-4");
     const forgot = element("a", "forgot-link", login.forgotPasswordLabel ?? "Forgot Password?");
     forgot.href = login.forgotPasswordUrl;
     forgotWrap.append(forgot);
@@ -274,7 +281,11 @@ export function renderLoginPage(root, config) {
       socialList.append(button);
     }
     socialSection.append(socialList);
-    card.append(socialSection);
+    if (variant === "v5") {
+      card.insertBefore(socialSection, form);
+    } else {
+      card.append(socialSection);
+    }
   }
 
   if (login.showRegisterLink && login.registerUrl) {
