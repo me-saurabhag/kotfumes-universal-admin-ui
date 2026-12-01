@@ -1,4 +1,4 @@
-import { PinInput, DatePicker } from "@universal-admin-ui/core";
+import { PinInput, DatePicker, StatusDialog } from "@universal-admin-ui/core";
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -8,11 +8,6 @@ function el(tag, className, text) {
 }
 
 const componentCards = [
-  {
-    id: "status-dialog", number: "03", title: "StatusDialog",
-    description: "Success, Failed, Pending, Warning और Location dialogs.",
-    checks: ["सभी पाँच dialog types", "Primary / secondary callbacks", "Cancellable mode", "Auto close"],
-  },
   {
     id: "otp-manager", number: "04", title: "OtpManager",
     description: "OTP entry, verification callback, resend callback और countdown.",
@@ -202,6 +197,115 @@ function renderDatePickerCard() {
   return card;
 }
 
+function renderStatusDialogCard() {
+  const card = el("section", "playground-card playground-card--live");
+  card.id = "status-dialog";
+  const header = el("div", "playground-card__header");
+  const identity = el("div", "playground-card__identity");
+  identity.append(el("span", "playground-card__number", "03"));
+  const heading = el("div");
+  heading.append(
+    el("h2", "playground-card__title", "StatusDialog"),
+    el("p", "playground-card__description", "Bootstrap modal based status feedback: Success, Failed, Pending, Warning और Location.")
+  );
+  identity.append(heading);
+  header.append(identity, el("span", "playground-status playground-status--live", "Live component"));
+  card.append(header);
+
+  const demo = el("div", "playground-live-demo");
+  demo.append(el("p", "text-secondary small mb-3", "किसी भी button पर क्लिक करके अलग-अलग dialog states देखें।"));
+  const buttons = el("div", "d-flex flex-wrap gap-2");
+  const output = el("div", "playground-output mt-3");
+  output.setAttribute("aria-live", "polite");
+  output.textContent = "Callback output यहाँ दिखाई देगा।";
+
+  const cases = [
+    ["Success", "btn btn-sm btn-success", () => StatusDialog.success({
+      title: "Payment Successful",
+      message: "आपका payment सफलतापूर्वक पूरा हो गया है। Transaction reference: TXN-2026-001.",
+      onOk: () => { output.textContent = "Success: OK callback चला।"; },
+    })],
+    ["Failed", "btn btn-sm btn-danger", () => StatusDialog.failed({
+      title: "Payment Failed",
+      message: "Payment पूरा नहीं हो पाया। कृपया दोबारा कोशिश करें।",
+      onOk: () => { output.textContent = "Failed: OK callback चला।"; },
+    })],
+    ["Pending", "btn btn-sm btn-warning", () => StatusDialog.pending({
+      title: "Request Pending",
+      message: "आपकी request process हो रही है। कुछ समय बाद status check करें।",
+      onOk: () => { output.textContent = "Pending: OK callback चला।"; },
+    })],
+    ["Warning", "btn btn-sm btn-outline-warning", () => StatusDialog.warning({
+      title: "Duplicate Session",
+      message: "एक active session पहले से मौजूद है। क्या आप पुराना session बंद करना चाहते हैं?",
+      yesText: "Yes, close it",
+      cancelText: "Keep session",
+      onYes: () => { output.textContent = "Warning: Yes callback चला।"; },
+      onCancel: () => { output.textContent = "Warning: Cancel callback चला।"; },
+    })],
+    ["Location", "btn btn-sm btn-info", () => StatusDialog.location({
+      title: "Location Permission",
+      message: "इस demo में location access नहीं माँगा जाएगा। यह केवल dialog presentation दिखाता है।",
+      onOk: () => { output.textContent = "Location: OK callback चला।"; },
+    })],
+    ["Auto close (2s)", "btn btn-sm btn-outline-secondary", () => StatusDialog.success({
+      title: "Auto close demo",
+      message: "यह dialog दो सेकंड बाद अपने आप बंद हो जाएगा।",
+      autoClose: 2000,
+    })],
+  ];
+  for (const [label, className, action] of cases) {
+    const button = el("button", className, label);
+    button.type = "button";
+    button.addEventListener("click", action);
+    buttons.append(button);
+  }
+  demo.append(buttons, output);
+  card.append(demo, el("p", "playground-card__note", "सभी dialogs local demo हैं। Warning में Yes/Cancel callbacks जाँचे जा सकते हैं; कोई backend action नहीं होता।"));
+  return card;
+}
+
+function createStatusDialogMarkup() {
+  const modal = el("div", "modal fade rai-status-dialog");
+  modal.id = "admin-ui-status-dialog";
+  modal.tabIndex = -1;
+  modal.setAttribute("aria-hidden", "true");
+  modal.setAttribute("aria-labelledby", "admin-ui-status-title");
+  modal.setAttribute("aria-describedby", "admin-ui-status-message");
+
+  const dialog = el("div", "modal-dialog modal-dialog-centered rai-status-dialog-dialog");
+  const content = el("div", "modal-content rai-status-dialog-content rai-status-dialog-success");
+  content.dataset.statusContent = "";
+
+  const body = el("div", "modal-body rai-status-dialog-body");
+  const badge = el("div", "rai-status-dialog-icon-badge");
+  badge.dataset.statusIcon = "";
+  badge.setAttribute("aria-hidden", "true");
+
+  const title = el("h3", "rai-status-dialog-title");
+  title.id = "admin-ui-status-title";
+  title.dataset.statusTitle = "";
+  const message = el("p", "rai-status-dialog-message");
+  message.id = "admin-ui-status-message";
+  message.dataset.statusMessage = "";
+
+  const actions = el("div", "rai-status-dialog-actions");
+  const primary = el("button", "btn rai-status-dialog-primary-button", "OK");
+  primary.type = "button";
+  primary.dataset.statusPrimary = "";
+  const secondary = el("button", "btn rai-status-dialog-secondary-button", "Cancel");
+  secondary.type = "button";
+  secondary.dataset.statusSecondary = "";
+  secondary.hidden = true;
+  actions.append(primary, secondary);
+
+  body.append(badge, title, message, actions);
+  content.append(body);
+  dialog.append(content);
+  modal.append(dialog);
+  return modal;
+}
+
 function renderPendingCard(component) {
   const card = el("section", "playground-card");
   card.id = component.id;
@@ -254,13 +358,13 @@ export function renderComponentsPlayground(root) {
   }
 
   const grid = el("div", "playground-grid");
-  grid.append(renderPinInputCard(), renderDatePickerCard());
+  grid.append(renderPinInputCard(), renderDatePickerCard(), renderStatusDialogCard());
   for (const component of componentCards) grid.append(renderPendingCard(component));
 
   const footer = el("footer", "playground-footer");
   footer.textContent = "कोई real OTP, PIN verification या backend request नहीं भेजी जाती।";
 
-  page.append(topbar, intro, summary, grid, footer);
+  page.append(topbar, intro, summary, grid, footer, createStatusDialogMarkup());
   root.replaceChildren(page);
   document.title = "Component Playground — Universal Admin UI";
   return page;
