@@ -7,7 +7,8 @@
   "module": "./dist/admin-ui-core.js",
   "exports": {
     ".": "./src/index.js",
-    "./styles/core.css": "./styles/core.css"
+    "./styles/core.css": "./styles/core.css",
+    "./styles/pin-input.css": "./styles/pin-input.css"
   },
   "files": [
     "dist",
