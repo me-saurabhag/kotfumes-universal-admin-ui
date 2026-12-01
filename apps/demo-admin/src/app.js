@@ -1,11 +1,24 @@
 /**
  * Demo Admin application entry point.
- *
- * This application must consume Admin UI Core through its public API.
- * Page rendering, routing, layouts, and services will be implemented in
- * their respective development phases.
+ * The demo consumes the framework's Bootstrap 5.3 foundation and keeps
+ * application configuration and pages outside the Core package.
  */
-
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@universal-admin-ui/core/styles/core.css";
 import "./styles/app.css";
+import "./styles/auth/login.css";
+
+import appConfig from "./config/app.config.js";
+import { renderLoginPage } from "./pages/auth/login.js";
+
+const root = document.querySelector("#app");
+
+if (!root) {
+  throw new Error('Demo Admin root element "#app" was not found.');
+}
+
+if (appConfig.auth.login.enabled) {
+  renderLoginPage(root, appConfig);
+} else {
+  root.textContent = "Authentication pages are disabled in app.config.js.";
+}
