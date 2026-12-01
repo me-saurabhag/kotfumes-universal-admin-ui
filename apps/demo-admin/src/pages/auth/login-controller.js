@@ -1,11 +1,7 @@
 /**
- * Login page controller.
- *
- * This file coordinates the Login UI with the Host Application service.
+ * LoginController coordinates the Login Page with the Host Application.
  * It does not call fetch/apiClient and does not inspect backend response fields.
  */
-import { login } from "../../services/auth/auth.service.js";
-
 function showFeedback(element, message, type = "danger") {
   if (!element) return;
   element.className = `alert alert-${type} mt-2`;
@@ -16,7 +12,6 @@ function showFeedback(element, message, type = "danger") {
 function safeRedirect(candidate, fallback = "/dashboard") {
   try {
     const target = new URL(candidate || fallback, window.location.origin);
-    // Do not allow a backend response to redirect the admin UI to an arbitrary origin.
     if (target.origin !== window.location.origin) return fallback;
     return target.pathname + target.search + target.hash;
   } catch {
@@ -42,37 +37,56 @@ function getBrowserCoordinates() {
   });
 }
 
-export function initializeLoginController(page, options = {}) {
-  const form = page?.querySelector("#loginForm");
-  const emailInput = page?.querySelector("#emailAddress");
-  const passwordInput = page?.querySelector("#password");
-  const submitButton = page?.querySelector("#btnLogin");
-  const feedback = page?.querySelector("#loginFeedback");
+export class LoginController {
+  constructor(page, { authService, ...options } = {}) {
+    if (!page) throw new TypeError("A rendered Login Page is required.");
+    if (!authService || typeof authService.login !== "function") {
+      throw new TypeError("LoginController requires an AuthService instance.");
+    }
 
-  if (!form || !emailInput || !passwordInput || !submitButton) {
-    throw new Error("Login UI is missing required form elements.");
+    this.page = page;
+    this.authService = authService;
+    this.options = options;
+    this.listenerController = new AbortController();
+    this.form = page.querySelector("#loginForm");
+    this.emailInput = page.querySelector("#emailAddress");
+    this.passwordInput = page.querySelector("#password");
+    this.submitButton = page.querySelector("#btnLogin");
+    this.feedback = page.querySelector("#loginFeedback");
+    this.defaultLabel = this.submitButton?.textContent ?? "Sign In";
+    this.handleSubmit = this.handleSubmit.bind(this);
   }
 
-  const defaultLabel = submitButton.textContent;
+  initialize() {
+    if (!this.form || !this.emailInput || !this.passwordInput || !this.submitButton) {
+      throw new Error("Login UI is missing required form elements.");
+    }
 
-  form.addEventListener("submit", async (event) => {
+    this.form.addEventListener("submit", this.handleSubmit, {
+      signal: this.listenerController.signal,
+    });
+
+    return this;
+  }
+
+  async handleSubmit(event) {
     event.preventDefault();
-    showFeedback(feedback, "");
+    showFeedback(this.feedback, "");
 
-    if (!form.reportValidity()) return;
+    if (!this.form.reportValidity()) return;
 
     const credentials = {
-      email: emailInput.value.trim(),
+      email: this.emailInput.value.trim(),
       // Never trim passwords; spaces may be part of a valid password.
-      password: passwordInput.value,
+      password: this.passwordInput.value,
     };
 
-    submitButton.disabled = true;
-    submitButton.textContent = options.loadingLabel ?? "Please wait...";
+    this.submitButton.disabled = true;
+    this.submitButton.textContent = this.options.loadingLabel ?? "Please wait...";
 
     try {
       const coordinates = await getBrowserCoordinates();
-      const result = await login({
+      const result = await this.authService.login({
         ...credentials,
         ...coordinates,
         geoLocation: "NA",
@@ -81,7 +95,7 @@ export function initializeLoginController(page, options = {}) {
       if (result.type === "success") {
         const destination = safeRedirect(
           result.redirectUrl,
-          options.successRedirect ?? "/dashboard",
+          this.options.successRedirect ?? "/dashboard",
         );
         window.location.assign(destination);
         return;
@@ -89,35 +103,30 @@ export function initializeLoginController(page, options = {}) {
 
       if (result.type === "otp") {
         showFeedback(
-          feedback,
+          this.feedback,
           result.message || "OTP verification is required.",
           "info",
         );
-
-        // Host Application can listen for this event and open its OTP UI.
-        page.dispatchEvent(new CustomEvent("admin-ui:otp-required", {
+        this.page.dispatchEvent(new CustomEvent("admin-ui:otp-required", {
           bubbles: true,
           detail: result,
         }));
         return;
       }
 
-      showFeedback(feedback, result.message || "Login failed.");
+      showFeedback(this.feedback, result.message || "Login failed.");
     } catch (error) {
       showFeedback(
-        feedback,
+        this.feedback,
         error?.message || "Unable to connect to the server. Please try again.",
       );
     } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = defaultLabel;
+      this.submitButton.disabled = false;
+      this.submitButton.textContent = this.defaultLabel;
     }
-  });
+  }
 
-  return {
-    destroy() {
-      // The current page renderer replaces the page node on navigation.
-      // Removing that node also releases this listener and its references.
-    },
-  };
+  destroy() {
+    this.listenerController.abort();
+  }
 }
