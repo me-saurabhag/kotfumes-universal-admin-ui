@@ -424,8 +424,11 @@ function renderOtpManagerCard() {
   demo.append(actions, output);
   card.append(demo, el("p", "playground-card__note", "Test: कोई भी 6 digits डालकर Verify करें। Resend timer केवल 10 seconds का है। Edit Mobile और Close callbacks भी उपलब्ध हैं।"));
 
-  const manager = new OtpManager({ modalId: "admin-ui-otp-modal", otpLength: 6, timer: 10 });
+  // The modal markup is appended to the document after this card is rendered.
+  // Create OtpManager lazily on the first click, when its modal element exists.
+  let manager = null;
   open.addEventListener("click", () => {
+    manager ??= new OtpManager({ modalId: "admin-ui-otp-modal", otpLength: 6, timer: 10 });
     manager.open({
       mobile: "+91 98765 43210",
       timer: 10,
