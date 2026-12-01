@@ -24,6 +24,24 @@ function safeRedirect(candidate, fallback = "/dashboard") {
   }
 }
 
+function getBrowserCoordinates() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("Your browser does not support location access."));
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => resolve({
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+      }),
+      () => reject(new Error("Location permission is required to sign in. Please allow location access and try again.")),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
+    );
+  });
+}
+
 export function initializeLoginController(page, options = {}) {
   const form = page?.querySelector("#loginForm");
   const emailInput = page?.querySelector("#emailAddress");
@@ -53,7 +71,12 @@ export function initializeLoginController(page, options = {}) {
     submitButton.textContent = options.loadingLabel ?? "Please wait...";
 
     try {
-      const result = await login(credentials);
+      const coordinates = await getBrowserCoordinates();
+      const result = await login({
+        ...credentials,
+        ...coordinates,
+        geoLocation: "NA",
+      });
 
       if (result.type === "success") {
         const destination = safeRedirect(
