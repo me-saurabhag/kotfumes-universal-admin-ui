@@ -493,7 +493,7 @@ export function renderComponentsPlayground(root) {
   );
 
   const summary = el("div", "playground-summary");
-  for (const [value, labelText] of [["04", "Components"], ["01", "Live demo"], ["Demo", "No backend required"]]) {
+  for (const [value, labelText] of [["04", "Components"], ["04", "Live demos"], ["Demo", "No backend required"]]) {
     const item = el("div", "playground-summary__item");
     item.append(el("strong", "", value), el("span", "", labelText));
     summary.append(item);
