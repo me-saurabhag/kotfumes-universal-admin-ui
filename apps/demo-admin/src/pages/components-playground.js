@@ -9,11 +9,6 @@ function el(tag, className, text) {
 
 const componentCards = [
   {
-    id: "date-picker", number: "02", title: "DatePicker",
-    description: "Calendar popup, month/year navigation और date restrictions.",
-    checks: ["Min और max date", "Disabled dates", "Today और clear", "Display format"],
-  },
-  {
     id: "status-dialog", number: "03", title: "StatusDialog",
     description: "Success, Failed, Pending, Warning और Location dialogs.",
     checks: ["सभी पाँच dialog types", "Primary / secondary callbacks", "Cancellable mode", "Auto close"],
