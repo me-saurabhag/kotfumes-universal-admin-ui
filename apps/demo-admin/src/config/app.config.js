@@ -276,10 +276,10 @@ const appConfig = {
   },
 
   api: {
-    baseUrl: "",
+    baseUrl: "https://newsnetworksindia.com",
     endpoints: {
-      login: "/auth/login",
-      logout: "/auth/logout",
+      login: "/login",
+      logout: "/logout",
       currentUser: "/auth/me",
     },
   },
