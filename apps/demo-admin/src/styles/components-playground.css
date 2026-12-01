@@ -248,3 +248,25 @@
   .playground-card__header { flex-direction: column; }
   .playground-checks ul { grid-template-columns: 1fr; }
 }
+
+.playground-card--live { overflow:visible; }
+.playground-live-demo {
+  margin:18px 0 14px;
+  padding:18px;
+  background:#fafcfb;
+  border:1px solid #e7eee8;
+  border-radius:10px;
+}
+.playground-output {
+  padding:10px 12px;
+  color:#35543b;
+  background:#edf5ee;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:650;
+}
+.playground-status--live {
+  color:#236b35;
+  background:#eaf5ec;
+}
+.rai-date-picker { max-width:360px; }
