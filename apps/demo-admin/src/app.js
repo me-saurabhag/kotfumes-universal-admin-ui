@@ -29,7 +29,7 @@ if (!root) {
   throw new Error('Demo Admin root element "#app" was not found.');
 }
 
-const currentPath = window.location.pathname.replace(/\\/+$/, "") || "/";
+const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 
 if (currentPath === "/components" || currentPath === "/components-playground") {
   renderComponentsPlayground(root);
