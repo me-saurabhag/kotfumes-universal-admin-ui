@@ -1,0 +1,89 @@
+/* Registration and password recovery pages — Demo Admin only. */
+.rai-auth-body{min-height:100%;margin:0}
+.uaui-auth-page{--uaui-auth-button:#267657;--uaui-auth-button-text:#fff;--uaui-auth-button-hover:#1d6047;--uaui-auth-text:#18382c;--uaui-auth-input-bg:#fff;--uaui-auth-input-text:#263a35;--uaui-auth-input-border:#dce5df;--uaui-auth-focus:#267657;--uaui-auth-panel:#09271c;--uaui-auth-accent:#fcce03;min-height:100vh;min-height:100dvh;color:var(--uaui-auth-text);font-family:"Instrument Sans",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f3f6f4}
+.uaui-auth-page *{box-sizing:border-box}
+.uaui-auth-shell{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,1fr)}
+.uaui-auth-brand-panel{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:clamp(28px,5vw,76px);color:#f3faf5;background:var(--uaui-auth-panel)}
+.uaui-auth-brand-panel:before,.uaui-auth-brand-panel:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.uaui-auth-brand-panel:before{width:560px;height:560px;right:-220px;top:8%;background:radial-gradient(circle,rgba(37,211,102,.15),transparent 68%)}
+.uaui-auth-brand-panel:after{width:340px;height:340px;left:-160px;bottom:-170px;background:radial-gradient(circle,rgba(252,206,3,.08),transparent 70%)}
+.uaui-auth-brand-content{width:min(100%,560px);display:flex;flex-direction:column;gap:clamp(18px,3vh,30px)}
+.uaui-auth-brand-logo img{display:block;max-width:220px;max-height:76px;object-fit:contain;object-position:left center}
+.uaui-auth-headline{font-size:clamp(30px,4vw,54px);line-height:1.12;letter-spacing:-.04em;font-weight:750;margin:0;color:#fff}
+.uaui-auth-headline-accent{color:var(--uaui-auth-accent)}
+.uaui-auth-description{max-width:500px;margin:0;color:#b8cfc1;font-size:16px;line-height:1.7}
+.uaui-auth-features{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.uaui-auth-feature{display:flex;align-items:flex-start;gap:12px}
+.uaui-auth-feature-marker{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;background:rgba(37,211,102,.14);color:#55df89;font-weight:800}
+.uaui-auth-feature-copy{display:grid;gap:3px}
+.uaui-auth-feature-copy strong{font-size:14px;font-weight:650;color:#f4faf6}
+.uaui-auth-feature-copy small{font-size:13px;line-height:1.5;color:#a9c0b3}
+.uaui-auth-trust-note{margin:0;color:#c5d8cd;font-size:13px}
+.uaui-auth-copyright{margin:8px 0 0;color:#88a496;font-size:12px}
+.uaui-auth-content{display:flex;align-items:center;justify-content:center;padding:clamp(24px,5vw,72px);background:#f5f7f6}
+.uaui-auth-card{width:min(100%,520px);padding:clamp(26px,4vw,48px);background:#fff;border:1px solid #e5ebe7;border-radius:20px;box-shadow:0 22px 60px -38px rgba(13,43,28,.35)}
+.uaui-auth-heading{text-align:center;margin:0 0 28px}
+.uaui-auth-heading h2{font-size:clamp(24px,3vw,31px);font-weight:750;letter-spacing:-.035em;color:#183b2b;margin:0 0 8px}
+.uaui-auth-heading p{font-size:14px;line-height:1.6;color:#75847b;margin:0}
+.uaui-auth-notice{font-size:13px}
+.uaui-auth-form{display:grid;gap:17px}
+.uaui-auth-field{min-width:0;display:grid;gap:7px}
+.uaui-auth-field .form-label{font-size:13px;font-weight:650;color:#35483d;margin:0}
+.uaui-auth-input-wrap{display:flex;align-items:center;min-height:48px;border:1px solid var(--uaui-auth-input-border);border-radius:10px;background:var(--uaui-auth-input-bg);overflow:hidden;transition:border-color .15s ease,box-shadow .15s ease}
+.uaui-auth-input-wrap:focus-within{border-color:var(--uaui-auth-focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--uaui-auth-focus) 14%,transparent)}
+.uaui-auth-input-wrap .form-control{min-width:0;min-height:46px;border:0;border-radius:0;background:transparent;color:var(--uaui-auth-input-text);box-shadow:none;padding:11px 13px;font-size:14px}
+.uaui-auth-input-wrap .form-control:focus{box-shadow:none;outline:0}
+.uaui-auth-input-wrap .form-control::placeholder{color:#9aa79f}
+.uaui-auth-password-toggle{align-self:stretch;min-width:58px;border:0;background:transparent;color:#39765a;font-size:12px;font-weight:700;padding:0 12px}
+.uaui-auth-password-toggle:hover{background:rgba(25,115,74,.06);color:#125b39}
+.uaui-auth-field-row{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(0,1.4fr);gap:12px}
+.uaui-auth-country-field .form-select{min-height:48px;border-color:var(--uaui-auth-input-border);font-size:14px}
+.uaui-auth-submit{min-height:49px;border:0;border-radius:10px;background:var(--uaui-auth-button);color:var(--uaui-auth-button-text);font-size:14px;font-weight:700;letter-spacing:.01em;box-shadow:0 9px 20px -13px rgba(22,83,56,.7);transition:background .15s ease,transform .15s ease}
+.uaui-auth-submit:hover{background:var(--uaui-auth-button-hover);color:var(--uaui-auth-button-text);transform:translateY(-1px)}
+.uaui-auth-submit:disabled{opacity:.7;transform:none}
+.uaui-auth-feedback{font-size:13px;margin:0}
+.uaui-auth-footer{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:24px;color:#718078;font-size:13px}
+.uaui-auth-footer a{color:var(--uaui-auth-button);font-weight:700;text-decoration:none}
+.uaui-auth-footer a:hover{text-decoration:underline}
+.uaui-auth-card-logo{display:flex;justify-content:center;margin-bottom:20px}
+.uaui-auth-card-logo img{max-width:190px;max-height:68px;object-fit:contain}
+
+/* V1 — Original KotBot-style split screen: dark brand panel and white form card. */
+.uaui-auth-page--v1 .uaui-auth-brand-panel{background:linear-gradient(155deg,#0b1f17,#0e2a1e)}
+.uaui-auth-page--v1 .uaui-auth-card{border-radius:20px}
+
+/* V2 — Newsroom treatment: crisp navy-green brand panel with compact editorial copy. */
+.uaui-auth-page--v2{--uaui-auth-panel:#102b3a;--uaui-auth-accent:#e6c56a;--uaui-auth-button:#1d6b58;--uaui-auth-focus:#1d6b58}
+.uaui-auth-page--v2 .uaui-auth-brand-panel:before{background:radial-gradient(circle,rgba(78,166,151,.2),transparent 68%)}
+.uaui-auth-page--v2 .uaui-auth-card{border-radius:14px;box-shadow:0 18px 48px -36px rgba(10,32,45,.4)}
+
+/* V3 — Learning portal: warm neutral page and forest-green panel. */
+.uaui-auth-page--v3{--uaui-auth-panel:#183b32;--uaui-auth-accent:#d8c58b;--uaui-auth-button:#315f4d;--uaui-auth-focus:#527e68;background:#f4f1e9}
+.uaui-auth-page--v3 .uaui-auth-content{background:#f4f1e9}
+.uaui-auth-page--v3 .uaui-auth-card{border-radius:24px;box-shadow:0 18px 48px -32px rgba(44,54,42,.28)}
+.uaui-auth-page--v3 .uaui-auth-feature-marker{background:rgba(216,197,139,.16);color:#e4d5a9}
+
+/* V4 — Minimal centered card with optional full-page background image. */
+.uaui-auth-page--v4{display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(circle at 12% 10%,rgba(37,211,102,.09),transparent 30%),#f3f6f4}
+.uaui-auth-page--v4 .uaui-auth-shell{display:block;min-height:0;width:min(100%,540px)}
+.uaui-auth-page--v4 .uaui-auth-content{display:block;padding:0;background:transparent}
+.uaui-auth-page--v4 .uaui-auth-card{width:100%;margin:auto;padding:clamp(28px,5vw,48px);border-radius:20px}
+.uaui-auth-page--v4 .uaui-auth-heading{margin-bottom:24px}
+.uaui-auth-page--v4 .uaui-auth-brand-panel{display:none}
+
+@media(max-width:991.98px){
+ .uaui-auth-shell{grid-template-columns:1fr}
+ .uaui-auth-brand-panel{display:none}
+ .uaui-auth-content{min-height:100vh;min-height:100dvh;padding:28px 18px}
+ .uaui-auth-card{width:min(100%,540px)}
+}
+@media(max-width:575.98px){
+ .uaui-auth-content{align-items:flex-start;padding:22px 14px}
+ .uaui-auth-card{padding:26px 20px;border-radius:16px}
+ .uaui-auth-field-row{grid-template-columns:1fr 1.35fr;gap:9px}
+ .uaui-auth-footer{flex-wrap:wrap}
+ .uaui-auth-page--v4{padding:18px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .uaui-auth-page *,.uaui-auth-page *:before,.uaui-auth-page *:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
