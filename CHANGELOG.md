@@ -5,6 +5,15 @@ All notable project changes will be documented here.
 ## [Unreleased]
 
 ### Added
+- Demo Admin Registration and Forgot Password pages with V1–V4 visual variants.
+- Shared safe DOM renderer and lifecycle-managed auth form controller for registration and password reset.
+- Host Application submission events for registration and password reset; endpoint contracts remain intentionally unassumed.
+- Auth page configuration for country calling codes, optional referral code, password confirmation, and variant branding.
+
+### Changed
+- Demo Admin routes `/register` and `/forgot-password` now render their respective application pages; existing Login page remains unchanged.
+
+### Added
 - Class-based LoginPage, LoginController, and Host Application AuthService.
 - LoginController event-listener cleanup through AbortController.
 - Documentation for backend-managed authentication and class responsibilities.
