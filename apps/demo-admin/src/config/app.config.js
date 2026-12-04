@@ -273,6 +273,157 @@ const appConfig = {
         },
       },
     },
+
+    register: {
+      enabled: true,
+      variant: "v1", // v1, v2, v3, v4
+      title: "Create Your Account",
+      welcomeTitle: "Create Your Account",
+      welcomeDescription: "Sign up to get started.",
+      submitLabel: "Create Account",
+      loginUrl: "/login",
+      loginPrompt: "Already have an account?",
+      loginLabel: "Sign In",
+      branding: {
+        logoOnDark: "https://bot.kotfumes.com/assets/app/images/logo/kotbot2.webp",
+        logoOnLight: "https://bot.kotfumes.com/assets/app/images/logo/kotbot1.webp",
+        logoAlt: "KotBot CRM",
+        headline: "Get Started.",
+        headlineAccent: "Grow With WhatsApp.",
+        description: "Create your account and start connecting, engaging and growing your business on WhatsApp.",
+        features: [
+          { title: "Centralized Inbox", description: "Manage all your WhatsApp conversations in one place." },
+          { title: "Team Collaboration", description: "Assign chats, add internal notes and work together seamlessly." },
+          { title: "Powerful Insights", description: "Track performance and improve customer engagement." },
+          { title: "Secure & Reliable", description: "Enterprise-grade security to keep your data safe." },
+        ],
+        copyright: "© :year WhatsApp CRM. All rights reserved.",
+      },
+      fields: {
+        name: { name: "name", label: "Full Name", placeholder: "Enter your full name", required: true },
+        email: { name: "email", label: "Email Address", placeholder: "Enter your email", required: true },
+        countryCode: {
+          name: "countryCode", label: "Country Code", required: true, defaultCountry: "IN",
+          options: [
+            { code: "91", region: "IN", name: "India" },
+            { code: "1", region: "US", name: "United States" },
+            { code: "44", region: "GB", name: "United Kingdom" },
+          ],
+        },
+        mobile: { name: "mobileNumber", label: "Mobile Number", placeholder: "Enter mobile number", required: true, maxLength: 15 },
+        referral: { enabled: true, name: "refCode", label: "Referral Code (Optional)", placeholder: "Enter referral code", required: false, maxLength: 32 },
+      },
+      variants: {
+        v1: {},
+        v2: {
+          branding: {
+            logoOnDark: "https://newsnetworksindia.com/assets/newsLogo.webp",
+            logoOnLight: "https://newsnetworksindia.com/assets/newsLogo.webp",
+            logoAlt: "News Networks India",
+            headline: "Build Your Newsroom.",
+            headlineAccent: "Tell Every Story.",
+            description: "Create your newsroom account to manage editorial teams, stories and publishing workflows.",
+            features: [
+              { title: "Editorial Workflow", description: "Coordinate stories, drafts and approvals." },
+              { title: "Audience Insights", description: "Understand readership and content performance." },
+              { title: "Publishing Control", description: "Align contributors and publishing schedules." },
+            ],
+            copyright: "© :year News Networks India. All rights reserved.",
+          },
+          welcomeTitle: "Create Newsroom Account",
+          welcomeDescription: "Set up your access to the editorial workspace.",
+          loginPrompt: "Already part of the newsroom?",
+        },
+        v3: {
+          branding: {
+            headline: "Begin With Knowledge.",
+            headlineAccent: "Grow With Faith.",
+            description: "Create your learning account and continue your journey of beneficial knowledge.",
+            features: [
+              { title: "Learn with Purpose", description: "Explore structured courses and carefully curated lessons." },
+              { title: "Trusted Resources", description: "Access learning material prepared with care and clarity." },
+              { title: "Grow Together", description: "Build a consistent learning habit with your community." },
+            ],
+            copyright: "© :year Islamic Education Portal. All rights reserved.",
+            trustNote: "A welcoming space for beneficial knowledge.",
+          },
+          welcomeTitle: "Create Your Learning Account",
+          welcomeDescription: "A new step in your learning journey begins here.",
+        },
+        v4: {
+          branding: {
+            headline: "",
+            headlineAccent: "",
+            description: "",
+            features: [],
+            copyright: "",
+          },
+          welcomeTitle: "Create Your Account",
+          welcomeDescription: "Enter your details to get started.",
+        },
+      },
+    },
+
+    forgotPassword: {
+      enabled: true,
+      variant: "v1", // v1, v2, v3, v4
+      title: "Reset Your Password",
+      description: "Enter your email and choose a new password for your account.",
+      welcomeTitle: "Reset Your Password",
+      welcomeDescription: "Enter your email and choose a new password for your account.",
+      submitLabel: "Update Password",
+      loginUrl: "/login",
+      loginPrompt: "Remembered your password?",
+      loginLabel: "Back to Sign In",
+      email: { name: "email", label: "Email Address", placeholder: "Enter your registered email" },
+      password: { name: "password", label: "New Password", placeholder: "Enter new password", minLength: 8 },
+      passwordConfirmation: { name: "password_confirmation", label: "Re-Type Password", placeholder: "Re-enter new password" },
+      branding: {
+        logoOnDark: "https://bot.kotfumes.com/assets/app/images/logo/kotbot2.webp",
+        logoOnLight: "https://bot.kotfumes.com/assets/app/images/logo/kotbot1.webp",
+        logoAlt: "Application Logo",
+        headline: "A Fresh Start.",
+        headlineAccent: "A Secure Account.",
+        description: "Choose a new password to get back to your workspace.",
+        features: [
+          { title: "Secure Access", description: "Protect your account with a strong password." },
+          { title: "Private by Design", description: "Your credentials stay under your control." },
+        ],
+        copyright: "© :year All rights reserved.",
+      },
+      variants: {
+        v1: {},
+        v2: {
+          branding: {
+            logoOnDark: "https://newsnetworksindia.com/assets/newsLogo.webp",
+            logoOnLight: "https://newsnetworksindia.com/assets/newsLogo.webp",
+            logoAlt: "News Networks India",
+            headline: "Back to the Newsroom.",
+            headlineAccent: "Securely.",
+            description: "Set a new password for your editorial workspace.",
+            copyright: "© :year News Networks India. All rights reserved.",
+          },
+          welcomeTitle: "Reset Newsroom Password",
+          welcomeDescription: "Choose a new password for your newsroom account.",
+        },
+        v3: {
+          branding: {
+            headline: "Continue Learning.",
+            headlineAccent: "With Confidence.",
+            description: "Set a new password and continue your learning journey.",
+            copyright: "© :year Islamic Education Portal. All rights reserved.",
+            trustNote: "Your learning journey is waiting.",
+          },
+          welcomeTitle: "Reset Your Learning Password",
+          welcomeDescription: "Create a new password to continue.",
+        },
+        v4: {
+          branding: { headline: "", headlineAccent: "", description: "", features: [], copyright: "" },
+          welcomeTitle: "Choose a New Password",
+          welcomeDescription: "Enter your registered email and new password.",
+        },
+      },
+    },
   },
 
   api: {
