@@ -1,7 +1,7 @@
 /**
  * Demo application configuration.
  * Brand assets and icon sprite are reused from the approved Laravel Admin UI.
- * Login variants v2-v4 remain reserved for later iterations.
+ * Registration and password reset support four independent design variants.
  */
 const appConfig = {
   app: {
