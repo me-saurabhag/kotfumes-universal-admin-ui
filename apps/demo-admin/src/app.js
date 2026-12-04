@@ -11,6 +11,7 @@ import "@universal-admin-ui/core/styles/status-dialog.css";
 import "@universal-admin-ui/core/styles/otp-dialog.css";
 import "./styles/app.css";
 import "./styles/auth/login.css";
+import "./styles/auth/auth-pages.css";
 import "./styles/components-playground.css";
 
 import appConfig from "./config/app.config.js";
@@ -18,6 +19,9 @@ import { LoginPage } from "./pages/auth/login.js";
 import { LoginController } from "./pages/auth/login-controller.js";
 import { AuthService } from "./services/auth/auth.service.js";
 import { renderComponentsPlayground } from "./pages/components-playground.js";
+import { RegisterPage } from "./pages/auth/register-page.js";
+import { ForgotPasswordPage } from "./pages/auth/forgot-password-page.js";
+import { AuthFormController } from "./pages/auth/auth-form-controller.js";
 
 const root = document.querySelector("#app");
 
@@ -39,6 +43,12 @@ const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 
 if (currentPath === "/components" || currentPath === "/components-playground") {
   renderComponentsPlayground(root);
+} else if (currentPath === "/register" && appConfig.auth.register?.enabled) {
+  const page = new RegisterPage(root, appConfig).render();
+  new AuthFormController(page, { kind: "register" }).initialize();
+} else if (currentPath === "/forgot-password" && appConfig.auth.forgotPassword?.enabled) {
+  const page = new ForgotPasswordPage(root, appConfig).render();
+  new AuthFormController(page, { kind: "forgot-password" }).initialize();
 } else if (appConfig.auth.login.enabled) {
   const loginPage = new LoginPage(root, appConfig).render();
   const authService = new AuthService();
