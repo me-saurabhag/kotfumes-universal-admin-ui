@@ -19,6 +19,6 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install --legacy-peer-deps --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund --package-lock=false
       - name: Build and unit tests
         run: npm run check
