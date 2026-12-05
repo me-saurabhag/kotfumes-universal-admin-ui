@@ -3,6 +3,7 @@ import { ComponentRegistry } from "../packages/core/src/components/component-reg
 import { UIComponent } from "../packages/core/src/components/ui-component.js";
 import { UIButton } from "../packages/core/src/components/button.js";
 import { UITextInput } from "../packages/core/src/components/text-input.js";
+import { UICard } from "../packages/core/src/components/card.js";
 
 afterEach(() => { document.body.replaceChildren(); });
 
@@ -37,6 +38,17 @@ describe("UI components", () => {
     expect(element.disabled).toBe(true);
     button.destroy();
     expect(element.isConnected).toBe(false);
+  });
+
+  it("updates Card content without replacing its root DOM element", () => {
+    const card = new UICard({ id: "profile-card", title: "Profile", content: "Initial" });
+    const element = card.render();
+    card.update({ title: "Updated", content: "New content" });
+    expect(card.render()).toBe(element);
+    expect(element.id).toBe("profile-card");
+    expect(element.querySelector(".card-title").textContent).toBe("Updated");
+    expect(element.querySelector(".card-text").textContent).toBe("New content");
+    card.destroy();
   });
 
   it("requires a stable ID for text inputs and cleans up callbacks", () => {
