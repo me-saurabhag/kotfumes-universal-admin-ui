@@ -13,11 +13,9 @@ export class UIButton extends UIComponent {
     button.disabled = Boolean(this.props.disabled);
     if (this.props.ariaLabel) button.setAttribute("aria-label", this.props.ariaLabel);
 
-    if (typeof this.props.onClick === "function") {
-      button.addEventListener("click", (event) => this.props.onClick(event), {
-        signal: this.signal,
-      });
-    }
+    button.addEventListener("click", (event) => {
+      if (typeof this.props.onClick === "function") this.props.onClick(event);
+    }, { signal: this.signal });
 
     this.element = button;
     return button;
