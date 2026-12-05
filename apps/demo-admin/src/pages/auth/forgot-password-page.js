@@ -11,7 +11,7 @@ export class ForgotPasswordPage {
 
   render() {
     if (this.element) return this.element;
-    this.element = AuthPageRenderer.renderAuthPage(this.root, {
+    this.element = AuthPageRenderer.AuthPageRenderer.renderAuthPage(this.root, {
       kind: "forgot-password",
       pageConfig: this.appConfig.auth?.forgotPassword,
       appConfig: this.appConfig,
