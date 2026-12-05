@@ -59,7 +59,7 @@ export class DashboardPage {
   }
 
   getElement(id) {
-    return this.root?.querySelector(`#${CSS.escape(id)}`) ?? null;
+    return Array.from(this.root?.querySelectorAll("[id]") ?? []).find((element) => element.id === id) ?? null;
   }
 
   destroy() {
