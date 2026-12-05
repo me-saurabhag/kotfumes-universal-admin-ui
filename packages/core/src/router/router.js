@@ -217,6 +217,20 @@ export class Router {
     return { keys, regex: new RegExp(`^${escaped}/?$`) };
   }
 
+  update(context = {}) {
+    if (!this.current) return false;
+
+    const nextContext = {
+      ...this.current.route,
+      ...context,
+    };
+
+    this.current.page?.update?.(nextContext);
+    this.current.behaviour?.update?.(nextContext);
+    this.current.route = nextContext;
+    return true;
+  }
+
   cleanupInstances(behaviour, page, controller) {
     controller?.abort();
 
