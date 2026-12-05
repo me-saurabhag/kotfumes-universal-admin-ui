@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { AuthPageRenderer } from "../apps/demo-admin/src/pages/auth/auth-page-renderer.js";
+import { AuthPageRenderer } from "../packages/core/src/index.js";
 import { AuthFormController } from "../apps/demo-admin/src/pages/auth/auth-form-controller.js";
 
 const appConfig = { app: { name: "Test Admin", logo: "https://example.com/logo.svg" } };
