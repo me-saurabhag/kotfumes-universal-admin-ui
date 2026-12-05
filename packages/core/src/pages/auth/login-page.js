@@ -316,10 +316,12 @@ static renderPage(root, config) {
     this.root = root;
     this.config = config;
     this.element = null;
+    this.previousBodyClass = document.body.className;
+    this.previousTitle = document.title;
   }
 
   render() {
-    if (this.element?.isConnected) return this.element;
+    if (this.element) return this.element;
     this.element = LoginPage.renderPage(this.root, this.config);
     return this.element;
   }
@@ -332,8 +334,12 @@ static renderPage(root, config) {
   destroy() {
     this.element?.remove();
     this.element = null;
+    if (this.previousBodyClass !== null) document.body.className = this.previousBodyClass;
+    if (this.previousTitle !== null) document.title = this.previousTitle;
     this.root = null;
     this.config = null;
+    this.previousBodyClass = null;
+    this.previousTitle = null;
   }
 }
 
