@@ -1,6 +1,6 @@
-import { renderAuthPage } from "./auth-page-renderer.js";
+import { AuthPageRenderer } from "./auth-page-renderer.js";
 
-/** Application-level Registration Page. It owns presentation, not registration API logic. */
+/** Application registration Page. It owns presentation, not registration API logic. */
 export class RegisterPage {
   constructor(root, appConfig) {
     if (!root) throw new TypeError("A Registration Page root element is required.");
@@ -10,12 +10,20 @@ export class RegisterPage {
   }
 
   render() {
-    this.element = renderAuthPage(this.root, {
+    if (this.element) return this.element;
+    this.element = AuthPageRenderer.renderAuthPage(this.root, {
       kind: "register",
       pageConfig: this.appConfig.auth?.register,
       appConfig: this.appConfig,
     });
     return this.element;
+  }
+
+  destroy() {
+    this.element?.remove();
+    this.element = null;
+    this.root = null;
+    this.appConfig = null;
   }
 }
 
