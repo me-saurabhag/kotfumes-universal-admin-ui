@@ -1,5 +1,6 @@
 import { PinInput, DatePicker, StatusDialog, OtpManager } from "@universal-admin-ui/core";
 
+export class ComponentsPlaygroundPage {
 static el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -513,6 +514,8 @@ static renderPage(root) {
   root.replaceChildren(page);
   document.title = "Component Playground — Universal Admin UI";
   return page;
+  }
+
   constructor(context) {
     this.context = context;
     this.root = null;
