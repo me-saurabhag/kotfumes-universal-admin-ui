@@ -72,7 +72,7 @@ export class LoginController {
 
   async handleSubmit(event) {
     event.preventDefault();
-    this.showFeedback(this.feedback, "");
+    LoginController.showFeedback(this.feedback, "");
 
     if (!this.form.reportValidity()) return;
 
@@ -86,7 +86,7 @@ export class LoginController {
     this.submitButton.textContent = this.options.loadingLabel ?? "Please wait...";
 
     try {
-      const coordinates = await this.getBrowserCoordinates();
+      const coordinates = await LoginController.getBrowserCoordinates();
       const result = await this.authService.login({
         ...credentials,
         ...coordinates,
@@ -94,7 +94,7 @@ export class LoginController {
       });
 
       if (result.type === "success") {
-        const destination = this.safeRedirect(
+        const destination = LoginController.safeRedirect(
           result.redirectUrl,
           this.options.successRedirect ?? "/dashboard",
         );
@@ -103,7 +103,7 @@ export class LoginController {
       }
 
       if (result.type === "otp") {
-        this.showFeedback(
+        LoginController.showFeedback(
           this.feedback,
           result.message || "OTP verification is required.",
           "info",
@@ -115,9 +115,9 @@ export class LoginController {
         return;
       }
 
-      this.showFeedback(this.feedback, result.message || "Login failed.");
+      LoginController.showFeedback(this.feedback, result.message || "Login failed.");
     } catch (error) {
-      this.showFeedback(
+      LoginController.showFeedback(
         this.feedback,
         error?.message || "Unable to connect to the server. Please try again.",
       );
