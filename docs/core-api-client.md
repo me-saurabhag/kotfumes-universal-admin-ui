@@ -1,34 +1,40 @@
-# Core API Client and Response Format
+# Core API Client
 
-The Core API module is a backend-independent Fetch wrapper. Application pages should not call `fetch()` directly. Put endpoint-specific functions in the consuming app's `src/services/` directory and use the shared Core client.
+The Core API Client is a backend-independent Fetch transport. It returns the original parsed response body and does not impose an application response schema.
 
 ## Public imports
 
-```js
+```javascript
 import {
   apiClient,
-  configureApiClient,
   ApiClient,
+  ApiClientError,
   ApiResponse,
-  ApiResponseBody,
 } from "@universal-admin-ui/core";
 ```
 
-## Configure once at application startup
+## Configuration
 
-```js
-configureApiClient({
-  baseURL: "https://api.example.com/api",
+Configure the shared instance through its class instance method, or create an isolated client:
+
+```javascript
+apiClient.configure({
+  baseURL: "/api",
   timeout: 30000,
-  credentials: "include",
+  credentials: "same-origin",
+});
+
+const isolatedClient = new ApiClient({
+  baseURL: "https://api.example.com",
+  timeout: 15000,
 });
 ```
 
-The base URL can also be left empty for same-origin API routes. Defaults are configured in Core; application-specific values belong in the app configuration/startup layer.
+There is no standalone configuration helper. Application-specific settings belong in the consuming application's configuration and startup layer.
 
 ## Request methods
 
-```js
+```javascript
 const response = await apiClient.get("/users", { page: 1 });
 const created = await apiClient.post("/users", { name: "Asha" });
 const updated = await apiClient.put("/users/7", { name: "Asha" });
@@ -42,71 +48,26 @@ Request options may override `timeout`, `headers`, `credentials`, `redirect`, `c
 
 `FormData` and `Blob` bodies are sent without manually setting a multipart Content-Type header. GET arrays become repeated query parameters; object values are JSON-encoded.
 
-## Standard API response envelope
+## Response contract
 
-All backends should return this shared shape:
+Every received HTTP response is returned in the same wrapper:
 
-```json
+```javascript
 {
-  "error": false,
-  "errorCode": 200,
-  "message": "Request completed",
-  "data": {}
+  httpStatus: 200,
+  response: {
+    // Original backend response body, unchanged
+  }
 }
 ```
 
-- `error: false` means the application operation did not fail.
-- `errorCode: 200` means success.
-- `errorCode: 201` is reserved for an OTP / next-step response.
-- Other application codes indicate application-specific outcomes/errors.
-- HTTP status remains authoritative too: success and OTP require a 2xx HTTP status.
+- `httpStatus` is the HTTP status code.
+- `response` is parsed JSON, response text, or `null` for an empty 204/205 body.
+- `isSuccess`, `isUnauthorized`, `hasError` and `hasRedirect` derive from HTTP status only.
+- Backend-specific fields such as `status`, `success`, `errorCode`, `message`, `data` and `errors` are not interpreted by Core.
 
-The response object exposes:
+If no HTTP response is received, the client throws `ApiClientError` with a code such as `NETWORK_ERROR`, `REQUEST_TIMEOUT` or `REQUEST_CANCELLED`.
 
-| Property | Meaning |
-| --- | --- |
-| `httpStatus` | Actual HTTP status |
-| `response` | Normalized `ApiResponseBody` |
-| `isSuccess` | HTTP 2xx + `errorCode === 200` + no error |
-| `isOtp` | HTTP 2xx + `errorCode === 201` + no error |
-| `isUnauthorized` | HTTP 401 |
-| `hasError` | Application error, HTTP error, or network failure |
-| `hasRedirect` | Followed HTTP redirect |
-| `message` | Normalized message |
-| `data` | Normalized data |
+## Application boundary
 
-Example:
-
-```js
-if (response.isSuccess) {
-  console.log(response.data);
-} else if (response.isOtp) {
-  // Continue to the OTP verification flow.
-} else {
-  console.error(response.message);
-}
-```
-
-## Recommended page/service convention
-
-Keep page modules focused on UI and events. Keep endpoint paths and request mapping in app services. Keep generic HTTP mechanics in Core.
-
-```text
-apps/demo-admin/src/
-  pages/
-    auth/
-      login.js              # UI, form events, loading and error display
-  services/
-    auth.service.js         # login(), logout(), getCurrentUser()
-  config/
-    app.config.js           # app-specific API base URL and endpoint paths
-
-packages/core/src/api/
-  api-client.js             # Fetch requests
-  api-response.js           # HTTP + normalized response helpers
-  api-response-body.js      # Standard response envelope
-  config.js                 # Generic client defaults
-  index.js                  # Public API exports
-```
-
-Do not put page-specific endpoint logic in Core. Do not store sensitive access tokens in localStorage. For browser sessions, prefer Secure, HttpOnly cookies with the appropriate SameSite and CSRF protections. Configure `credentials: "include"` only when the backend's cookie/CORS policy requires it.
+Put endpoint-specific methods and response mapping in the consumer application's `src/services/` directory. Core owns generic HTTP mechanics only. Do not put Page-specific endpoints, backend response mapping or authentication policy into Core.
