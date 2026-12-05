@@ -152,7 +152,7 @@ export class Router {
         return false;
       }
 
-      this.current = { page, behaviour, controller, route: routeContext };
+      this.current = { page, behaviour, controller, route: routeContext, context };
 
       if (!fromHistory) {
         const method = replace || initial ? "replaceState" : "pushState";
@@ -221,13 +221,18 @@ export class Router {
     if (!this.current) return false;
 
     const nextContext = {
-      ...this.current.route,
+      ...this.current.context,
       ...context,
+      route: {
+        ...this.current.route,
+        ...(context.route ?? {}),
+      },
     };
 
     this.current.page?.update?.(nextContext);
     this.current.behaviour?.update?.(nextContext);
-    this.current.route = nextContext;
+    this.current.context = nextContext;
+    this.current.route = nextContext.route;
     return true;
   }
 
