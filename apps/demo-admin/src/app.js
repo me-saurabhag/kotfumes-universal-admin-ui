@@ -55,12 +55,6 @@ admin
   .component("text-input", UITextInput)
   .component("stat-card", UIStatCard);
 
-admin
-  .component("button", UIButton)
-  .component("card", UICard)
-  .component("text-input", UITextInput)
-  .component("stat-card", UIStatCard);
-
 admin.router
   .register({ path: "/", page: LoginRoutePage, behaviour: LoginRouteBehaviour })
   .register({ path: "/login", page: LoginRoutePage, behaviour: LoginRouteBehaviour });
