@@ -1,19 +1,14 @@
 import { PinInput, DatePicker, StatusDialog, OtpManager } from "@universal-admin-ui/core";
 
 export class ComponentsPlaygroundPage {
-static el(tag, className, text) {
+el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
 }
 
-static componentCards = [];
-static activeInstances = [];
-static previousBodyClass = null;
-static previousTitle = null;
-
-static renderPinInputCard(owner) {
+renderPinInputCard(owner) {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "pin-input";
   const header = this.el("div", "playground-card__header");
@@ -91,7 +86,7 @@ static renderPinInputCard(owner) {
   return card;
 }
 
-static renderDatePickerCard(owner) {
+renderDatePickerCard(owner) {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "date-picker";
   const header = this.el("div", "playground-card__header");
@@ -195,7 +190,7 @@ static renderDatePickerCard(owner) {
   return card;
 }
 
-static renderStatusDialogCard() {
+renderStatusDialogCard() {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "status-dialog";
   const header = this.el("div", "playground-card__header");
@@ -263,7 +258,7 @@ static renderStatusDialogCard() {
   return card;
 }
 
-static createStatusDialogMarkup() {
+createStatusDialogMarkup() {
   const modal = this.el("div", "modal fade rai-status-dialog");
   modal.id = "admin-ui-status-dialog";
   modal.tabIndex = -1;
@@ -314,7 +309,7 @@ static createStatusDialogMarkup() {
   return modal;
 }
 
-static createOtpDialogMarkup() {
+createOtpDialogMarkup() {
   const modal = this.el("div", "modal fade rai-otp-modal");
   modal.id = "admin-ui-otp-modal";
   modal.tabIndex = -1;
@@ -401,7 +396,7 @@ static createOtpDialogMarkup() {
   return modal;
 }
 
-static renderOtpManagerCard(owner) {
+renderOtpManagerCard(owner) {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "otp-manager";
   const header = this.el("div", "playground-card__header");
@@ -455,7 +450,7 @@ static renderOtpManagerCard(owner) {
   return card;
 }
 
-static renderPendingCard(component) {
+renderPendingCard(component) {
   const card = this.el("section", "playground-card");
   card.id = component.id;
   const header = this.el("div", "playground-card__header");
@@ -480,7 +475,7 @@ static renderPendingCard(component) {
 }
 
 /** Render the shared Core component test bench inside the Demo Admin app. */
-static renderPage(root, owner) {
+renderPage(root, owner) {
   if (!root) throw new TypeError("A root element is required.");
 
   this.previousBodyClass ??= document.body.className;
