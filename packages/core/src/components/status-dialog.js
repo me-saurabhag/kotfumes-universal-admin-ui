@@ -74,6 +74,14 @@ static #makeIcon(type) {
     if (this.modal && this.element?.classList.contains("show")) this.modal.hide();
   }
 
+  static destroy() {
+    this.dismiss();
+    this.modal?.dispose();
+    this.modal = null;
+    this.element = null;
+    this.pendingConfig = null;
+  }
+
   static #show(config) {
     const element = document.getElementById("admin-ui-status-dialog");
     if (!element) {
