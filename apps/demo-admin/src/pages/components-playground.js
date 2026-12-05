@@ -8,7 +8,7 @@ el(tag, className, text) {
   return node;
 }
 
-renderPinInputCard(owner) {
+renderPinInputCard() {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "pin-input";
   const header = this.el("div", "playground-card__header");
@@ -67,7 +67,7 @@ renderPinInputCard(owner) {
   const note = this.el("p", "playground-card__note", "Demo केवल local input को test करता है। PIN कहीं submit या store नहीं होता।");
   card.append(note);
 
-  const instance = owner.own(new PinInput(pinRoot, { masked: true }));
+  const instance = this.own(new PinInput(pinRoot, { masked: true }));
   clear.addEventListener("click", () => {
     instance.clear();
     output.textContent = "PIN status: खाली";
@@ -86,7 +86,7 @@ renderPinInputCard(owner) {
   return card;
 }
 
-renderDatePickerCard(owner) {
+renderDatePickerCard() {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "date-picker";
   const header = this.el("div", "playground-card__header");
@@ -181,7 +181,7 @@ renderDatePickerCard(owner) {
 
   card.append(this.el("p", "playground-card__note", "Demo limits: 01/12/2026 से 31/12/2027। 25/12/2026 को disabled रखा गया है। Date local browser पर ही रहती है।"));
 
-  const instance = owner.own(new DatePicker(picker));
+  const instance = this.own(new DatePicker(picker));
   input.addEventListener("change", () => {
     output.textContent = instance.getValue()
       ? `Selected date: ${input.value} (ISO: ${instance.getValue()})`
@@ -396,7 +396,7 @@ createOtpDialogMarkup() {
   return modal;
 }
 
-renderOtpManagerCard(owner) {
+renderOtpManagerCard() {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "otp-manager";
   const header = this.el("div", "playground-card__header");
@@ -427,7 +427,7 @@ renderOtpManagerCard(owner) {
   // Create OtpManager lazily on the first click, when its modal element exists.
   let manager = null;
   open.addEventListener("click", () => {
-    manager ??= owner.own(new OtpManager({ modalId: "admin-ui-otp-modal", otpLength: 6, timer: 10 }));
+    manager ??= this.own(new OtpManager({ modalId: "admin-ui-otp-modal", otpLength: 6, timer: 10 }));
     manager.open({
       mobile: "+91 98765 43210",
       timer: 10,
@@ -475,7 +475,7 @@ renderPendingCard(component) {
 }
 
 /** Render the shared Core component test bench inside the Demo Admin app. */
-renderPage(root, owner) {
+renderPage(root) {
   if (!root) throw new TypeError("A root element is required.");
 
   this.previousBodyClass ??= document.body.className;
@@ -504,7 +504,7 @@ renderPage(root, owner) {
   }
 
   const grid = this.el("div", "playground-grid");
-  grid.append(this.renderPinInputCard(owner), this.renderDatePickerCard(owner), this.renderStatusDialogCard(), this.renderOtpManagerCard(owner));
+  grid.append(this.renderPinInputCard(), this.renderDatePickerCard(), this.renderStatusDialogCard(), this.renderOtpManagerCard());
   for (const component of this.componentCards) grid.append(this.renderPendingCard(component));
 
   const footer = this.el("footer", "playground-footer");
@@ -516,23 +516,14 @@ renderPage(root, owner) {
   return page;
   }
 
-  static destroyWidgets() {
-    for (const instance of this.activeInstances) {
-      try { instance.destroy?.(); } catch (error) { console.error("[Components Playground cleanup]", error); }
-    }
-    this.activeInstances = [];
-    StatusDialog.dismiss();
-    if (this.previousBodyClass !== null) document.body.className = this.previousBodyClass;
-    if (this.previousTitle !== null) document.title = this.previousTitle;
-    this.previousBodyClass = null;
-    this.previousTitle = null;
-  }
-
   constructor(context) {
     this.context = context;
     this.root = null;
     this.element = null;
     this.instances = [];
+    this.componentCards = [];
+    this.previousBodyClass = null;
+    this.previousTitle = null;
   }
 
   own(instance) {
@@ -543,7 +534,7 @@ renderPage(root, owner) {
   render() {
     if (this.element) return this.element;
     const detachedRoot = document.createElement("div");
-    ComponentsPlaygroundPage.renderPage(detachedRoot, this);
+    this.renderPage(detachedRoot);
     this.element = detachedRoot.firstElementChild;
     if (!this.element) throw new Error("Components Playground did not return a Page Element.");
     this.root = detachedRoot;
@@ -555,11 +546,20 @@ renderPage(root, owner) {
     return Array.from(this.element.querySelectorAll("[id]")).find((element) => element.id === id) ?? null;
   }
 
-  destroy() {
-    for (const instance of this.instances) instance.destroy?.();
+  destroyWidgets() {
+    for (const instance of this.instances) {
+      try { instance.destroy?.(); } catch (error) { console.error("[Components Playground cleanup]", error); }
+    }
     this.instances = [];
-    ComponentsPlaygroundPage.destroyWidgets();
     StatusDialog.destroy();
+    if (this.previousBodyClass !== null) document.body.className = this.previousBodyClass;
+    if (this.previousTitle !== null) document.title = this.previousTitle;
+    this.previousBodyClass = null;
+    this.previousTitle = null;
+  }
+
+  destroy() {
+    this.destroyWidgets();
     this.element?.remove();
     this.element = null;
     this.root = null;
