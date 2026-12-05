@@ -7,6 +7,8 @@ export class RegisterPage {
     this.root = root;
     this.appConfig = appConfig;
     this.element = null;
+    this.previousBodyClass = document.body.className;
+    this.previousTitle = document.title;
   }
 
   render() {
@@ -22,8 +24,12 @@ export class RegisterPage {
   destroy() {
     this.element?.remove();
     this.element = null;
+    if (this.previousBodyClass !== null) document.body.className = this.previousBodyClass;
+    if (this.previousTitle !== null) document.title = this.previousTitle;
     this.root = null;
     this.appConfig = null;
+    this.previousBodyClass = null;
+    this.previousTitle = null;
   }
 }
 
