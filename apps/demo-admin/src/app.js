@@ -19,7 +19,7 @@ import { AuthService } from "./services/auth/auth.service.js";
 import { LoginRoutePage, LoginRouteBehaviour } from "./pages/auth/login-route.js";
 import { RegisterRoutePage, RegisterRouteBehaviour } from "./pages/auth/register-route.js";
 import { ForgotPasswordRoutePage, ForgotPasswordRouteBehaviour } from "./pages/auth/forgot-password-route.js";
-import { ComponentsPlaygroundPage } from "./pages/components-playground-route.js";
+import { ComponentsPlaygroundPage } from "./pages/components-playground.js";
 import { DashboardPage } from "./pages/dashboard/dashboard-page.js";
 import { DashboardBehaviour } from "./pages/dashboard/dashboard-behaviour.js";
 
