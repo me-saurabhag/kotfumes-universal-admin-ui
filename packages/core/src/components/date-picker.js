@@ -5,50 +5,6 @@
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 export default class DatePicker {
-  static pad(value) {
-    return String(value).padStart(2, "0");
-  }
-
-  static toISO(date) {
-    return `${date.getFullYear()}-${this.pad(date.getMonth() + 1)}-${this.pad(date.getDate())}`;
-  }
-
-  static parseISO(value) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return null;
-    const [year, month, day] = value.split("-").map(Number);
-    const date = new Date(year, month - 1, day);
-    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day
-      ? date
-      : null;
-  }
-
-  static formatDate(date, format) {
-    const values = {
-      Y: date.getFullYear(),
-      m: this.pad(date.getMonth() + 1),
-      d: this.pad(date.getDate()),
-      n: date.getMonth() + 1,
-      j: date.getDate(),
-    };
-    return String(format || "Y-m-d").replace(/[Ymdnj]/g, (token) => values[token]);
-  }
-
-  static parseDisplay(value, format) {
-    if (!value) return null;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return this.parseISO(value);
-
-    const tokens = String(format || "Y-m-d").match(/[Ymdnj]/g) || [];
-    const parts = value.match(/\d+/g) || [];
-    if (tokens.length !== parts.length) return null;
-
-    const values = {};
-    tokens.forEach((token, index) => {
-      values[token] = Number(parts[index]);
-    });
-
-    return this.parseISO(`${values.Y || new Date().getFullYear()}-${this.pad(values.m || values.n || 1)}-${this.pad(values.d || values.j || 1)}`);
-  }
-
   constructor(root) {
     this.root = typeof root === "string" ? document.querySelector(root) : root;
     if (!this.root) throw new Error("DatePicker: a valid root element is required.");
