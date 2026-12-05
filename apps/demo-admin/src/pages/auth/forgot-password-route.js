@@ -1,4 +1,4 @@
-import { ForgotPasswordPage as ExistingForgotPasswordPage } from "./forgot-password-page.js";
+import { ForgotPasswordPage as ExistingForgotPasswordPage } from "@universal-admin-ui/core";
 import { AuthFormController } from "./auth-form-controller.js";
 export class ForgotPasswordRoutePage {
   constructor(context) { this.context = context; this.config = context.services.appConfig; this.element = null; this.view = null; }
