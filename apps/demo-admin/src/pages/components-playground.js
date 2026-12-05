@@ -1,5 +1,6 @@
-export class ComponentsPlaygroundPage {
 import { PinInput, DatePicker, StatusDialog, OtpManager } from "@universal-admin-ui/core";
+
+export class ComponentsPlaygroundPage {
 
 static el(tag, className, text) {
   const node = document.createElement(tag);
