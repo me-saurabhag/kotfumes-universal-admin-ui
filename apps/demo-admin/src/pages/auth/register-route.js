@@ -8,6 +8,11 @@ export class RegisterRoutePage {
     this.element = new ExistingRegisterPage(detachedRoot, this.config).render();
     return this.element;
   }
+  getElement(id) {
+    if (!this.element || typeof id !== "string" || !id) return null;
+    return Array.from(this.element.querySelectorAll("[id]")).find((element) => element.id === id) ?? null;
+  }
+
   destroy() { this.element?.remove(); this.element = null; this.context = null; this.config = null; }
 }
 export class RegisterRouteBehaviour {
