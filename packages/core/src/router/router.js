@@ -154,7 +154,7 @@ export class Router {
       }
 
       if (version !== this.navigationVersion) {
-        this.cleanupInstances(behaviour, page, controller);
+        this.cleanupPending(pending);
         return false;
       }
 
