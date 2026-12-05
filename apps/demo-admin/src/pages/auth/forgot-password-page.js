@@ -1,6 +1,6 @@
-import { renderAuthPage } from "./auth-page-renderer.js";
+import { AuthPageRenderer } from "./auth-page-renderer.js";
 
-/** Application-level password reset Page. It owns presentation, not reset API logic. */
+/** Application password-reset Page. It owns presentation, not reset API logic. */
 export class ForgotPasswordPage {
   constructor(root, appConfig) {
     if (!root) throw new TypeError("A Forgot Password Page root element is required.");
@@ -10,12 +10,20 @@ export class ForgotPasswordPage {
   }
 
   render() {
-    this.element = renderAuthPage(this.root, {
+    if (this.element) return this.element;
+    this.element = AuthPageRenderer.renderAuthPage(this.root, {
       kind: "forgot-password",
       pageConfig: this.appConfig.auth?.forgotPassword,
       appConfig: this.appConfig,
     });
     return this.element;
+  }
+
+  destroy() {
+    this.element?.remove();
+    this.element = null;
+    this.root = null;
+    this.appConfig = null;
   }
 }
 
