@@ -26,6 +26,9 @@ describe("LoginPage class", () => {
     const root = document.querySelector("#app");
     const page = new LoginPage(root, loginConfig).render();
 
+    expect(page).toBeInstanceOf(HTMLElement);
+    expect(root.childElementCount).toBe(0);
+    root.append(page);
     expect(page).toBe(root.firstElementChild);
     expect(page.dataset.adminUiPage).toBe("auth-login");
     expect(page.querySelector("#loginForm")).not.toBeNull();
