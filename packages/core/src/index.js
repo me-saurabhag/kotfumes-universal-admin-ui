@@ -9,7 +9,6 @@ export {
   ApiClient,
   ApiClientError,
   apiClient,
-  configureApiClient,
   ApiResponse,
   ApiResponseBody,
   API_DEFAULTS,
