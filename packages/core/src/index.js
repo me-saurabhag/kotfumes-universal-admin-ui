@@ -29,3 +29,13 @@ export { default as PinInput } from "./components/pin-input.js";
 export { default as DatePicker } from "./components/date-picker.js";
 export { default as StatusDialog } from "./components/status-dialog.js";
 export { default as OtpManager } from "./components/otp-manager.js";
+
+export { AdminUI } from "./admin-ui.js";
+export { ComponentRegistry } from "./components/component-registry.js";
+export { UIComponent } from "./components/ui-component.js";
+export { UIButton } from "./components/button.js";
+export { UICard } from "./components/card.js";
+export { UITextInput } from "./components/text-input.js";
+export { UIStatCard } from "./components/stat-card.js";
+export { EventScope } from "./events/event-scope.js";
+export { Router } from "./router/router.js";
