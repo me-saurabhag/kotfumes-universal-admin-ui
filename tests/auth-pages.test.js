@@ -46,7 +46,7 @@ describe("Registration and Forgot Password pages", () => {
   });
 
   it.each(["v1", "v2", "v3", "v4"])("renders registration variant %s", (variant) => {
-    const page = AuthPageRenderer.AuthPageRenderer.AuthPageRenderer.renderAuthPage(root, {
+    const page = AuthPageRenderer.renderAuthPage(root, {
       kind: "register", pageConfig: registerConfig(variant), appConfig,
     });
     expect(page.dataset.adminUiVariant).toBe(variant);
@@ -56,7 +56,7 @@ describe("Registration and Forgot Password pages", () => {
   });
 
   it.each(["v1", "v2", "v3", "v4"])("renders password reset variant %s", (variant) => {
-    const page = AuthPageRenderer.AuthPageRenderer.AuthPageRenderer.renderAuthPage(root, {
+    const page = AuthPageRenderer.renderAuthPage(root, {
       kind: "forgot-password", pageConfig: forgotConfig(variant), appConfig,
     });
     expect(page.dataset.adminUiVariant).toBe(variant);
@@ -66,13 +66,13 @@ describe("Registration and Forgot Password pages", () => {
   });
 
   it("rejects unsupported visual variants", () => {
-    expect(() => AuthPageRenderer.AuthPageRenderer.AuthPageRenderer.renderAuthPage(root, {
+    expect(() => AuthPageRenderer.renderAuthPage(root, {
       kind: "register", pageConfig: registerConfig("v5"), appConfig,
     })).toThrow(/Choose v1, v2, v3 or v4/);
   });
 
   it("dispatches registration data without assuming an API endpoint", () => {
-    const page = AuthPageRenderer.AuthPageRenderer.AuthPageRenderer.renderAuthPage(root, {
+    const page = AuthPageRenderer.renderAuthPage(root, {
       kind: "register", pageConfig: registerConfig(), appConfig,
     });
     const controller = new AuthFormController(page, { kind: "register" }).initialize();
@@ -91,7 +91,7 @@ describe("Registration and Forgot Password pages", () => {
   });
 
   it("blocks mismatched password confirmation", () => {
-    const page = AuthPageRenderer.AuthPageRenderer.AuthPageRenderer.renderAuthPage(root, {
+    const page = AuthPageRenderer.renderAuthPage(root, {
       kind: "forgot-password", pageConfig: forgotConfig(), appConfig,
     });
     const controller = new AuthFormController(page, { kind: "forgot-password" }).initialize();
