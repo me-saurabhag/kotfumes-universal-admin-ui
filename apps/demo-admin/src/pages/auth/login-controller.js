@@ -2,14 +2,14 @@
  * LoginController coordinates the Login Page with the Host Application.
  * It does not call fetch/apiClient and does not inspect backend response fields.
  */
-function showFeedback(element, message, type = "danger") {
+  static showFeedback(element, message, type = "danger") {
   if (!element) return;
   element.className = `alert alert-${type} mt-2`;
   element.textContent = String(message ?? "");
   element.hidden = !message;
 }
 
-function safeRedirect(candidate, fallback = "/dashboard") {
+  static safeRedirect(candidate, fallback = "/dashboard") {
   try {
     const target = new URL(candidate || fallback, window.location.origin);
     if (target.origin !== window.location.origin) return fallback;
@@ -19,7 +19,7 @@ function safeRedirect(candidate, fallback = "/dashboard") {
   }
 }
 
-function getBrowserCoordinates() {
+  static getBrowserCoordinates() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
       reject(new Error("Your browser does not support location access."));
@@ -38,6 +38,7 @@ function getBrowserCoordinates() {
 }
 
 export class LoginController {
+
   constructor(page, { authService, ...options } = {}) {
     if (!page) throw new TypeError("A rendered Login Page is required.");
     if (!authService || typeof authService.login !== "function") {
@@ -71,7 +72,7 @@ export class LoginController {
 
   async handleSubmit(event) {
     event.preventDefault();
-    showFeedback(this.feedback, "");
+    this.showFeedback(this.feedback, "");
 
     if (!this.form.reportValidity()) return;
 
@@ -85,7 +86,7 @@ export class LoginController {
     this.submitButton.textContent = this.options.loadingLabel ?? "Please wait...";
 
     try {
-      const coordinates = await getBrowserCoordinates();
+      const coordinates = await this.getBrowserCoordinates();
       const result = await this.authService.login({
         ...credentials,
         ...coordinates,
@@ -93,7 +94,7 @@ export class LoginController {
       });
 
       if (result.type === "success") {
-        const destination = safeRedirect(
+        const destination = this.safeRedirect(
           result.redirectUrl,
           this.options.successRedirect ?? "/dashboard",
         );
@@ -102,7 +103,7 @@ export class LoginController {
       }
 
       if (result.type === "otp") {
-        showFeedback(
+        this.showFeedback(
           this.feedback,
           result.message || "OTP verification is required.",
           "info",
@@ -114,9 +115,9 @@ export class LoginController {
         return;
       }
 
-      showFeedback(this.feedback, result.message || "Login failed.");
+      this.showFeedback(this.feedback, result.message || "Login failed.");
     } catch (error) {
-      showFeedback(
+      this.showFeedback(
         this.feedback,
         error?.message || "Unable to connect to the server. Please try again.",
       );
