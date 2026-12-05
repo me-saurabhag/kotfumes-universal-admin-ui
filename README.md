@@ -4,7 +4,7 @@ A lightweight, backend-independent Admin UI framework built with HTML5, CSS3, Va
 
 ## Architecture
 
-- `packages/core` contains reusable UI Components, Component Registry, Router, lifecycle/resource ownership, API transport and framework utilities.
+- `packages/core` contains reusable UI Components, configurable Login/Register/Forgot Password UI Pages, Component Registry, Router, lifecycle/resource ownership, API transport and framework utilities.
 - `apps/demo-admin` is a consumer application. It owns its Pages, Page Behaviours, backend-specific Services, routes and configuration.
 - Page UI and Page Behaviour are separate Classes.
 - Reusable Components are Class instances with `render()`, optional `update()`, and `destroy()`.
