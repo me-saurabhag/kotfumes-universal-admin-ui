@@ -1,6 +1,6 @@
 /**
- * Demo Admin consumes Core through the AdminUI public facade.
- * All app pages are registered with the class-based Core Router.
+ * Demo Admin entry point.
+ * The application consumes Core through the AdminUI public facade.
  */
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@universal-admin-ui/core/styles/core.css";
@@ -54,19 +54,10 @@ admin.router
   .register({ path: "/login", page: LoginRoutePage, behaviour: LoginRouteBehaviour });
 
 if (appConfig.auth.register?.enabled) {
-  admin.router.register({
-    path: "/register",
-    page: RegisterRoutePage,
-    behaviour: RegisterRouteBehaviour,
-  });
+  admin.router.register({ path: "/register", page: RegisterRoutePage, behaviour: RegisterRouteBehaviour });
 }
-
 if (appConfig.auth.forgotPassword?.enabled) {
-  admin.router.register({
-    path: "/forgot-password",
-    page: ForgotPasswordRoutePage,
-    behaviour: ForgotPasswordRouteBehaviour,
-  });
+  admin.router.register({ path: "/forgot-password", page: ForgotPasswordRoutePage, behaviour: ForgotPasswordRouteBehaviour });
 }
 
 admin.router
