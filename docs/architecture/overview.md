@@ -79,8 +79,8 @@ The following remain later integration work:
 - Observable State API and subscription semantics.
 - Authentication/session strategy and backend-specific response mapping.
 - Route guards/authorization policy and a dedicated not-found page.
-- Complete conversion of all legacy auth/playground helper functions into class methods.
-- Full lifecycle cleanup for every legacy playground widget.
+- Gradual replacement of transitional Login/Register/Forgot Password route adapters with direct Page/Behaviour implementations.
+- Further separation of playground demo interactions into Behaviour classes where it improves ownership.
 - Additional reusable form, table, pagination and navigation components.
 
-This is an incremental rewrite. Existing Login markup and CSS are retained while its route participates in the new Router lifecycle.
+The current rewrite has moved the legacy Login/Auth renderers, auth response mapper, API transport helpers, DatePicker helpers and Playground renderer into Classes. Playground widget instances are now owned and destroyed by the Playground Page. Existing Login markup and CSS remain unchanged.
