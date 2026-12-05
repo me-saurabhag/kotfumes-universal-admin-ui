@@ -24,6 +24,7 @@ Branch: `architecture/decision-alignment`
 ## Preparation applied
 
 - Root `check` script now runs Core and Demo builds, unit tests, and Playwright E2E tests in sequence.
+- Corrected the E2E smoke test to assert the actual configured `Sign In` document title and attached application root.
 - Added a GitHub Actions workflow to install dependencies, install Chromium, and run `npm run check` on pushes and pull requests.
 - Updated the Phase 1 checklist with clean-install and verification commands.
 - Explicitly recorded the outstanding lockfile and actual test/build verification.
