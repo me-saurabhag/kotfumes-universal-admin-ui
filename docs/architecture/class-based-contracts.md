@@ -52,6 +52,7 @@ For four responsive statistic cards, use `row g-3` with columns such as `col-12 
 
 ## Current Core building blocks
 - `UIComponent`, `ComponentRegistry`
+- Configurable Core `LoginPage`, `RegisterPage`, `ForgotPasswordPage`, and shared `AuthPageRenderer`
 - `UIButton`, `UICard`, `UITextInput`, `UIStatCard`
 - `EventScope`, `Router`, `AdminUI`
 
