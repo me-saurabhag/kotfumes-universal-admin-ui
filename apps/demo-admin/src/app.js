@@ -1,6 +1,6 @@
 /**
- * Demo Admin entry point.
- * The application consumes Core through the AdminUI public facade.
+ * Demo Admin consumes the Core Public API as a host application.
+ * Page UI and Behaviour are registered with the Core Router.
  */
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@universal-admin-ui/core/styles/core.css";
@@ -40,7 +40,7 @@ const admin = new AdminUI({
   root,
   services: { appConfig, authService: new AuthService() },
   onError: (error) => {
-    console.error("[Demo Admin]", error);
+    console.error(error);
     const message = document.createElement("div");
     message.className = "alert alert-danger m-4";
     message.setAttribute("role", "alert");
@@ -51,31 +51,13 @@ const admin = new AdminUI({
 
 admin.router
   .register({ path: "/", page: LoginRoutePage, behaviour: LoginRouteBehaviour })
-  .register({ path: "/login", page: LoginRoutePage, behaviour: LoginRouteBehaviour });
-
-if (appConfig.auth.register?.enabled) {
-  admin.router.register({
-    path: "/register",
-    page: RegisterRoutePage,
-    behaviour: RegisterRouteBehaviour,
-  });
-}
-
-if (appConfig.auth.forgotPassword?.enabled) {
-  admin.router.register({
-    path: "/forgot-password",
-    page: ForgotPasswordRoutePage,
-    behaviour: ForgotPasswordRouteBehaviour,
-  });
-}
-
-admin.router
+  .register({ path: "/login", page: LoginRoutePage, behaviour: LoginRouteBehaviour })
+  .register({ path: "/register", page: RegisterRoutePage, behaviour: RegisterRouteBehaviour })
+  .register({ path: "/forgot-password", page: ForgotPasswordRoutePage, behaviour: ForgotPasswordRouteBehaviour })
   .register({ path: "/components", page: ComponentsPlaygroundPage })
   .register({ path: "/components-playground", page: ComponentsPlaygroundPage })
   .register({ path: "/dashboard", page: DashboardPage, behaviour: DashboardBehaviour });
 
 admin.start();
 
-if (import.meta.hot) {
-  import.meta.hot.dispose(() => admin.destroy());
-}
+if (import.meta.hot) import.meta.hot.dispose(() => admin.destroy());
