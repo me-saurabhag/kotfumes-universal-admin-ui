@@ -1,4 +1,4 @@
-import { LoginPage as ExistingLoginPage } from "./login.js";
+import { LoginPage as ExistingLoginPage } from "@universal-admin-ui/core";
 import { LoginController } from "./login-controller.js";
 import { AuthService } from "../../services/auth/auth.service.js";
 
