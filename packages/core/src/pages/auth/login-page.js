@@ -305,7 +305,6 @@ static renderPage(root, config) {
   row.append(left, right);
   container.append(row);
   page.append(container);
-  root.replaceChildren(page);
   document.title = login.title ?? config.app?.documentTitle ?? "Sign In";
   return page;
 }
