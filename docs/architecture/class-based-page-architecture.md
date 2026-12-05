@@ -57,15 +57,17 @@ The Demo Dashboard demonstrates this with four Core `UIStatCard` instances.
 
 Implemented:
 - Core facade, Component Registry, base component class, Button, Card, Text Input and Statistics Card.
-- Router with dynamic path parameters, query context, History API and lifecycle cleanup.
-- Per-instance EventScope.
+- Router with dynamic path parameters, query context, same-origin link interception, History API and lifecycle cleanup.
+- Per-instance EventScope and navigation AbortSignal.
 - Demo Admin route registration and separate Dashboard Page/Behaviour.
-- Route adapters for existing Login, Register and Forgot Password UIs. Existing Login markup/CSS is retained.
+- Router-compatible Page/Behaviour adapters for Login, Register and Forgot Password; the existing Login markup and CSS hooks are retained.
+- Class-based Login/Auth renderers, LoginController helper methods, AuthResponseMapper, ApiClient static helpers, DatePicker static helpers, StatusDialog icon builder, and Component Playground renderer.
+- Unit tests for component registration, Props/update/destroy, route parameters, navigation lifecycle and failure cleanup.
 
 Remaining:
-- Convert all legacy exported render/helper functions to class methods.
-- Replace compatibility wrappers with native Page classes.
-- Complete cleanup for all playground widgets.
-- Add further form/table/navigation components.
+- Gradually replace the transitional Auth Page adapters with direct Page/Behaviour implementations while preserving the approved UI.
+- Split the Component Playground's demo-specific interactions into dedicated Behaviour classes where this improves ownership and cleanup.
+- Add the next reusable Core components (forms, tables, pagination, navigation) module-by-module.
 - Complete State, Auth Session, route guard and not-found designs.
-- Run build, unit and browser tests in a local/CI environment.
+
+Build and unit-test verification is performed by the Rewrite Branch Checks workflow.
