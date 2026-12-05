@@ -4,47 +4,44 @@
  */
 export class LoginController {
   static showFeedback(element, message, type = "danger") {
-  if (!element) return;
-  element.className = `alert alert-${type} mt-2`;
-  element.textContent = String(message ?? "");
-  element.hidden = !message;
-}
+    if (!element) return;
+    element.className = `alert alert-${type} mt-2`;
+    element.textContent = String(message ?? "");
+    element.hidden = !message;
+  }
 
   static safeRedirect(candidate, fallback = "/dashboard") {
-  try {
-    const target = new URL(candidate || fallback, window.location.origin);
-    if (target.origin !== window.location.origin) return fallback;
-    return target.pathname + target.search + target.hash;
-  } catch {
-    return fallback;
+    try {
+      const target = new URL(candidate || fallback, window.location.origin);
+      if (target.origin !== window.location.origin) return fallback;
+      return target.pathname + target.search + target.hash;
+    } catch {
+      return fallback;
+    }
   }
-}
 
   static getBrowserCoordinates() {
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) {
-      reject(new Error("Your browser does not support location access."));
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => resolve({
-        latitude: coords.latitude,
-        longitude: coords.longitude,
-      }),
-      () => reject(new Error("Location permission is required to sign in. Please allow location access and try again.")),
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
-    );
-  });
-}
-
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error("Your browser does not support location access."));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => resolve({
+          latitude: coords.latitude,
+          longitude: coords.longitude,
+        }),
+        () => reject(new Error("Location permission is required to sign in. Please allow location access and try again.")),
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
+      );
+    });
+  }
 
   constructor(page, { authService, ...options } = {}) {
     if (!page) throw new TypeError("A rendered Login Page is required.");
     if (!authService || typeof authService.login !== "function") {
       throw new TypeError("LoginController requires an AuthService instance.");
     }
-
     this.page = page;
     this.authService = authService;
     this.options = options;
@@ -62,26 +59,21 @@ export class LoginController {
     if (!this.form || !this.emailInput || !this.passwordInput || !this.submitButton) {
       throw new Error("Login UI is missing required form elements.");
     }
-
     this.form.addEventListener("submit", this.handleSubmit, {
       signal: this.listenerController.signal,
     });
-
     return this;
   }
 
   async handleSubmit(event) {
     event.preventDefault();
     LoginController.showFeedback(this.feedback, "");
-
     if (!this.form.reportValidity()) return;
 
     const credentials = {
       email: this.emailInput.value.trim(),
-      // Never trim passwords; spaces may be part of a valid password.
       password: this.passwordInput.value,
     };
-
     this.submitButton.disabled = true;
     this.submitButton.textContent = this.options.loadingLabel ?? "Please wait...";
 
@@ -101,7 +93,6 @@ export class LoginController {
         window.location.assign(destination);
         return;
       }
-
       if (result.type === "otp") {
         LoginController.showFeedback(
           this.feedback,
@@ -114,7 +105,6 @@ export class LoginController {
         }));
         return;
       }
-
       LoginController.showFeedback(this.feedback, result.message || "Login failed.");
     } catch (error) {
       LoginController.showFeedback(
