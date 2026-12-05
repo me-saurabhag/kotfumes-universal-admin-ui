@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { LoginPage } from "../apps/demo-admin/src/pages/auth/login.js";
+import { LoginPage } from "../packages/core/src/index.js";
 import { AuthService } from "../apps/demo-admin/src/services/auth/auth.service.js";
 
 const loginConfig = {
