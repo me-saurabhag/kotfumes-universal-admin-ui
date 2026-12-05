@@ -8,18 +8,21 @@ export class LoginRoutePage {
     this.context = context;
     this.config = context.services.appConfig;
     this.element = null;
+    this.view = null;
   }
   render() {
     if (this.element) return this.element;
     const detachedRoot = document.createElement("div");
-    this.element = new ExistingLoginPage(detachedRoot, this.config).render();
+    this.view = new ExistingLoginPage(detachedRoot, this.config);
+    this.element = this.view.render();
     return this.element;
   }
   getElement(id) {
     return this.element?.querySelector(`#${CSS.escape(id)}`) ?? null;
   }
   destroy() {
-    this.element?.remove();
+    this.view?.destroy();
+    this.view = null;
     this.element = null;
     this.context = null;
     this.config = null;
