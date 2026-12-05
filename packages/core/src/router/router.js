@@ -75,6 +75,11 @@ export class Router {
       return false;
     }
 
+    if (match.route.meta.enabled === false) {
+      this.handleError(new Error(`Route "${match.route.path}" is disabled.`));
+      return false;
+    }
+
     this.destroyCurrent();
 
     const controller = new AbortController();
