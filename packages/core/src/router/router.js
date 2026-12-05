@@ -78,6 +78,8 @@ export class Router {
     this.destroyCurrent();
 
     const controller = new AbortController();
+    const active = { page: null, behaviour: null, controller, route: null };
+    this.current = active;
     const routeContext = {
       path: match.route.path,
       url,
@@ -85,6 +87,8 @@ export class Router {
       query: Object.fromEntries(url.searchParams.entries()),
       meta: match.route.meta,
     };
+
+    active.route = routeContext;
 
     const context = {
       root: this.root,
@@ -99,14 +103,17 @@ export class Router {
 
     try {
       page = new match.route.page(context);
+      active.page = page;
       const element = page.render();
+      const ElementClass = this.root.ownerDocument?.defaultView?.Element ?? globalThis.Element;
 
-      if (!(element instanceof Element)) {
+      if (!ElementClass || !(element instanceof ElementClass)) {
         throw new TypeError("Page.render() must return a DOM Element.");
       }
 
-      if (version !== this.navigationVersion) {
+      if (version !== this.navigationVersion || controller.signal.aborted) {
         page.destroy?.();
+        if (this.current === active) this.current = null;
         controller.abort();
         return false;
       }
@@ -115,6 +122,7 @@ export class Router {
 
       if (match.route.behaviour) {
         behaviour = new match.route.behaviour(page, context);
+        active.behaviour = behaviour;
         const mountResult = behaviour.mount?.();
 
         if (mountResult && typeof mountResult.then === "function") {
@@ -122,14 +130,16 @@ export class Router {
         }
       }
 
-      if (version !== this.navigationVersion) {
+      if (version !== this.navigationVersion || controller.signal.aborted) {
         behaviour?.destroy?.();
         page.destroy?.();
+        if (this.current === active) this.current = null;
         controller.abort();
         return false;
       }
 
-      this.current = { page, behaviour, controller, route: routeContext };
+      active.page = page;
+      active.behaviour = behaviour;
 
       if (!fromHistory) {
         const method = replace || initial ? "replaceState" : "pushState";
@@ -139,6 +149,7 @@ export class Router {
       return true;
     } catch (error) {
       controller.abort();
+      if (this.current === active) this.current = null;
       try {
         behaviour?.destroy?.();
       } catch (cleanupError) {
@@ -149,7 +160,7 @@ export class Router {
       } catch (cleanupError) {
         this.handleError(cleanupError);
       }
-      this.root.replaceChildren();
+      if (version === this.navigationVersion) this.root.replaceChildren();
       this.handleError(error);
       return false;
     }
