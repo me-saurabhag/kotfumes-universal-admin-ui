@@ -2,15 +2,17 @@ import { LoginPage as ExistingLoginPage } from "./login.js";
 import { LoginController } from "./login-controller.js";
 import { AuthService } from "../../services/auth/auth.service.js";
 
+/** Transitional class adapter: preserves the approved Login markup while routing owns attachment. */
 export class LoginRoutePage {
   constructor(context) {
     this.context = context;
-    this.root = context.root;
     this.config = context.services.appConfig;
     this.element = null;
   }
   render() {
-    this.element = new ExistingLoginPage(this.root, this.config).render();
+    if (this.element) return this.element;
+    const detachedRoot = document.createElement("div");
+    this.element = new ExistingLoginPage(detachedRoot, this.config).render();
     return this.element;
   }
   getElement(id) {
@@ -19,11 +21,10 @@ export class LoginRoutePage {
   destroy() {
     this.element?.remove();
     this.element = null;
-    this.root = null;
     this.context = null;
+    this.config = null;
   }
 }
-
 export class LoginRouteBehaviour {
   constructor(page, context) {
     this.page = page;
