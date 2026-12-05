@@ -1,18 +1,15 @@
 import { PinInput, DatePicker, StatusDialog, OtpManager } from "@universal-admin-ui/core";
 
-const componentCards = [];
-
-export class ComponentsPlayground {
-
-  static el(tag, className, text) {
+static el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
 }
 
+static componentCards = [];
 
-  static renderPinInputCard() {
+static renderPinInputCard() {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "pin-input";
   const header = this.el("div", "playground-card__header");
@@ -90,7 +87,7 @@ export class ComponentsPlayground {
   return card;
 }
 
-  static renderDatePickerCard() {
+static renderDatePickerCard() {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "date-picker";
   const header = this.el("div", "playground-card__header");
@@ -194,7 +191,7 @@ export class ComponentsPlayground {
   return card;
 }
 
-  static renderStatusDialogCard() {
+static renderStatusDialogCard() {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "status-dialog";
   const header = this.el("div", "playground-card__header");
@@ -262,7 +259,7 @@ export class ComponentsPlayground {
   return card;
 }
 
-  static createStatusDialogMarkup() {
+static createStatusDialogMarkup() {
   const modal = this.el("div", "modal fade rai-status-dialog");
   modal.id = "admin-ui-status-dialog";
   modal.tabIndex = -1;
@@ -313,7 +310,7 @@ export class ComponentsPlayground {
   return modal;
 }
 
-  static createOtpDialogMarkup() {
+static createOtpDialogMarkup() {
   const modal = this.el("div", "modal fade rai-otp-modal");
   modal.id = "admin-ui-otp-modal";
   modal.tabIndex = -1;
@@ -400,7 +397,7 @@ export class ComponentsPlayground {
   return modal;
 }
 
-  static renderOtpManagerCard() {
+static renderOtpManagerCard() {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "otp-manager";
   const header = this.el("div", "playground-card__header");
@@ -454,7 +451,7 @@ export class ComponentsPlayground {
   return card;
 }
 
-  static renderPendingCard(component) {
+static renderPendingCard(component) {
   const card = this.el("section", "playground-card");
   card.id = component.id;
   const header = this.el("div", "playground-card__header");
@@ -479,7 +476,7 @@ export class ComponentsPlayground {
 }
 
 /** Render the shared Core component test bench inside the Demo Admin app. */
-  static render(root) {
+static renderPage(root) {
   if (!root) throw new TypeError("A root element is required.");
 
   document.body.className = "playground-body";
@@ -507,7 +504,7 @@ export class ComponentsPlayground {
 
   const grid = this.el("div", "playground-grid");
   grid.append(this.renderPinInputCard(), this.renderDatePickerCard(), this.renderStatusDialogCard(), this.renderOtpManagerCard());
-  for (const component of componentCards) grid.append(this.renderPendingCard(component));
+  for (const component of this.componentCards) grid.append(this.renderPendingCard(component));
 
   const footer = this.el("footer", "playground-footer");
   footer.textContent = "कोई real OTP, PIN verification या backend request नहीं भेजी जाती।";
@@ -516,8 +513,26 @@ export class ComponentsPlayground {
   root.replaceChildren(page);
   document.title = "Component Playground — Universal Admin UI";
   return page;
-}
+  constructor(context) {
+    this.context = context;
+    this.root = null;
+    this.element = null;
+  }
 
-}
+  render() {
+    if (this.element) return this.element;
+    const detachedRoot = document.createElement("div");
+    ComponentsPlaygroundPage.renderPage(detachedRoot);
+    this.element = detachedRoot.firstElementChild;
+    if (!this.element) throw new Error("Components Playground did not return a Page Element.");
+    this.root = detachedRoot;
+    return this.element;
+  }
 
-export default ComponentsPlayground;
+  destroy() {
+    this.element?.remove();
+    this.element = null;
+    this.root = null;
+    this.context = null;
+  }
+}
