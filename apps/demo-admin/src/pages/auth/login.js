@@ -21,7 +21,7 @@ export class LoginPage {
   return node;
 }
 
-static renderLoginPage(root, config) {
+static renderPage(root, config) {
   const loginConfig = config?.auth?.login;
   if (!root || !loginConfig) throw new TypeError("A root element and auth.login configuration are required.");
 
@@ -309,24 +309,24 @@ static renderLoginPage(root, config) {
   document.title = login.title ?? config.app?.documentTitle ?? "Sign In";
   return page;
 }
-
-
+ 
   constructor(root, config) {
     if (!root) throw new TypeError("A Login Page root element is required.");
+    if (!config?.auth?.login) throw new TypeError("A Login Page configuration is required.");
     this.root = root;
     this.config = config;
     this.element = null;
   }
 
   render() {
-    if (this.element) return this.element;
-    this.element = LoginPage.renderLoginPage(this.root, this.config);
+    if (this.element?.isConnected) return this.element;
+    this.element = LoginPage.renderPage(this.root, this.config);
     return this.element;
   }
 
   getElement(id) {
     if (!this.element || typeof id !== "string" || !id) return null;
-    return Array.from(this.element.querySelectorAll("[id]")).find((element) => element.id === id) ?? null;
+    return this.element.querySelector(`#${CSS.escape(id)}`);
   }
 
   destroy() {
@@ -335,5 +335,4 @@ static renderLoginPage(root, config) {
     this.root = null;
     this.config = null;
   }
-
 }
