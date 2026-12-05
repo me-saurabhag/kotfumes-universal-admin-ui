@@ -40,22 +40,25 @@ export default class OtpManager {
     this.bindEvents();
   }
 
+  getElement(selector) {
+    return this.modalElement.querySelector(selector);
+  }
+
   cacheElements() {
-    const q = (selector) => this.modalElement.querySelector(selector);
-    this.titleElement = q(".otp-title");
-    this.subtitleElement = q("[data-otp-subtitle]");
-    this.mobileElement = q("[data-otp-mobile]");
-    this.verifyButton = q("[data-otp-verify]");
-    this.verifyLabel = q("[data-otp-verify-label]");
-    this.resendButton = q("[data-otp-resend]");
-    this.resendCountdown = q("[data-otp-countdown]");
-    this.resendPrompt = q("[data-otp-resend-prompt]");
+    this.titleElement = this.getElement(".otp-title");
+    this.subtitleElement = this.getElement("[data-otp-subtitle]");
+    this.mobileElement = this.getElement("[data-otp-mobile]");
+    this.verifyButton = this.getElement("[data-otp-verify]");
+    this.verifyLabel = this.getElement("[data-otp-verify-label]");
+    this.resendButton = this.getElement("[data-otp-resend]");
+    this.resendCountdown = this.getElement("[data-otp-countdown]");
+    this.resendPrompt = this.getElement("[data-otp-resend-prompt]");
     this.inputs = [...this.modalElement.querySelectorAll("[data-otp-digit]")];
-    this.inputsWrapper = q("[data-otp-inputs]");
-    this.editMobileButton = q("[data-otp-edit]");
-    this.closeButton = q("[data-otp-close]");
-    this.topImage = q("[data-otp-top-image]");
-    this.banner = q("[data-otp-banner]");
+    this.inputsWrapper = this.getElement("[data-otp-inputs]");
+    this.editMobileButton = this.getElement("[data-otp-edit]");
+    this.closeButton = this.getElement("[data-otp-close]");
+    this.topImage = this.getElement("[data-otp-top-image]");
+    this.banner = this.getElement("[data-otp-banner]");
     if (!this.titleElement || !this.subtitleElement || !this.mobileElement ||
       !this.verifyButton || !this.verifyLabel || !this.resendButton ||
       !this.resendCountdown || !this.resendPrompt || !this.inputsWrapper || !this.inputs.length) {
