@@ -326,3 +326,5 @@ export class AuthPageRenderer {
   document.title = config.title ?? (kind === "register" ? "Create Account" : "Reset Password");
   return page;
 }
+
+}
