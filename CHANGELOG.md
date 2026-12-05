@@ -11,6 +11,10 @@ All notable project changes will be documented here.
 - Auth page configuration for country calling codes, optional referral code, password confirmation, branding, colors, and copy variants.
 
 ### Architecture Rewrite
+- Converted the existing Login and shared Auth page renderers into Class methods without changing the Login visual contract.
+- Converted LoginController helpers, AuthResponseMapper, ApiClient transport helpers, DatePicker date helpers, StatusDialog icon generation, and Component Playground rendering into class methods.
+- Added focused unit coverage for Component Registry, Component lifecycle, Page/Behaviour lifecycle, and Router cleanup.
+- Added the approved Architecture Decisions reference under docs/architecture.
 - Added the Core `AdminUI` facade, class-based Component Registry and SPA Router.
 - Added per-instance EventScope and component lifecycle ownership.
 - Added reusable Button, Card, Text Input and Statistics Card components.
