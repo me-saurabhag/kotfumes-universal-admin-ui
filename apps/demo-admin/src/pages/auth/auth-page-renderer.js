@@ -1,6 +1,5 @@
 /** Shared authentication UI renderer. All rendering helpers are class methods. */
 export class AuthPageRenderer {
-export class AuthPageRenderer {
 /**
  * Shared, framework-independent renderer for the Demo Admin auth pages.
  * Uses DOM APIs and textContent; no backend assumptions or HTML string injection.
@@ -33,13 +32,13 @@ export class AuthPageRenderer {
 
   static appendBrand(root, config, appConfig, variant) {
   const branding = config.branding ?? {};
-  const panel = this.this.node("section", "uaui-auth-brand-panel");
+  const panel = this.node("section", "uaui-auth-brand-panel");
   panel.setAttribute("aria-label", branding.panelLabel ?? "Application information");
-  const content = this.this.node("div", "uaui-auth-brand-content");
-  const logoUrl = this.this.safeAssetUrl(branding.logoOnDark ?? appConfig.app?.logo);
+  const content = this.node("div", "uaui-auth-brand-content");
+  const logoUrl = this.safeAssetUrl(branding.logoOnDark ?? appConfig.app?.logo);
   if (logoUrl) {
-    const logoWrap = this.this.node("div", "uaui-auth-brand-logo");
-    const logo = this.this.node("img");
+    const logoWrap = this.node("div", "uaui-auth-brand-logo");
+    const logo = this.node("img");
     logo.src = logoUrl;
     logo.alt = branding.logoAlt ?? appConfig.app?.name ?? "Application logo";
     logo.loading = "eager";
@@ -48,26 +47,26 @@ export class AuthPageRenderer {
   }
 
   if (branding.headline || branding.headlineAccent) {
-    const headline = this.this.node("h1", "uaui-auth-headline");
+    const headline = this.node("h1", "uaui-auth-headline");
     if (branding.headline) headline.append(document.createTextNode(branding.headline));
     if (branding.headlineAccent) {
       headline.append(document.createElement("br"));
-      headline.append(this.this.node("span", "uaui-auth-headline-accent", branding.headlineAccent));
+      headline.append(this.node("span", "uaui-auth-headline-accent", branding.headlineAccent));
     }
     content.append(headline);
   }
-  if (branding.description) content.append(this.this.node("p", "uaui-auth-description", branding.description));
+  if (branding.description) content.append(this.node("p", "uaui-auth-description", branding.description));
 
   const features = Array.isArray(branding.features) ? branding.features : [];
   if (features.length) {
-    const list = this.this.node("ul", "uaui-auth-features");
+    const list = this.node("ul", "uaui-auth-features");
     for (const feature of features) {
-      const item = this.this.node("li", "uaui-auth-feature");
-      const marker = this.this.node("span", "uaui-auth-feature-marker", "✓");
+      const item = this.node("li", "uaui-auth-feature");
+      const marker = this.node("span", "uaui-auth-feature-marker", "✓");
       marker.setAttribute("aria-hidden", "true");
-      const copy = this.this.node("span", "uaui-auth-feature-copy");
-      copy.append(this.this.node("strong", "", feature.title ?? ""));
-      if (feature.description) copy.append(this.this.node("small", "", feature.description));
+      const copy = this.node("span", "uaui-auth-feature-copy");
+      copy.append(this.node("strong", "", feature.title ?? ""));
+      if (feature.description) copy.append(this.node("small", "", feature.description));
       item.append(marker, copy);
       list.append(item);
     }
@@ -75,23 +74,23 @@ export class AuthPageRenderer {
   }
 
   if (variant === "v3" && branding.trustNote) {
-    content.append(this.this.node("p", "uaui-auth-trust-note", branding.trustNote));
+    content.append(this.node("p", "uaui-auth-trust-note", branding.trustNote));
   }
 
   const copyright = String(branding.copyright ?? "").replace(":year", String(new Date().getFullYear()));
-  if (copyright) content.append(this.this.node("p", "uaui-auth-copyright", copyright));
+  if (copyright) content.append(this.node("p", "uaui-auth-copyright", copyright));
   panel.append(content);
   return panel;
 }
 
   static addTextField(form, field, { kind, required = true } = {}) {
-  const group = this.this.node("div", "uaui-auth-field");
-  const label = this.this.node("label", "form-label", field.label);
+  const group = this.node("div", "uaui-auth-field");
+  const label = this.node("label", "form-label", field.label);
   label.htmlFor = field.id;
   group.append(label);
 
-  const inputWrap = this.this.node("div", "uaui-auth-input-wrap");
-  const input = this.this.node("input", "form-control");
+  const inputWrap = this.node("div", "uaui-auth-input-wrap");
+  const input = this.node("input", "form-control");
   input.id = field.id;
   input.name = field.name;
   input.type = field.type ?? "text";
@@ -106,7 +105,7 @@ export class AuthPageRenderer {
 
   if (kind === "password") {
     input.dataset.passwordInput = "";
-    const toggle = this.this.node("button", "uaui-auth-password-toggle", "Show");
+    const toggle = this.node("button", "uaui-auth-password-toggle", "Show");
     toggle.type = "button";
     toggle.setAttribute("aria-label", `Show ${field.label.toLowerCase()}`);
     toggle.setAttribute("aria-pressed", "false");
@@ -127,15 +126,15 @@ export class AuthPageRenderer {
 }
 
   static addCountryField(form, field) {
-  const group = this.this.node("div", "uaui-auth-field");
-  const label = this.this.node("label", "form-label", field.label ?? "Country Code");
+  const group = this.node("div", "uaui-auth-field");
+  const label = this.node("label", "form-label", field.label ?? "Country Code");
   label.htmlFor = field.id ?? "countryCode";
-  const select = this.this.node("select", "form-select");
+  const select = this.node("select", "form-select");
   select.id = field.id ?? "countryCode";
   select.name = field.name ?? "countryCode";
   select.required = field.required !== false;
   for (const country of field.options ?? []) {
-    const option = this.this.node("option", "", `${country.name} (+${country.code})`);
+    const option = this.node("option", "", `${country.name} (+${country.code})`);
     option.value = country.code;
     option.selected = country.region === field.defaultCountry;
     select.append(option);
@@ -170,25 +169,25 @@ export class AuthPageRenderer {
   if (!allowedVariants.includes(variant)) {
     throw new Error(`Unknown ${kind} variant "${variant}". Choose v1, v2, v3 or v4.`);
   }
-  const config = this.this.mergeConfig(pageConfig, pageConfig.variants?.[variant] ?? {});
+  const config = this.mergeConfig(pageConfig, pageConfig.variants?.[variant] ?? {});
   document.body.className = "rai-auth-body uaui-auth-body";
 
-  const page = this.this.node("main", `uaui-auth-page uaui-auth-page--${kind} uaui-auth-page--${variant}`);
+  const page = this.node("main", `uaui-auth-page uaui-auth-page--${kind} uaui-auth-page--${variant}`);
   page.dataset.adminUiPage = `auth-${kind}`;
   page.dataset.adminUiVariant = variant;
-  this.this.applyColors(page, config.colors);
+  this.applyColors(page, config.colors);
 
-  const shell = this.this.node("div", "uaui-auth-shell");
-  const brand = this.this.appendBrand(shell, config, appConfig, variant);
-  const content = this.this.node("section", "uaui-auth-content");
+  const shell = this.node("div", "uaui-auth-shell");
+  const brand = this.appendBrand(shell, config, appConfig, variant);
+  const content = this.node("section", "uaui-auth-content");
   content.setAttribute("aria-label", kind === "register" ? "Create account" : "Reset password");
-  const card = this.this.node("div", "uaui-auth-card");
+  const card = this.node("div", "uaui-auth-card");
 
   if (variant === "v4") {
-    const logoUrl = this.this.safeAssetUrl(config.branding?.logoOnLight ?? appConfig.app?.logo);
+    const logoUrl = this.safeAssetUrl(config.branding?.logoOnLight ?? appConfig.app?.logo);
     if (logoUrl) {
-      const logoWrap = this.this.node("div", "uaui-auth-card-logo");
-      const logo = this.this.node("img");
+      const logoWrap = this.node("div", "uaui-auth-card-logo");
+      const logo = this.node("img");
       logo.src = logoUrl;
       logo.alt = config.branding?.logoAlt ?? appConfig.app?.name ?? "Application logo";
       logoWrap.append(logo);
@@ -196,18 +195,18 @@ export class AuthPageRenderer {
     }
   }
 
-  const heading = this.this.node("header", "uaui-auth-heading");
-  heading.append(this.this.node("h2", "", config.welcomeTitle ?? config.title ?? (kind === "register" ? "Create Your Account" : "Reset Your Password")));
-  heading.append(this.this.node("p", "", config.welcomeDescription ?? config.description ?? ""));
+  const heading = this.node("header", "uaui-auth-heading");
+  heading.append(this.node("h2", "", config.welcomeTitle ?? config.title ?? (kind === "register" ? "Create Your Account" : "Reset Your Password")));
+  heading.append(this.node("p", "", config.welcomeDescription ?? config.description ?? ""));
   card.append(heading);
 
   if (config.notice) {
-    const notice = this.this.node("div", "alert alert-info uaui-auth-notice", config.notice);
+    const notice = this.node("div", "alert alert-info uaui-auth-notice", config.notice);
     notice.setAttribute("role", "status");
     card.append(notice);
   }
 
-  const form = this.this.node("form", "uaui-auth-form");
+  const form = this.node("form", "uaui-auth-form");
   form.id = kind === "register" ? "registerForm" : "forgotPasswordForm";
   form.dataset.authForm = kind;
   form.method = "post";
@@ -218,22 +217,22 @@ export class AuthPageRenderer {
     const email = fields.email ?? {};
     const mobile = fields.mobile ?? {};
     const referral = fields.referral ?? {};
-    this.this.addTextField(form, {
+    this.addTextField(form, {
       id: "registerName", name: name.name ?? "name", label: name.label ?? "Full Name",
       placeholder: name.placeholder ?? "Enter your full name", maxLength: 255,
       autocomplete: "name", autofocus: true,
     }, { required: name.required !== false });
-    this.this.addTextField(form, {
+    this.addTextField(form, {
       id: "registerEmail", name: email.name ?? "email", label: email.label ?? "Email Address",
       placeholder: email.placeholder ?? "Enter your email", type: "email", autocomplete: "email",
     }, { required: email.required !== false });
 
-    const phoneRow = this.this.node("div", "uaui-auth-field-row");
+    const phoneRow = this.node("div", "uaui-auth-field-row");
     const countryField = fields.countryCode ?? {};
-    const countryGroup = this.this.node("div", "uaui-auth-field uaui-auth-country-field");
-    const countryLabel = this.this.node("label", "form-label", countryField.label ?? "Country");
+    const countryGroup = this.node("div", "uaui-auth-field uaui-auth-country-field");
+    const countryLabel = this.node("label", "form-label", countryField.label ?? "Country");
     countryLabel.htmlFor = "countryCode";
-    const countrySelect = this.this.node("select", "form-select");
+    const countrySelect = this.node("select", "form-select");
     countrySelect.id = "countryCode";
     countrySelect.name = countryField.name ?? "countryCode";
     countrySelect.required = countryField.required !== false;
@@ -242,7 +241,7 @@ export class AuthPageRenderer {
       { code: "1", region: "US", name: "United States" },
       { code: "44", region: "GB", name: "United Kingdom" },
     ])) {
-      const option = this.this.node("option", "", `${country.name} (+${country.code})`);
+      const option = this.node("option", "", `${country.name} (+${country.code})`);
       option.value = country.code;
       option.selected = country.region === (countryField.defaultCountry ?? "IN");
       countrySelect.append(option);
@@ -250,10 +249,10 @@ export class AuthPageRenderer {
     countryGroup.append(countryLabel, countrySelect);
     phoneRow.append(countryGroup);
 
-    const mobileGroup = this.this.node("div", "uaui-auth-field uaui-auth-mobile-field");
-    const mobileLabel = this.this.node("label", "form-label", mobile.label ?? "Mobile Number");
+    const mobileGroup = this.node("div", "uaui-auth-field uaui-auth-mobile-field");
+    const mobileLabel = this.node("label", "form-label", mobile.label ?? "Mobile Number");
     mobileLabel.htmlFor = "mobileNumber";
-    const mobileInput = this.this.node("input", "form-control");
+    const mobileInput = this.node("input", "form-control");
     mobileInput.id = "mobileNumber";
     mobileInput.name = mobile.name ?? "mobileNumber";
     mobileInput.type = "tel";
@@ -267,7 +266,7 @@ export class AuthPageRenderer {
     form.append(phoneRow);
 
     if (referral.enabled !== false) {
-      this.this.addTextField(form, {
+      this.addTextField(form, {
         id: "refCode", name: referral.name ?? "refCode",
         label: referral.label ?? "Referral Code (Optional)",
         placeholder: referral.placeholder ?? "Enter referral code",
@@ -278,18 +277,18 @@ export class AuthPageRenderer {
     const email = config.email ?? {};
     const password = config.password ?? {};
     const confirmation = config.passwordConfirmation ?? {};
-    this.this.addTextField(form, {
+    this.addTextField(form, {
       id: "forgotEmail", name: email.name ?? "email", label: email.label ?? "Email Address",
       placeholder: email.placeholder ?? "Enter your registered email",
       type: "email", autocomplete: "email",
     });
-    this.this.addTextField(form, {
+    this.addTextField(form, {
       id: "forgotPassword", name: password.name ?? "password",
       label: password.label ?? "New Password",
       placeholder: password.placeholder ?? "Enter new password",
       type: "password", autocomplete: "new-password", minLength: password.minLength ?? 8,
     }, { kind: "password" });
-    this.this.addTextField(form, {
+    this.addTextField(form, {
       id: "forgotPasswordConfirmation", name: confirmation.name ?? "password_confirmation",
       label: confirmation.label ?? "Re-Type Password",
       placeholder: confirmation.placeholder ?? "Re-enter new password",
@@ -297,12 +296,12 @@ export class AuthPageRenderer {
     }, { kind: "password" });
   }
 
-  const submit = this.this.node("button", "btn uaui-auth-submit", config.submitLabel ?? (kind === "register" ? "Create Account" : "Update Password"));
+  const submit = this.node("button", "btn uaui-auth-submit", config.submitLabel ?? (kind === "register" ? "Create Account" : "Update Password"));
   submit.type = "submit";
   submit.id = kind === "register" ? "btnRegister" : "btnForgotPassword";
   form.append(submit);
 
-  const feedback = this.this.node("div", "alert uaui-auth-feedback");
+  const feedback = this.node("div", "alert uaui-auth-feedback");
   feedback.id = `${kind}Feedback`;
   feedback.hidden = true;
   feedback.setAttribute("role", "status");
@@ -310,11 +309,11 @@ export class AuthPageRenderer {
   form.append(feedback);
   card.append(form);
 
-  const footer = this.this.node("footer", "uaui-auth-footer");
+  const footer = this.node("footer", "uaui-auth-footer");
   const prompt = config.loginPrompt ?? (kind === "register" ? "Already have an account?" : "Remembered your password?");
-  const link = this.this.node("a", "", config.loginLabel ?? "Back to Sign In");
+  const link = this.node("a", "", config.loginLabel ?? "Back to Sign In");
   link.href = config.loginUrl ?? "/login";
-  footer.append(this.this.node("span", "", prompt), link);
+  footer.append(this.node("span", "", prompt), link);
   card.append(footer);
 
   content.append(card);
@@ -327,8 +326,6 @@ export class AuthPageRenderer {
   root.replaceChildren(page);
   document.title = config.title ?? (kind === "register" ? "Create Account" : "Reset Password");
   return page;
-}
-
 }
 
 }
