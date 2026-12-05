@@ -164,7 +164,7 @@ static #makeIcon(type) {
   }
 }
 export default class StatusDialog {
-static this.#makeIcon(type) {
+static #makeIcon(type) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("fill", "none");
