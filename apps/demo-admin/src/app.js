@@ -8,6 +8,8 @@ import "@universal-admin-ui/core/styles/pin-input.css";
 import "@universal-admin-ui/core/styles/date-picker.css";
 import "@universal-admin-ui/core/styles/status-dialog.css";
 import "@universal-admin-ui/core/styles/otp-dialog.css";
+import "@universal-admin-ui/core/styles/auth/login.css";
+import "@universal-admin-ui/core/styles/auth/auth-pages.css";
 import "./styles/app.css";
 import "@universal-admin-ui/core/styles/auth/login.css";
 import "@universal-admin-ui/core/styles/auth/auth-pages.css";
