@@ -80,14 +80,16 @@ describe("Router lifecycle contract", () => {
   it("cleans up a page when rendering fails", async () => {
     const root = document.createElement("div");
     const onError = vi.fn();
+    const destroyed = vi.fn();
     class BrokenPage {
       render() { throw new Error("render failed"); }
-      destroy() { onError("destroyed"); }
+      destroy() { destroyed(); }
     }
     const router = new Router({ root, onError });
     router.register({ path: "/broken", page: BrokenPage });
     await expect(router.navigate("/broken")).resolves.toBe(false);
-    expect(onError).toHaveBeenCalledTimes(2);
+    expect(onError).toHaveBeenCalledOnce();
+    expect(destroyed).toHaveBeenCalledOnce();
     router.stop();
   });
 });
