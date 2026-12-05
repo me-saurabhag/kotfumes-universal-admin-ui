@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@universal-admin-ui/core": "0.1.0",
-    "bootstrap": "^5.3.0"
+    "bootstrap": "^5.3.0",
+    "@popperjs/core": "^2.11.8"
   }
 }
