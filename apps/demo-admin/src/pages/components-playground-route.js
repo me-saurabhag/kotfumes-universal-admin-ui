@@ -1,5 +1,6 @@
 import { ComponentsPlayground } from "./components-playground.js";
 
+/** Page lifecycle adapter for the class-based interactive playground renderer. */
 export class ComponentsPlaygroundPage {
   constructor(context) {
     this.context = context;
