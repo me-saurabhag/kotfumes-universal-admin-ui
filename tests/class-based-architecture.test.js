@@ -47,6 +47,16 @@ describe("Class-based component contracts", () => {
     expect(button.element).toBeNull();
   });
 
+  it("binds an onClick callback supplied during update", () => {
+    const callback = vi.fn();
+    const button = new UIButton({ label: "Click" });
+    const element = button.render();
+    button.update({ onClick: callback });
+    element.click();
+    expect(callback).toHaveBeenCalledOnce();
+    button.destroy();
+  });
+
   it("renders stat cards with the supplied stable ID", () => {
     const card = new UIStatCard({ id: "users-stat", label: "Users", value: 10 });
     const element = card.render();
@@ -102,6 +112,32 @@ describe("Router Page and Behaviour lifecycle", () => {
     expect(await admin.router.navigate("/next")).toBe(true);
     expect(destroyed).toHaveBeenCalledTimes(1);
     expect(root.querySelector("#sample-page")).not.toBeNull();
+  });
+
+  it("cancels and cleans a pending Page when another navigation starts", async () => {
+    let finishMount;
+    const destroyed = vi.fn();
+
+    class SlowBehaviour {
+      mount() {
+        return new Promise((resolve) => { finishMount = resolve; });
+      }
+      destroy() { destroyed(); }
+    }
+
+    admin = new AdminUI({ root });
+    admin.router
+      .register({ path: "/slow", page: SamplePage, behaviour: SlowBehaviour })
+      .register({ path: "/next", page: SamplePage });
+
+    const pendingNavigation = admin.router.navigate("/slow");
+    await Promise.resolve();
+    expect(await admin.router.navigate("/next")).toBe(true);
+    expect(destroyed).toHaveBeenCalledOnce();
+    finishMount();
+    expect(await pendingNavigation).toBe(false);
+    expect(root.querySelector("#sample-page")).not.toBeNull();
+    expect(destroyed).toHaveBeenCalledOnce();
   });
 
   it("resolves route parameters and query values into Page Context", async () => {
