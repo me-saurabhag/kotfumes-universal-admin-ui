@@ -9,6 +9,9 @@ static el(tag, className, text) {
 }
 
 static componentCards = [];
+static activeInstances = [];
+static previousBodyClass = null;
+static previousTitle = null;
 
 static renderPinInputCard(owner) {
   const card = this.el("section", "playground-card playground-card--live");
@@ -480,6 +483,8 @@ static renderPendingCard(component) {
 static renderPage(root, owner) {
   if (!root) throw new TypeError("A root element is required.");
 
+  this.previousBodyClass ??= document.body.className;
+  this.previousTitle ??= document.title;
   document.body.className = "playground-body";
   const page = this.el("main", "components-playground");
   const topbar = this.el("nav", "playground-topbar");
@@ -514,6 +519,18 @@ static renderPage(root, owner) {
   root.replaceChildren(page);
   document.title = "Component Playground — Universal Admin UI";
   return page;
+  }
+
+  static destroyWidgets() {
+    for (const instance of this.activeInstances) {
+      try { instance.destroy?.(); } catch (error) { console.error("[Components Playground cleanup]", error); }
+    }
+    this.activeInstances = [];
+    StatusDialog.dismiss();
+    if (this.previousBodyClass !== null) document.body.className = this.previousBodyClass;
+    if (this.previousTitle !== null) document.title = this.previousTitle;
+    this.previousBodyClass = null;
+    this.previousTitle = null;
   }
 
   constructor(context) {
