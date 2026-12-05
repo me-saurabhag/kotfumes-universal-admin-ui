@@ -1,6 +1,6 @@
 /**
- * Demo Admin host application.
- * The Core Router owns Page/Behaviour construction and lifecycle.
+ * Demo Admin consumes Core through the AdminUI public facade.
+ * All app pages are registered with the class-based Core Router.
  */
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@universal-admin-ui/core/styles/core.css";
@@ -40,24 +40,42 @@ const admin = new AdminUI({
   root,
   services: { appConfig, authService: new AuthService() },
   onError: (error) => {
-    console.error(error);
-    const alert = document.createElement("div");
-    alert.className = "alert alert-danger m-4";
-    alert.setAttribute("role", "alert");
-    alert.textContent = "The requested page could not be loaded.";
-    root.replaceChildren(alert);
+    console.error("[Demo Admin]", error);
+    const message = document.createElement("div");
+    message.className = "alert alert-danger m-4";
+    message.setAttribute("role", "alert");
+    message.textContent = "The requested page could not be loaded.";
+    root.replaceChildren(message);
   },
 });
 
 admin.router
   .register({ path: "/", page: LoginRoutePage, behaviour: LoginRouteBehaviour })
-  .register({ path: "/login", page: LoginRoutePage, behaviour: LoginRouteBehaviour })
-  .register({ path: "/register", page: RegisterRoutePage, behaviour: RegisterRouteBehaviour })
-  .register({ path: "/forgot-password", page: ForgotPasswordRoutePage, behaviour: ForgotPasswordRouteBehaviour })
+  .register({ path: "/login", page: LoginRoutePage, behaviour: LoginRouteBehaviour });
+
+if (appConfig.auth.register?.enabled) {
+  admin.router.register({
+    path: "/register",
+    page: RegisterRoutePage,
+    behaviour: RegisterRouteBehaviour,
+  });
+}
+
+if (appConfig.auth.forgotPassword?.enabled) {
+  admin.router.register({
+    path: "/forgot-password",
+    page: ForgotPasswordRoutePage,
+    behaviour: ForgotPasswordRouteBehaviour,
+  });
+}
+
+admin.router
   .register({ path: "/components", page: ComponentsPlaygroundPage })
   .register({ path: "/components-playground", page: ComponentsPlaygroundPage })
   .register({ path: "/dashboard", page: DashboardPage, behaviour: DashboardBehaviour });
 
 admin.start();
 
-if (import.meta.hot) import.meta.hot.dispose(() => admin.destroy());
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => admin.destroy());
+}
