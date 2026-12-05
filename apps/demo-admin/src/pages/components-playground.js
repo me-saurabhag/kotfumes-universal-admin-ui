@@ -558,6 +558,7 @@ renderPage(root, owner) {
   destroy() {
     for (const instance of this.instances) instance.destroy?.();
     this.instances = [];
+    ComponentsPlaygroundPage.destroyWidgets();
     StatusDialog.destroy();
     this.element?.remove();
     this.element = null;
