@@ -63,16 +63,24 @@ Core must not import files from Demo Admin. Backend responses must follow the do
 - Treat frontend permissions as presentation only; backend authorization is mandatory.
 - Validate uploads, audit dependencies, cancel obsolete requests, clean up listeners, lazy-load pages, and paginate large datasets server-side.
 
-## 7. Decisions to finalize before engine implementation
+## 7. Implemented foundation and remaining design
 
-The initial specification requires the following public contracts to be finalized and reviewed before their implementation:
+The accepted Component, Page, Behaviour, Router and cleanup contracts are recorded in [Universal-Admin-UI-Architecture-Decisions.txt](./Universal-Admin-UI-Architecture-Decisions.txt).
 
-1. Core initialization and public API.
-2. Component registration, rendering, update, mount, and destroy lifecycle.
-3. Router registration, navigation, route parameters, guards, and not-found behavior.
-4. State creation, update, subscribe, and unsubscribe API.
-5. API client request options and normalized success/error response handling.
-6. Authentication strategy configuration and session behavior.
-7. Standard API response, validation, pagination, and error contract.
+The first implementation slice now includes:
+- AdminUI public facade and class-based Component Registry.
+- UIComponent, Button, Card, Text Input and Statistics Card classes.
+- Per-instance EventScope.
+- Router registration, dynamic path parameters, query context, History API integration and Page/Behaviour lifecycle.
+- Demo Admin route registration through the Core facade.
+- A responsive Dashboard Page composed from Core Statistics Cards and native Bootstrap Grid classes.
 
-No fundamental architectural decision is changed by this initial folder scaffold.
+The following remain later integration work:
+- Observable State API and subscription semantics.
+- Authentication/session strategy and backend-specific response mapping.
+- Route guards/authorization policy and a dedicated not-found page.
+- Complete conversion of all legacy auth/playground helper functions into class methods.
+- Full lifecycle cleanup for every legacy playground widget.
+- Additional reusable form, table, pagination and navigation components.
+
+This is an incremental rewrite. Existing Login markup and CSS are retained while its route participates in the new Router lifecycle.
