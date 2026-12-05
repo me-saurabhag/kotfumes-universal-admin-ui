@@ -323,7 +323,6 @@ export class AuthPageRenderer {
     shell.append(brand, content);
   }
   page.append(shell);
-  root.replaceChildren(page);
   document.title = config.title ?? (kind === "register" ? "Create Account" : "Reset Password");
   return page;
 }
