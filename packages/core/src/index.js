@@ -38,3 +38,8 @@ export { UITextInput } from "./components/text-input.js";
 export { UIStatCard } from "./components/stat-card.js";
 export { EventScope } from "./events/event-scope.js";
 export { Router } from "./router/router.js";
+
+export { LoginPage } from "./pages/auth/login-page.js";
+export { AuthPageRenderer } from "./pages/auth/auth-page-renderer.js";
+export { RegisterPage } from "./pages/auth/register-page.js";
+export { ForgotPasswordPage } from "./pages/auth/forgot-password-page.js";
