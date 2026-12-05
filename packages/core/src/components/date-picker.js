@@ -32,13 +32,13 @@ export default class DatePicker {
 
   static parseDisplay(value, format) {
     if (!value) return null;
-    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return this.DatePicker.parseISO(value);
+    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return this.parseISO(value);
     const tokens = String(format || "Y-m-d").match(/[Ymdnj]/g) || [];
     const parts = value.match(/\\d+/g) || [];
     if (tokens.length !== parts.length) return null;
     const values = {};
     tokens.forEach((token, index) => { values[token] = Number(parts[index]); });
-    return this.DatePicker.parseISO(`${values.Y || new Date().getFullYear()}-${this.padValue(values.m || values.n || 1)}-${this.padValue(values.d || values.j || 1)}`);
+    return this.parseISO(`${values.Y || new Date().getFullYear()}-${this.padValue(values.m || values.n || 1)}-${this.padValue(values.d || values.j || 1)}`);
   }
 
   static pad(value) { return String(value).padStart(2, "0"); }
@@ -61,13 +61,13 @@ export default class DatePicker {
 
   static DatePicker.parseDisplay(value, format) {
     if (!value) return null;
-    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return this.DatePicker.parseISO(value);
+    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return this.parseISO(value);
     const tokens = String(format || "Y-m-d").match(/[Ymdnj]/g) || [];
     const parts = value.match(/\\d+/g) || [];
     if (tokens.length !== parts.length) return null;
     const values = {};
     tokens.forEach((token, index) => { values[token] = Number(parts[index]); });
-    return this.DatePicker.parseISO(`${values.Y || new Date().getFullYear()}-${this.pad(values.m || values.n || 1)}-${this.pad(values.d || values.j || 1)}`);
+    return this.parseISO(`${values.Y || new Date().getFullYear()}-${this.pad(values.m || values.n || 1)}-${this.pad(values.d || values.j || 1)}`);
   }
 
   constructor(root) {
@@ -83,12 +83,12 @@ export default class DatePicker {
     }
 
     this.abort = new AbortController();
-    this.min = DatePicker.DatePicker.parseISO(this.root.dataset.min || "");
-    this.max = DatePicker.DatePicker.parseISO(this.root.dataset.max || "");
+    this.min = DatePicker.parseISO(this.root.dataset.min || "");
+    this.max = DatePicker.parseISO(this.root.dataset.max || "");
     try { this.disabledDates = JSON.parse(this.root.dataset.disabledDates || "[]"); }
     catch { this.disabledDates = []; }
     this.format = this.root.dataset.displayFormat || "Y-m-d";
-    this.selected = DatePicker.DatePicker.parseDisplay(this.input.value, this.format);
+    this.selected = DatePicker.parseDisplay(this.input.value, this.format);
     this.view = this.selected ? new Date(this.selected.getFullYear(), this.selected.getMonth(), 1) : new Date();
     this.today = new Date();
     this.today.setHours(0, 0, 0, 0);
@@ -127,7 +127,7 @@ export default class DatePicker {
   }
 
   isDisabled(date) {
-    const iso = DatePicker.DatePicker.toISO(date);
+    const iso = DatePicker.toISO(date);
     return (this.min && date < this.min) || (this.max && date > this.max) || this.disabledDates.includes(iso);
   }
 
@@ -155,7 +155,7 @@ export default class DatePicker {
     }
     const dayButton = target.closest("[data-date]");
     if (dayButton && !dayButton.disabled) {
-      const date = DatePicker.DatePicker.parseISO(dayButton.dataset.date);
+      const date = DatePicker.parseISO(dayButton.dataset.date);
       if (date) {
         this.view = new Date(date.getFullYear(), date.getMonth(), 1);
         this.setDate(date);
@@ -187,11 +187,11 @@ export default class DatePicker {
       button.type = "button";
       button.className = "rai-date-picker__day";
       button.textContent = String(date.getDate());
-      button.dataset.date = DatePicker.DatePicker.toISO(date);
+      button.dataset.date = DatePicker.toISO(date);
       button.setAttribute("aria-label", date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }));
       if (date.getMonth() !== this.view.getMonth()) button.classList.add("is-outside");
-      if (DatePicker.DatePicker.toISO(date) === DatePicker.DatePicker.toISO(this.today)) button.classList.add("is-today");
-      if (this.selected && DatePicker.DatePicker.toISO(date) === DatePicker.DatePicker.toISO(this.selected)) {
+      if (DatePicker.toISO(date) === DatePicker.toISO(this.today)) button.classList.add("is-today");
+      if (this.selected && DatePicker.toISO(date) === DatePicker.toISO(this.selected)) {
         button.classList.add("is-selected");
         button.setAttribute("aria-pressed", "true");
       }
@@ -215,15 +215,15 @@ export default class DatePicker {
 
   setDate(date) {
     this.selected = date ? new Date(date.getFullYear(), date.getMonth(), date.getDate()) : null;
-    this.input.value = this.selected ? DatePicker.DatePicker.formatDate(this.selected, this.format) : "";
-    this.input.dataset.isoValue = this.selected ? DatePicker.DatePicker.toISO(this.selected) : "";
+    this.input.value = this.selected ? DatePicker.formatDate(this.selected, this.format) : "";
+    this.input.dataset.isoValue = this.selected ? DatePicker.toISO(this.selected) : "";
     this.input.dispatchEvent(new Event("change", { bubbles: true }));
     this.input.dispatchEvent(new Event("input", { bubbles: true }));
     this.render();
     this.close();
   }
 
-  getValue() { return this.selected ? DatePicker.DatePicker.toISO(this.selected) : ""; }
+  getValue() { return this.selected ? DatePicker.toISO(this.selected) : ""; }
   destroy() { this.abort.abort(); this.close(); }
 }export default class DatePicker {
   static pad(value) { return String(value).padStart(2, "0"); }
@@ -246,13 +246,13 @@ export default class DatePicker {
 
   static DatePicker.parseDisplay(value, format) {
     if (!value) return null;
-    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return this.DatePicker.parseISO(value);
+    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return this.parseISO(value);
     const tokens = String(format || "Y-m-d").match(/[Ymdnj]/g) || [];
     const parts = value.match(/\\d+/g) || [];
     if (tokens.length !== parts.length) return null;
     const values = {};
     tokens.forEach((token, index) => { values[token] = Number(parts[index]); });
-    return this.DatePicker.parseISO(`${values.Y || new Date().getFullYear()}-${this.pad(values.m || values.n || 1)}-${this.pad(values.d || values.j || 1)}`);
+    return this.parseISO(`${values.Y || new Date().getFullYear()}-${this.pad(values.m || values.n || 1)}-${this.pad(values.d || values.j || 1)}`);
   }
 
   constructor(root) {
@@ -268,12 +268,12 @@ export default class DatePicker {
     }
 
     this.abort = new AbortController();
-    this.min = DatePicker.DatePicker.parseISO(this.root.dataset.min || "");
-    this.max = DatePicker.DatePicker.parseISO(this.root.dataset.max || "");
+    this.min = DatePicker.parseISO(this.root.dataset.min || "");
+    this.max = DatePicker.parseISO(this.root.dataset.max || "");
     try { this.disabledDates = JSON.parse(this.root.dataset.disabledDates || "[]"); }
     catch { this.disabledDates = []; }
     this.format = this.root.dataset.displayFormat || "Y-m-d";
-    this.selected = DatePicker.DatePicker.parseDisplay(this.input.value, this.format);
+    this.selected = DatePicker.parseDisplay(this.input.value, this.format);
     this.view = this.selected ? new Date(this.selected.getFullYear(), this.selected.getMonth(), 1) : new Date();
     this.today = new Date();
     this.today.setHours(0, 0, 0, 0);
@@ -312,7 +312,7 @@ export default class DatePicker {
   }
 
   isDisabled(date) {
-    const iso = DatePicker.DatePicker.toISO(date);
+    const iso = DatePicker.toISO(date);
     return (this.min && date < this.min) || (this.max && date > this.max) || this.disabledDates.includes(iso);
   }
 
@@ -340,7 +340,7 @@ export default class DatePicker {
     }
     const dayButton = target.closest("[data-date]");
     if (dayButton && !dayButton.disabled) {
-      const date = DatePicker.DatePicker.parseISO(dayButton.dataset.date);
+      const date = DatePicker.parseISO(dayButton.dataset.date);
       if (date) {
         this.view = new Date(date.getFullYear(), date.getMonth(), 1);
         this.setDate(date);
@@ -372,11 +372,11 @@ export default class DatePicker {
       button.type = "button";
       button.className = "rai-date-picker__day";
       button.textContent = String(date.getDate());
-      button.dataset.date = DatePicker.DatePicker.toISO(date);
+      button.dataset.date = DatePicker.toISO(date);
       button.setAttribute("aria-label", date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }));
       if (date.getMonth() !== this.view.getMonth()) button.classList.add("is-outside");
-      if (DatePicker.DatePicker.toISO(date) === DatePicker.DatePicker.toISO(this.today)) button.classList.add("is-today");
-      if (this.selected && DatePicker.DatePicker.toISO(date) === DatePicker.DatePicker.toISO(this.selected)) {
+      if (DatePicker.toISO(date) === DatePicker.toISO(this.today)) button.classList.add("is-today");
+      if (this.selected && DatePicker.toISO(date) === DatePicker.toISO(this.selected)) {
         button.classList.add("is-selected");
         button.setAttribute("aria-pressed", "true");
       }
@@ -400,14 +400,14 @@ export default class DatePicker {
 
   setDate(date) {
     this.selected = date ? new Date(date.getFullYear(), date.getMonth(), date.getDate()) : null;
-    this.input.value = this.selected ? DatePicker.DatePicker.formatDate(this.selected, this.format) : "";
-    this.input.dataset.isoValue = this.selected ? DatePicker.DatePicker.toISO(this.selected) : "";
+    this.input.value = this.selected ? DatePicker.formatDate(this.selected, this.format) : "";
+    this.input.dataset.isoValue = this.selected ? DatePicker.toISO(this.selected) : "";
     this.input.dispatchEvent(new Event("change", { bubbles: true }));
     this.input.dispatchEvent(new Event("input", { bubbles: true }));
     this.render();
     this.close();
   }
 
-  getValue() { return this.selected ? DatePicker.DatePicker.toISO(this.selected) : ""; }
+  getValue() { return this.selected ? DatePicker.toISO(this.selected) : ""; }
   destroy() { this.abort.abort(); this.close(); }
 }
