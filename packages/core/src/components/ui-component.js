@@ -12,7 +12,7 @@ export class UIComponent {
   }
 
   render() {
-    throw new Error("${this.constructor.name}.render() must be implemented.");
+    throw new Error(`${this.constructor.name}.render() must be implemented.`);
   }
 
   update(nextProps = {}) {
