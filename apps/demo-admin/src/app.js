@@ -1,6 +1,6 @@
 /**
- * Demo Admin consumes the Core Public API as a host application.
- * Page UI and Behaviour are registered with the Core Router.
+ * Demo Admin host application.
+ * The Core Router owns Page/Behaviour construction and lifecycle.
  */
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@universal-admin-ui/core/styles/core.css";
@@ -41,11 +41,11 @@ const admin = new AdminUI({
   services: { appConfig, authService: new AuthService() },
   onError: (error) => {
     console.error(error);
-    const message = document.createElement("div");
-    message.className = "alert alert-danger m-4";
-    message.setAttribute("role", "alert");
-    message.textContent = "The requested page could not be loaded.";
-    root.replaceChildren(message);
+    const alert = document.createElement("div");
+    alert.className = "alert alert-danger m-4";
+    alert.setAttribute("role", "alert");
+    alert.textContent = "The requested page could not be loaded.";
+    root.replaceChildren(alert);
   },
 });
 
