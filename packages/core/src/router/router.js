@@ -104,6 +104,10 @@ export class Router {
       this.handleError(new Error(`No route registered for "${url.pathname}".`));
       return false;
     }
+    if (match.route.meta.enabled === false) {
+      this.handleError(new Error(`Route "${match.route.path}" is disabled.`));
+      return false;
+    }
 
     this.cancelPending();
     this.destroyCurrent();
