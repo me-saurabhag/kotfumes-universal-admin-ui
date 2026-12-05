@@ -7,14 +7,14 @@
 import { apiClient as defaultApiClient } from "@universal-admin-ui/core";
 import appConfig from "../../config/app.config.js";
 import authConfig from "./auth.config.js";
-import { mapLoginResponse } from "./auth.mapper.js";
+import { AuthResponseMapper } from "./auth.mapper.js";
 
 export class AuthService {
   constructor({
     client = defaultApiClient,
     applicationConfig = appConfig,
     authenticationConfig = authConfig,
-    responseMapper = mapLoginResponse,
+    responseMapper = AuthResponseMapper.mapLoginResponse,
   } = {}) {
     this.apiClient = client;
     this.appConfig = applicationConfig;
