@@ -1,38 +1,6 @@
 import { API_CONTENT_TYPES, API_DEFAULTS } from "./config.js";
 import ApiResponse from "./api-response.js";
 
-function isFormData(value) {
-  return typeof FormData !== "undefined" && value instanceof FormData;
-}
-
-function isBlob(value) {
-  return typeof Blob !== "undefined" && value instanceof Blob;
-}
-
-function buildQuery(url, params) {
-  if (!params || typeof params !== "object") return url;
-
-  const parsed = new URL(url, globalThis.location?.origin ?? "http://localhost");
-  for (const [key, value] of Object.entries(params)) {
-    if (value === undefined || value === null) continue;
-    if (Array.isArray(value)) {
-      for (const item of value) {
-        if (item !== undefined && item !== null) parsed.searchParams.append(key, String(item));
-      }
-    } else if (typeof value === "object") {
-      parsed.searchParams.set(key, JSON.stringify(value));
-    } else {
-      parsed.searchParams.set(key, String(value));
-    }
-  }
-
-  // Preserve relative URLs for browser requests where no base URL was configured.
-  if (!/^https?:\/\//i.test(url) && !url.startsWith("//")) {
-    return parsed.pathname + parsed.search + parsed.hash;
-  }
-  return parsed.toString();
-}
-
 /**
  * Error raised when an HTTP response could not be received.
  * HTTP error statuses (401, 422, 500, etc.) do not throw this error:
@@ -57,6 +25,37 @@ export class ApiClientError extends Error {
  * token storage, or business rules.
  */
 export class ApiClient {
+  static isFormData(value) {
+    return typeof FormData !== "undefined" && value instanceof FormData;
+  }
+
+  static isBlob(value) {
+    return typeof Blob !== "undefined" && value instanceof Blob;
+  }
+
+  static buildQuery(url, params) {
+    if (!params || typeof params !== "object") return url;
+
+    const parsed = new URL(url, globalThis.location?.origin ?? "http://localhost");
+    for (const [key, value] of Object.entries(params)) {
+      if (value === undefined || value === null) continue;
+      if (Array.isArray(value)) {
+        for (const item of value) {
+          if (item !== undefined && item !== null) parsed.searchParams.append(key, String(item));
+        }
+      } else if (typeof value === "object") {
+        parsed.searchParams.set(key, JSON.stringify(value));
+      } else {
+        parsed.searchParams.set(key, String(value));
+      }
+    }
+
+    if (!/^https?:\/\//i.test(url) && !url.startsWith("//")) {
+      return parsed.pathname + parsed.search + parsed.hash;
+    }
+    return parsed.toString();
+  }
+
   constructor(options = {}) {
     this.defaults = {
       ...API_DEFAULTS,
@@ -97,7 +96,7 @@ export class ApiClient {
   }
 
   upload(url, formData, options = {}) {
-    if (!isFormData(formData)) {
+    if (!ApiClient.isFormData(formData)) {
       return Promise.reject(new TypeError("Upload data must be a FormData instance."));
     }
     return this.request("POST", url, formData, options);
@@ -147,9 +146,9 @@ export class ApiClient {
       let finalUrl = requestUrl;
 
       if (method === "GET") {
-        finalUrl = buildQuery(requestUrl, data);
+        finalUrl = ApiClient.buildQuery(requestUrl, data);
       } else if (data !== null && data !== undefined) {
-        if (isFormData(data) || isBlob(data)) {
+        if (ApiClient.isFormData(data) || ApiClient.isBlob(data)) {
           body = data;
           headers.delete("Content-Type");
         } else if (typeof data === "string") {
@@ -241,9 +240,5 @@ export class ApiClient {
 
 export const apiClient = new ApiClient();
 
-export function configureApiClient(options = {}) {
-  apiClient.configure(options);
-  return apiClient;
-}
 
 export default apiClient;
