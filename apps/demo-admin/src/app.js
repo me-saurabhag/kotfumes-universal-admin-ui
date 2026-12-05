@@ -9,8 +9,8 @@ import "@universal-admin-ui/core/styles/date-picker.css";
 import "@universal-admin-ui/core/styles/status-dialog.css";
 import "@universal-admin-ui/core/styles/otp-dialog.css";
 import "./styles/app.css";
-import "./styles/auth/login.css";
-import "./styles/auth/auth-pages.css";
+import "@universal-admin-ui/core/styles/auth/login.css";
+import "@universal-admin-ui/core/styles/auth/auth-pages.css";
 import "./styles/components-playground.css";
 
 import { AdminUI, UIButton, UICard, UITextInput, UIStatCard } from "@universal-admin-ui/core";
