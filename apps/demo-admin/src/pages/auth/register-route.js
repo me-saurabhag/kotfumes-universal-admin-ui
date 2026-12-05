@@ -1,4 +1,4 @@
-import { RegisterPage as ExistingRegisterPage } from "./register-page.js";
+import { RegisterPage as ExistingRegisterPage } from "@universal-admin-ui/core";
 import { AuthFormController } from "./auth-form-controller.js";
 export class RegisterRoutePage {
   constructor(context) { this.context = context; this.config = context.services.appConfig; this.element = null; this.view = null; }
