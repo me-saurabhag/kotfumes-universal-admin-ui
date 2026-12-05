@@ -75,6 +75,20 @@ static #makeIcon(type) {
   }
 
   static destroy() {
+    this.#clearTimeout();
+    this.pendingConfig = null;
+    if (this.modal) {
+      try {
+        if (this.element?.classList.contains("show")) this.modal.hide();
+      } finally {
+        this.modal.dispose();
+      }
+    }
+    this.modal = null;
+    this.element = null;
+  }
+
+  static destroy() {
     this.dismiss();
     this.modal?.dispose();
     this.modal = null;
