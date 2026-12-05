@@ -15,7 +15,10 @@ const ICONS = {
   location: [["path", { d: "M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" }], ["circle", { cx: "12", cy: "10", r: "2.5" }]],
 };
 
-function makeIcon(type) {
+export default class StatusDialog {
+  
+
+static #makeIcon(type) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("fill", "none");
@@ -32,7 +35,6 @@ function makeIcon(type) {
   return svg;
 }
 
-export default class StatusDialog {
   static modal = null;
   static timeout = null;
   static pendingConfig = null;
@@ -70,6 +72,28 @@ export default class StatusDialog {
     this.#clearTimeout();
     this.pendingConfig = null;
     if (this.modal && this.element?.classList.contains("show")) this.modal.hide();
+  }
+
+  static destroy() {
+    this.#clearTimeout();
+    this.pendingConfig = null;
+    if (this.modal) {
+      try {
+        if (this.element?.classList.contains("show")) this.modal.hide();
+      } finally {
+        this.modal.dispose();
+      }
+    }
+    this.modal = null;
+    this.element = null;
+  }
+
+  static destroy() {
+    this.dismiss();
+    this.modal?.dispose();
+    this.modal = null;
+    this.element = null;
+    this.pendingConfig = null;
   }
 
   static #show(config) {
@@ -118,7 +142,7 @@ export default class StatusDialog {
         gif.alt = `${type} status`;
         icon.setAttribute("aria-label", `${type} status`);
       } else {
-        icon.replaceChildren(makeIcon(type));
+        icon.replaceChildren(this.#makeIcon(type));
         icon.setAttribute("aria-label", `${type} status`);
       }
     }

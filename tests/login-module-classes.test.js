@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { LoginPage } from "../apps/demo-admin/src/pages/auth/login.js";
+import { LoginPage } from "../packages/core/src/index.js";
 import { AuthService } from "../apps/demo-admin/src/services/auth/auth.service.js";
 
 const loginConfig = {
@@ -26,6 +26,9 @@ describe("LoginPage class", () => {
     const root = document.querySelector("#app");
     const page = new LoginPage(root, loginConfig).render();
 
+    expect(page).toBeInstanceOf(HTMLElement);
+    expect(root.childElementCount).toBe(0);
+    root.append(page);
     expect(page).toBe(root.firstElementChild);
     expect(page.dataset.adminUiPage).toBe("auth-login");
     expect(page.querySelector("#loginForm")).not.toBeNull();

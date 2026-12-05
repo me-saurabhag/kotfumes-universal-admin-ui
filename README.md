@@ -1,27 +1,37 @@
 # Universal Admin UI
 
-A lightweight, backend-independent Admin Application Platform built with Vanilla JavaScript (ES Modules), Bootstrap 5.3, Vite, and npm Workspaces.
+A lightweight, backend-independent Admin UI framework built with HTML5, CSS3, Vanilla JavaScript ES Modules, Bootstrap 5.3 and Vite.
 
-## Status
-Architecture planning. Implementation begins after the architecture foundation is reviewed and approved.
+## Architecture
 
-## Products
-- **Admin UI Core:** reusable framework engine, components, router, state, API, auth, theme, storage, and utilities. No application-specific pages or business logic.
-- **Demo Admin Application:** independent consumer of Core through its public APIs.
+- `packages/core` contains reusable UI Components, configurable Login/Register/Forgot Password UI Pages, Component Registry, Router, lifecycle/resource ownership, API transport and framework utilities.
+- `apps/demo-admin` is a consumer application. It owns its Pages, Page Behaviours, backend-specific Services, routes and configuration.
+- Page UI and Page Behaviour are separate Classes.
+- Reusable Components are Class instances with `render()`, optional `update()`, and `destroy()`.
+- Bootstrap 5.3 Grid classes are used directly in Page composition. The framework does not implement a second grid system.
+- Native DOM APIs and `textContent` are preferred; untrusted strings are never inserted through `innerHTML`.
 
-## Technology
-HTML5, CSS3, Vanilla JavaScript, Bootstrap 5.3, Vite, Fetch API, Browser History API, JSON, Vitest, and Playwright. No React, Vue, Angular, jQuery, Tailwind, Redux, or mandatory TypeScript.
+## Development
 
-## Development phases
-1. Project Foundation
-2. Core Component Engine
-3. Router and State Manager
-4. API Client and Authentication
-5. Theme and Layout
-6. Basic UI Components
-7. Advanced Components
-8. Demo Admin Application
-9. Laravel and Go API Integrations
-10. Testing, Documentation, and Release
+```bash
+npm install
+npm run dev
+npm run build
+npm run test:unit
+npm run test:e2e
+npm run check
+```
 
-See `docs/architecture/overview.md` for the initial architecture review and decisions to finalize.
+## Routes in Demo Admin
+
+- `/` and `/login` — existing Login UI
+- `/register` — Registration UI
+- `/forgot-password` — Password reset UI
+- `/components` — Core component playground
+- `/dashboard` — responsive dashboard with four Core Statistics Cards
+
+## Architecture contract
+
+See [Architecture Decisions](docs/architecture/overview.md) and [Class-based Page Architecture](docs/architecture/class-based-contracts.md).
+
+The Login visual design is preserved during the architecture migration. Backend-specific authentication integration remains in the Demo Admin consumer application.

@@ -11,7 +11,9 @@
     "./styles/pin-input.css": "./styles/pin-input.css",
     "./styles/date-picker.css": "./styles/date-picker.css",
     "./styles/status-dialog.css": "./styles/status-dialog.css",
-    "./styles/otp-dialog.css": "./styles/otp-dialog.css"
+    "./styles/otp-dialog.css": "./styles/otp-dialog.css",
+    "./styles/auth/login.css": "./styles/auth/login.css",
+    "./styles/auth/auth-pages.css": "./styles/auth/auth-pages.css"
   },
   "files": [
     "dist",
@@ -24,6 +26,7 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "bootstrap": "^5.3.0"
+    "bootstrap": "^5.3.0",
+    "@popperjs/core": "^2.11.8"
   }
 }

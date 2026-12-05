@@ -1,0 +1,543 @@
+# Universal Admin UI
+## Architecture Decisions — Reference Document
+
+**Document purpose:** इस फाइल में अब तक चर्चा करके तय किए गए Architecture Decisions दर्ज हैं। इसे आगे की Architecture Design और Implementation के लिए Reference के रूप में इस्तेमाल किया जाएगा।
+
+**स्थिति:** इस दस्तावेज़ में चर्चा के आधार पर स्वीकृत Architecture Decisions और Finalized Public Contracts दर्ज हैं। Backend-specific Integration और अन्य स्पष्ट रूप से लंबित विषय अलग Design चरण में तय होंगे।
+
+---
+
+## 1. Framework का मूल उद्देश्य
+
+Universal Admin UI एक reusable, lightweight, secure और backend-independent Admin Application Framework होगा।
+
+इसका उद्देश्य ऐसे reusable UI Components और Core Modules उपलब्ध कराना है जिनकी मदद से Developers Admin Panel के Pages बना सकें।
+
+Framework किसी एक Backend Technology पर निर्भर नहीं होगा। यह Laravel, Go या किसी अन्य Backend के साथ standardized APIs के माध्यम से काम कर सकेगा।
+
+## 2. Technology और मुख्य दिशा
+
+- HTML5
+- CSS3
+- Vanilla JavaScript (ES Modules)
+- Bootstrap 5.3
+- Vite
+- Fetch API
+- Browser History API
+- JSON
+
+React, Vue, Angular, jQuery या किसी अन्य बड़े Frontend Framework को शामिल नहीं किया जाएगा। अनावश्यक Dependencies और जटिल Rendering Systems से बचा जाएगा।
+
+Bootstrap 5.3 प्राथमिक CSS Framework रहेगा।
+
+### Bootstrap Grid और Layout का उपयोग
+
+- Page Classes Bootstrap 5.3 की Grid और Utility Classes सीधे इस्तेमाल कर सकती हैं।
+- Framework अपना अलग Grid System या Bootstrap का विकल्प नहीं बनाएगा।
+- `container`, `container-fluid`, `row`, `col-*`, `g-*` तथा अन्य Bootstrap Classes का उपयोग अनुमत और अपेक्षित है।
+- Responsive Layout Bootstrap Breakpoints के माध्यम से बनाया जाएगा। उदाहरण: `col-12 col-sm-6 col-lg-3`।
+- Framework Components को Bootstrap Grid के भीतर रखा जा सकेगा; Grid स्वयं Page Composition की जिम्मेदारी रहेगी।
+- DOM Native JavaScript APIs से बनाया जाएगा और Bootstrap Classes `className`/`classList` के माध्यम से जोड़ी जाएँगी।
+
+## 3. Laravel Blade जैसी Page Composition Approach
+
+हम Page बनाने के अनुभव को Laravel Blade के समान सरल और Component-based रखना चाहते हैं।
+
+Laravel Blade की जगह इस Framework में JavaScript Page Files होंगी। ये Files Core के Reusable Components और Bootstrap Grid/Layout का उपयोग करके Page का DOM/UI तैयार करेंगी।
+
+उदाहरण:
+- `login-page.js` Login Page का UI तैयार करेगी।
+- `dashboard-page.js` Dashboard Page का UI तैयार करेगी।
+- Router संबंधित URL पर सही Page प्रदर्शित करेगा।
+
+Page बनाने के लिए Button, Input, Select, Image, Card, Data Table आदि Reusable Components इस्तेमाल किए जाएँगे।
+
+## 4. UI और Behaviour अलग-अलग Files में
+
+हर Page के लिए UI और Behaviour को अलग रखा जाएगा।
+
+उदाहरण:
+
+### `login-page.js`
+- Login Page का UI/DOM तैयार करना।
+- Core Components और Bootstrap Grid का उपयोग करना।
+- Page का DOM/Container लौटाना या Framework के निर्धारित Render Contract के अनुसार प्रस्तुत करना।
+
+### `login.js`
+- Login Form के Events संभालना।
+- Submit Behaviour संभालना।
+- External API Calls करना।
+- API Response Handle करना।
+- Validation और Feedback संभालना।
+- सफल Login के बाद आवश्यक Navigation करना।
+
+इस प्रकार Page UI और Page-specific Behaviour एक-दूसरे से अलग रहेंगे।
+
+## 5. Authentication Pages
+
+Login, Register और Forgot Password जैसे Pre-login Pages Framework में पहले से उपलब्ध कराने का उद्देश्य है।
+
+इन Pages के UI Templates/Core Auth UI को Framework में रखा जाएगा।
+
+लेकिन Backend-specific API Endpoints, Application Configuration और Backend के अनुसार आवश्यक Integration Consumer Application की जिम्मेदारी होगी।
+
+Core और Application के बीच एक स्पष्ट Contract होगा, ताकि अलग-अलग Backend इस्तेमाल करने पर Auth UI दोबारा बनाने की जरूरत न पड़े।
+
+इस Contract की विस्तृत API और Configuration अभी Finalize की जानी है।
+
+## 6. Class-Based Architecture — अनिवार्य निर्णय
+
+Framework में सभी मुख्य Architectural इकाइयाँ Classes के रूप में बनाई जाएँगी।
+
+इसमें शामिल हैं:
+- UI Components
+- Pages
+- Page Behaviour / Controllers
+- Services
+- Core Modules
+- Router और Lifecycle Modules
+- Utility Helpers
+
+किसी भी स्वतंत्र/Standalone Function को Export नहीं किया जाएगा। छोटे Utility Functions भी किसी Class के अंदर Methods के रूप में लिखे जाएँगे।
+
+उदाहरण:
+
+```javascript
+export class LoginPage {
+    render() {
+        // Login Page का UI तैयार करें
+    }
+}
+```
+
+```javascript
+export class Login {
+    mount() {
+        // Page Events शुरू करें
+    }
+
+    handleSubmit(event) {
+        // Form Submit Behaviour
+    }
+
+    destroy() {
+        // Event Listeners और Resources की Cleanup
+    }
+}
+```
+
+```javascript
+export class DateHelper {
+    format(date) {
+        // Date Formatting
+    }
+
+    toISO(date) {
+        // ISO Date Conversion
+    }
+}
+```
+
+### Static Methods
+
+जहाँ किसी Utility या Helper Method को Instance State की जरूरत न हो, वहाँ `static` Method का उपयोग किया जा सकता है। यह Class-based Architecture के अनुरूप रहेगा।
+
+### Constants और Configuration
+
+Standalone Functions पर प्रतिबंध का अर्थ यह नहीं है कि Module-level constants या configuration data भी Class में रखना अनिवार्य है। साधारण स्थिर Data को उचित स्थान पर रखा जा सकता है।
+
+## 7. Components की भूमिका
+
+Core में Reusable Components बनाए जाएँगे। प्रारंभिक उदाहरण:
+
+- Button
+- Badge
+- Card
+- Dropdown
+- Accordion
+- List
+- Statistics Card
+- Text Input
+- Textarea
+- Select
+- Date Picker
+- Checkbox
+- Radio
+- Input Group
+- Validation Messages
+- Data Table
+- Pagination
+- Search और Filters
+- Image Upload और Preview
+- Sidebar और Header
+- Toast और Dialog
+- Loader और Status Dialog
+
+हर Component की जिम्मेदारी स्पष्ट और reusable होगी। किसी खास Page का Business Logic सामान्य UI Component में नहीं डाला जाएगा।
+
+## 8. Page Lifecycle
+
+SPA Navigation के कारण Page के Lifecycle को नियंत्रित करना आवश्यक है।
+
+Final Lifecycle चरण:
+
+1. **Render:** Page Class DOM/UI तैयार करेगी और Root DOM Element लौटाएगी। Render एक Page Instance के लिए एक बार चलाया जाएगा। दोबारा Render की आवश्यकता होने पर Page का `update()` इस्तेमाल होगा; अलग से दोबारा DOM जोड़कर duplicate UI नहीं बनाया जाएगा।
+2. **Mount:** Router Page का Root Element App Root में जोड़ने के बाद Behaviour Class का `mount()` चलाएगा। Behaviour Events, subscriptions और आवश्यक page-specific काम शुरू करेगी।
+3. **Update:** Page और Behaviour में `update(context)` वैकल्पिक होगा। Router/Lifecycle Manager इसे केवल तब चलाएगा जब Navigation/State Contract के अनुसार अपडेट आवश्यक हो।
+4. **Destroy:** Page छोड़ते समय Behaviour पहले और Page उसके बाद Destroy होंगे। Event Listeners, subscriptions, pending requests और अन्य owned resources साफ किए जाएँगे।
+
+Router Lifecycle का मुख्य Orchestrator होगा। हर Navigation के लिए Page और Behaviour के अलग Instances बनाए जाएँगे। एक Page का Cleanup किसी दूसरे Page के Resources को प्रभावित नहीं करेगा।
+
+## 9. DomBuilder पर निर्णय
+
+अभी `DomBuilder` को Framework का मुख्य आधार या बड़ा स्वतंत्र Module बनाकर Implement नहीं किया जाएगा।
+
+पहले वास्तविक Reusable Components और Component Engine पर काम होगा।
+
+यदि Components बनाते समय Common DOM Operations के लिए छोटे Utility की वास्तविक आवश्यकता सामने आती है, तो उस आवश्यकता के अनुसार Class-based Utility बनाई जा सकती है।
+
+DomBuilder का Scope और API अभी Finalize नहीं हुआ है।
+
+## 10. Finalized Architecture Contracts
+
+इस Section में Component, Page, Behaviour और Router के वे Contracts दर्ज हैं जिन पर चर्चा करके सहमति बनी है। नीचे दिए गए Code Examples Contract को स्पष्ट करने के उदाहरण हैं; इन्हें बिना Implementation Review के पूर्ण Production Code नहीं माना जाएगा।
+
+### 10.1 Component Class Contract
+
+हर Reusable UI Component एक Class होगा।
+
+अनिवार्य/मानक Methods:
+
+- `constructor(props = {}, context = {})`: Component की प्रारंभिक Props और आवश्यक Context प्राप्त करेगा।
+- `render()`: DOM Element बनाएगा और लौटाएगा।
+- `update(nextProps = {})`: मौजूदा Instance के DOM को नई Props के अनुसार अपडेट करेगा। जिन Components को Update की आवश्यकता नहीं है, उनमें यह Method वैकल्पिक हो सकता है।
+- `destroy()`: Component द्वारा बनाए गए Event Listeners, subscriptions और अन्य Resources साफ करेगा।
+
+नियम:
+
+- `render()` एक Instance के लिए एक बार ही प्रारंभिक DOM बनाएगा। एक ही Instance पर बार-बार Render करके duplicate DOM नहीं बनाया जाएगा।
+- Component का `render()` Native DOM Element लौटाएगा, HTML String नहीं।
+- Component केवल अपनी UI और सामान्य reusable interaction संभालेगा; किसी विशेष Page का Business Logic नहीं।
+- Component के भीतर बनाए गए Child Component Instances का Ownership स्पष्ट होगा। Parent Component अपने Child Instances को Destroy करेगा।
+- Component Props में Callback Functions दिए जा सकते हैं, जैसे `onClick`; callback को किसी Page/Behaviour द्वारा प्रदान किया जा सकता है।
+- Component अपने Event Listeners का Lifecycle स्वयं संभालेगा और `destroy()` में उन्हें हटाएगा।
+- Component का Update मौजूदा DOM को बदलेगा; अनावश्यक रूप से पूरा Page दोबारा Render नहीं होगा।
+
+### 10.2 Component Registry और Creation Contract
+
+Core में Component Registry Class होगी। Registry Component Name और Component Class का संबंध रखेगी।
+
+प्रस्तावित Public Usage:
+
+```javascript
+AdminUI.component("button", UIButton);
+AdminUI.component("card", UICard);
+
+const button = AdminUI.create("button", {
+    id: "save-user-btn",
+    label: "Save User"
+});
+
+const buttonElement = button.render();
+```
+
+नियम:
+
+- Registration में Class दी जाएगी, Instance नहीं।
+- हर `create()` Call एक नया Component Instance बनाएगा।
+- Registry में पहले से मौजूद नाम दोबारा Register करने पर स्पष्ट Error होगा; चुपचाप overwrite नहीं किया जाएगा।
+- Unknown Component Name पर स्पष्ट Error दिया जाएगा।
+- Registry Component Instances के Page-specific Business Logic या Lifecycle को नियंत्रित नहीं करेगी; Instance का Owner Page या Parent Component होगा।
+- `AdminUI.component()` और `AdminUI.create()` इस Contract के प्रस्तावित Public Facade Methods हैं। इनके अंतिम Argument Validation/Error Classes Implementation के समय तय होंगे, पर इनके ऊपर वर्णित व्यवहार में बदलाव बिना चर्चा नहीं होगा।
+
+### 10.3 Component Props, IDs और Events
+
+- Component को Configuration `props` Object के रूप में मिलेगी।
+- `id` दिए जाने पर वही ID DOM Element पर लगाई जाएगी।
+- एक ही Document में Framework द्वारा बनाए गए DOM Elements की IDs unique होनी चाहिए। Page/Component बनाने वाला Developer meaningful IDs देने के लिए जिम्मेदार होगा और duplicate IDs से बचेगा।
+- जहाँ Component के लिए ID आवश्यक नहीं है, वहाँ Framework बिना कारण हर आंतरिक DOM Node पर सार्वजनिक ID अनिवार्य नहीं करेगा।
+- Callback Props जैसे `onClick`, `onChange` आदि Function References होंगे; उन्हें String के रूप में evaluate नहीं किया जाएगा।
+- Event Listener Component के Lifecycle से बंधा होगा और `destroy()` पर हटेगा।
+- Untrusted Data को `innerHTML` में डालकर Render नहीं किया जाएगा; Text के लिए `textContent` और सुरक्षित DOM APIs इस्तेमाल होंगे।
+
+### 10.4 Page UI Class Contract
+
+हर Application Page की UI एक Page Class में होगी। यह Class केवल Page Structure, DOM और UI Composition की जिम्मेदारी रखेगी।
+
+मानक Methods:
+
+- `constructor(context)`: Page को आवश्यक Context प्राप्त होगा।
+- `render()`: Page का Root DOM Element लौटाएगा।
+- `getElement(id)`: Page के Root के भीतर दिए गए ID वाला Element लौटाएगा; न मिलने पर `null`।
+- `update(context)`: आवश्यकतानुसार UI अपडेट करेगा; वैकल्पिक।
+- `destroy()`: Page के अपने Resources और अपने Ownership वाले Child Component Instances साफ करेगा।
+
+उदाहरण:
+
+```javascript
+export class UserFormPage {
+    constructor(context) {
+        this.context = context;
+        this.root = null;
+        this.elements = {};
+    }
+
+    render() {
+        const container = document.createElement("div");
+        container.id = "user-form-page";
+        container.className = "container-fluid";
+
+        const nameInput = document.createElement("input");
+        nameInput.id = "user-name";
+        nameInput.className = "form-control";
+        nameInput.type = "text";
+
+        const emailInput = document.createElement("input");
+        emailInput.id = "user-email";
+        emailInput.className = "form-control";
+        emailInput.type = "email";
+
+        const saveButton = document.createElement("button");
+        saveButton.id = "save-user-btn";
+        saveButton.className = "btn btn-primary";
+        saveButton.type = "button";
+        saveButton.textContent = "Save User";
+
+        container.append(nameInput, emailInput, saveButton);
+
+        this.root = container;
+        this.elements = { nameInput, emailInput, saveButton };
+
+        return this.root;
+    }
+
+    getElement(id) {
+        return this.root?.querySelector(`#${id}`) ?? null;
+    }
+
+    destroy() {
+        this.root?.remove();
+        this.root = null;
+        this.elements = {};
+        this.context = null;
+    }
+}
+```
+
+यह उदाहरण दो Inputs और एक Button के लिए explicit unique IDs दिखाता है। बड़े Page में Bootstrap Grid (`row`, `col-*`, `g-*`) का उपयोग इसी Page Class में किया जाएगा।
+
+### 10.5 Page Behaviour Class Contract
+
+हर Page का Page-specific Behaviour अलग Class/File में रहेगा।
+
+मानक Methods:
+
+- `constructor(page, context)`: संबंधित Page Instance और सीमित आवश्यक Context प्राप्त करेगा।
+- `mount()`: Page के DOM उपलब्ध होने के बाद Events और Behaviour शुरू करेगा।
+- `update(context)`: आवश्यकतानुसार Behaviour State अपडेट करेगा; वैकल्पिक।
+- `destroy()`: अपने Event Listeners, subscriptions, pending requests और अन्य Resources साफ करेगा।
+
+नियम:
+
+- Behaviour Class DOM Structure बनाने की जिम्मेदार नहीं होगी।
+- Behaviour को संबंधित Page Instance के माध्यम से Page Elements मिलेंगे।
+- Global `document.querySelector()` से Page Elements खोजने के बजाय Page का `getElement()` या `elements` Map इस्तेमाल किया जाएगा।
+- हर Navigation के लिए Behaviour का अपना Event Scope/AbortController होगा। एक Page का Cleanup दूसरे Page के Events को नहीं हटाएगा।
+- API Client/Services Context के माध्यम से Inject किए जाएँगे; API endpoint और business-specific data mapping Consumer Application में रहेगी।
+
+उदाहरण:
+
+```javascript
+export class UserFormBehaviour {
+    constructor(page, context) {
+        this.page = page;
+        this.context = context;
+        this.abortController = null;
+    }
+
+    mount() {
+        this.abortController = new AbortController();
+
+        this.page.elements.saveButton.addEventListener(
+            "click",
+            () => this.handleSave(),
+            { signal: this.abortController.signal }
+        );
+    }
+
+    handleSave() {
+        const name = this.page.elements.nameInput.value;
+        const email = this.page.elements.emailInput.value;
+
+        // Application-specific validation/API integration यहाँ होगी।
+        console.log({ name, email });
+    }
+
+    destroy() {
+        this.abortController?.abort();
+        this.abortController = null;
+        this.page = null;
+        this.context = null;
+    }
+}
+```
+
+### 10.6 Page Context Contract
+
+Router प्रत्येक Navigation के लिए सीमित Page Context उपलब्ध कराएगा। Context में आवश्यकतानुसार ये सुविधाएँ होंगी:
+
+- `root`: Application का Root DOM Element।
+- `components`: Component Registry/Factory तक पहुँच।
+- `services`: Consumer Application द्वारा Inject की गई Services, जैसे API Client।
+- `route`: वर्तमान Route की जानकारी और Parameters।
+- `signal`: Navigation/Page Lifetime से जुड़ा AbortSignal या समकक्ष cancellation scope।
+
+Page और Behaviour को केवल आवश्यक Dependencies दी जाएँगी। Core में Demo Admin की Services या Business Logic Hard-code नहीं होगी।
+
+### 10.7 Router Configuration और Instantiation Contract
+
+Routes को Configuration Objects के रूप में Register किया जाएगा।
+
+प्रस्तावित Usage:
+
+```javascript
+AdminUI.router.register({
+    path: "/admin/users",
+    page: UsersPage,
+    behaviour: UsersBehaviour
+});
+```
+
+नियम:
+
+- Route Definition में `path` और `page` अनिवार्य होंगे; `behaviour` आवश्यकतानुसार दिया जा सकेगा।
+- Router URL के अनुरूप Route चुनेगा और Page तथा Behaviour के नए Instances बनाएगा।
+- Router Page को Render करेगा, Root Element को App Root में जोड़ेगा और उसके बाद Behaviour का `mount()` चलाएगा।
+- Navigation के समय पुराने Page की Behaviour पहले Destroy होगी, फिर Page और उसके Child Components Destroy होंगे।
+- Router Browser History API के माध्यम से Navigation संभालेगा।
+- एक समय में एक Active Page/Behaviour Pair होगा।
+- Router एक Navigation को पूरा करने से पहले दूसरी Navigation आने पर पुराने Pending Navigation/Resources को Cancel करेगा।
+- Route Parameters और Query String को Route Context में उपलब्ध कराया जाएगा।
+- Render/Mount में Error आने पर आधे बने Page/Behaviour Instances का Cleanup होगा और Error को Framework के निर्धारित Error Handler तक पहुँचाया जाएगा।
+- Router का उद्देश्य Lifecycle Orchestration है; वह Page का Business Logic नहीं रखेगा।
+
+### 10.8 Router Lifecycle Order
+
+एक सफल Navigation का क्रम:
+
+1. नया Route Resolve करना।
+2. पुराने Behaviour का `destroy()` चलाना।
+3. पुराने Page और उसके Child Components का `destroy()` चलाना।
+4. नए Page और Behaviour Instances बनाना।
+5. नए Page का `render()` चलाना।
+6. लौटाए गए Root Element को App Root में Attach करना।
+7. नए Behaviour का `mount()` चलाना।
+
+Navigation विफल होने पर बने हुए नए Instances और उनके Resources का Cleanup आवश्यक होगा।
+
+### 10.9 Cleanup और Resource Ownership
+
+- हर Event Listener, Subscription, Timer, Observer और Pending Request का स्पष्ट Owner होगा।
+- Owner अपने `destroy()` में Resource Cleanup करेगा।
+- Page-level Async Requests को Page Lifetime के साथ Cancel किया जाएगा।
+- Behaviour के Event Listeners के लिए per-instance `AbortController` या Core द्वारा उपलब्ध कराई गई समकक्ष Event Scope व्यवस्था इस्तेमाल होगी।
+- Global Event Manager का एक Page द्वारा Global Destroy करना निषिद्ध होगा; प्रत्येक Page का अपना Scope होगा।
+- Parent Component/Page अपने Child Component Instances को Destroy करेगा।
+- Cleanup को बार-बार बुलाने पर भी Error या Duplicate Side Effects नहीं होने चाहिए (idempotent cleanup)।
+
+### 10.10 Bootstrap Grid और Component Composition Contract
+
+- Page Classes Bootstrap Grid/Layout Classes का स्वतंत्र रूप से उपयोग कर सकती हैं।
+- Framework Bootstrap Grid को Wrap करके अपना अलग Grid API अनिवार्य नहीं करेगा।
+- उदाहरण: चार Statistics Cards के लिए `row g-3` और प्रत्येक Card के Column पर `col-12 col-sm-6 col-lg-3` लगाया जा सकता है।
+- Reusable Card UI Core Component होगा; Column और Page-specific arrangement Application Page की जिम्मेदारी होगी।
+- Responsive Layout Bootstrap Breakpoints पर आधारित रहेगा।
+
+### 10.11 Core और Consumer Application की सीमा
+
+- Core reusable Component Classes, Registry, Router, Lifecycle, Event/Resource Management और सामान्य API Infrastructure देगा।
+- Consumer Application अपनी Page Classes, Behaviour Classes, Routes, Business Logic, API endpoints, data mapping और application-specific Services देगी।
+- Demo Admin Core को Public API के Consumer की तरह इस्तेमाल करेगी।
+- Core में Demo Admin के Page Names, Endpoint Paths या Business Rules नहीं रखे जाएँगे।
+
+### 10.12 इस चरण में Final न किए गए विषय
+
+निम्नलिखित विषयों का उच्च-स्तरीय दायरा तय है, लेकिन इनके Backend/Application-specific या विस्तृत API विवरण अलग Integration Design में तय होंगे:
+
+- Login/Register/Forgot Password के Backend endpoint, payload और response mapping।
+- Auth token/session storage policy और application-specific authorization rules।
+- सभी Core Error Classes और Error Reporting API के सटीक नाम/signatures।
+- Route Guards/Permissions की विस्तृत नीति।
+- Utility Classes के सभी Naming और Organization Standards।
+
+इन विषयों को ऊपर तय Component/Page/Router Contracts के विरुद्ध लागू किया जाएगा; इनके लिए अलग चर्चा के बिना मौजूदा Contracts नहीं बदले जाएँगे।
+
+## 11. Monorepo Separation
+
+Framework में दो अलग Products रहेंगे:
+
+### Product A — Admin UI Core
+Reusable Components, Component Engine, Router, Lifecycle, State, Events, API Client, Auth Manager, Theme और अन्य Framework-level सुविधाएँ।
+
+Core में किसी Demo Application का Business Logic या Application-specific Page नहीं रखा जाएगा।
+
+### Product B — Admin Application
+Dashboard, Users Management, अन्य Application Pages, Application-specific Layouts, API Services, Navigation और Configuration।
+
+Demo Application Core के Public APIs का उपयोग उसी प्रकार करेगी जैसे कोई बाहरी Developer करेगा।
+
+## 12. Development Rules
+
+- काम Module-by-Module होगा।
+- पहले संबंधित Module की Architecture समझाई जाएगी, फिर Implementation होगा।
+- अनावश्यक Abstractions और Dependencies नहीं जोड़ी जाएँगी।
+- Security, Safe DOM Rendering और XSS Protection का ध्यान रखा जाएगा।
+- Untrusted Data को असुरक्षित तरीके से `innerHTML` में Insert नहीं किया जाएगा।
+- Page बदलने पर पुराने Events और Resources की Cleanup होगी।
+- महत्वपूर्ण Features के Tests लिखे और चलाए जाएँगे।
+- Core और Demo Application अलग रखे जाएँगे।
+- Documentation और Development Changelog अपडेट होंगे।
+- मौजूदा Architectural Decisions बदलने से पहले चर्चा होगी।
+- Working Code को सुरक्षित रखते हुए बदलाव किए जाएँगे।
+
+---
+
+## निर्णयों की स्थिति
+
+### Finalized Decisions
+- Laravel Blade जैसी Component-based Page Composition Approach।
+- हर Page के लिए UI और Behaviour की अलग JavaScript Classes/Files।
+- Reusable Components Core में उपलब्ध होंगे; Page-specific Business Logic Components में नहीं होगी।
+- Framework Class-based Architecture अपनाएगा; Standalone/Exported Helper Functions नहीं होंगे।
+- Component Class Contract: `constructor`, `render`, वैकल्पिक `update`, `destroy`।
+- Component Registry Class-based होगी; Registration में Class और प्रत्येक `create()` पर नया Instance बनेगा।
+- Component Props Object और Function Callback Events स्वीकार होंगे।
+- Framework-created Page/Component Elements के लिए unique IDs का नियम लागू होगा; meaningful IDs Developer देगा।
+- Page UI Class और Behaviour Class के Contracts अलग होंगे।
+- Router Route Configuration से Page/Behaviour Instances बनाएगा और Lifecycle Orchestration करेगा।
+- Lifecycle क्रम: Render → DOM Attach → Mount; Navigation पर Behaviour Destroy → Page/Child Components Destroy।
+- Cleanup प्रति Page/Component Instance के Scope में होगा; Global Cleanup से दूसरे Pages प्रभावित नहीं होंगे।
+- Bootstrap 5.3 Grid/Layout Classes सीधे Page Composition में इस्तेमाल होंगी; Framework अपना Grid System नहीं बनाएगा।
+- Core और Consumer/Demo Application की Separation बनी रहेगी।
+- DomBuilder अभी Framework का मुख्य Module नहीं बनेगा।
+
+### अलग Integration Design के लिए शेष विषय
+- Auth Pages के Backend endpoints, payload/response mapping, token/session और authorization policy।
+- Error Classes/Reporting API के अंतिम नाम और signatures।
+- Route Guards/Permissions की विस्तृत नीति।
+- Utility Classes के Naming और Organization Standards।
+
+**महत्वपूर्ण:** Finalized Contracts को Implementation के दौरान आधार माना जाएगा। किसी Contract में बदलाव आवश्यक होने पर पहले Architecture Discussion और इस दस्तावेज़ का Changelog Update किया जाएगा।
+
+---
+
+## Change Log
+
+### Architecture Contract Finalization
+- Component Class, Props, Registry और Instance Ownership Contract जोड़ा।
+- Page UI और Page Behaviour Class के Methods तथा जिम्मेदारियाँ स्पष्ट कीं।
+- Router Route Definition, Instance Creation और Lifecycle Order निर्धारित किया।
+- Per-Page Resource Cleanup और Child Component Ownership निर्धारित किया।
+- Bootstrap 5.3 Grid को सीधे Page Composition में उपयोग करने का निर्णय दर्ज किया।
+- Explicit Element IDs और Document-level uniqueness का नियम जोड़ा।
+- Auth Backend Integration जैसे अभी अनिर्णीत विषयों को स्पष्ट रूप से अलग रखा।

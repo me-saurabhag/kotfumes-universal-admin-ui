@@ -1,7 +1,6 @@
 /**
- * Demo Admin application entry point.
- * The demo consumes the framework's Bootstrap 5.3 foundation and keeps
- * application configuration and pages outside the Core package.
+ * Demo Admin entry point.
+ * The application consumes Core through the AdminUI public facade.
  */
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@universal-admin-ui/core/styles/core.css";
@@ -9,21 +8,23 @@ import "@universal-admin-ui/core/styles/pin-input.css";
 import "@universal-admin-ui/core/styles/date-picker.css";
 import "@universal-admin-ui/core/styles/status-dialog.css";
 import "@universal-admin-ui/core/styles/otp-dialog.css";
+import "@universal-admin-ui/core/styles/auth/login.css";
+import "@universal-admin-ui/core/styles/auth/auth-pages.css";
 import "./styles/app.css";
-import "./styles/auth/login.css";
-import "./styles/auth/auth-pages.css";
 import "./styles/components-playground.css";
 
+import { AdminUI, UIButton, UICard, UITextInput, UIStatCard } from "@universal-admin-ui/core";
 import appConfig from "./config/app.config.js";
-import { LoginPage } from "./pages/auth/login.js";
-import { LoginController } from "./pages/auth/login-controller.js";
 import { AuthService } from "./services/auth/auth.service.js";
-import { renderComponentsPlayground } from "./pages/components-playground.js";
-import { RegisterPage } from "./pages/auth/register-page.js";
-import { ForgotPasswordPage } from "./pages/auth/forgot-password-page.js";
-import { AuthFormController } from "./pages/auth/auth-form-controller.js";
+import { LoginRoutePage, LoginRouteBehaviour } from "./pages/auth/login-route.js";
+import { RegisterRoutePage, RegisterRouteBehaviour } from "./pages/auth/register-route.js";
+import { ForgotPasswordRoutePage, ForgotPasswordRouteBehaviour } from "./pages/auth/forgot-password-route.js";
+import { ComponentsPlaygroundPage } from "./pages/components-playground.js";
+import { DashboardPage } from "./pages/dashboard/dashboard-page.js";
+import { DashboardBehaviour } from "./pages/dashboard/dashboard-behaviour.js";
 
 const root = document.querySelector("#app");
+if (!root) throw new Error('Demo Admin root element "#app" was not found.');
 
 if (appConfig.app?.favicon) {
   let favicon = document.querySelector('link[rel="icon"]');
@@ -35,27 +36,43 @@ if (appConfig.app?.favicon) {
   favicon.href = appConfig.app.favicon;
 }
 
-if (!root) {
-  throw new Error('Demo Admin root element "#app" was not found.');
+const admin = new AdminUI({
+  root,
+  services: { appConfig, authService: new AuthService() },
+  onError: (error) => {
+    console.error("[Demo Admin]", error);
+    const message = document.createElement("div");
+    message.className = "alert alert-danger m-4";
+    message.setAttribute("role", "alert");
+    message.textContent = "The requested page could not be loaded.";
+    root.replaceChildren(message);
+  },
+});
+
+admin
+  .component("button", UIButton)
+  .component("card", UICard)
+  .component("text-input", UITextInput)
+  .component("stat-card", UIStatCard);
+
+admin.router
+  .register({ path: "/", page: LoginRoutePage, behaviour: LoginRouteBehaviour })
+  .register({ path: "/login", page: LoginRoutePage, behaviour: LoginRouteBehaviour });
+
+if (appConfig.auth.register?.enabled) {
+  admin.router.register({ path: "/register", page: RegisterRoutePage, behaviour: RegisterRouteBehaviour });
+}
+if (appConfig.auth.forgotPassword?.enabled) {
+  admin.router.register({ path: "/forgot-password", page: ForgotPasswordRoutePage, behaviour: ForgotPasswordRouteBehaviour });
 }
 
-const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+admin.router
+  .register({ path: "/components", page: ComponentsPlaygroundPage })
+  .register({ path: "/components-playground", page: ComponentsPlaygroundPage })
+  .register({ path: "/dashboard", page: DashboardPage, behaviour: DashboardBehaviour });
 
-if (currentPath === "/components" || currentPath === "/components-playground") {
-  renderComponentsPlayground(root);
-} else if (currentPath === "/register" && appConfig.auth.register?.enabled) {
-  const page = new RegisterPage(root, appConfig).render();
-  new AuthFormController(page, { kind: "register" }).initialize();
-} else if (currentPath === "/forgot-password" && appConfig.auth.forgotPassword?.enabled) {
-  const page = new ForgotPasswordPage(root, appConfig).render();
-  new AuthFormController(page, { kind: "forgot-password" }).initialize();
-} else if (appConfig.auth.login.enabled) {
-  const loginPage = new LoginPage(root, appConfig).render();
-  const authService = new AuthService();
-  new LoginController(loginPage, {
-    authService,
-    ...appConfig.auth.login,
-  }).initialize();
-} else {
-  root.textContent = "Authentication pages are disabled in app.config.js.";
+admin.start();
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => admin.destroy());
 }
