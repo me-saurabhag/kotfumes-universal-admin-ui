@@ -12,6 +12,7 @@ export class Router {
     this.onError = onError;
     this.routes = [];
     this.current = null;
+    this.pending = null;
     this.started = false;
     this.navigationVersion = 0;
 
@@ -104,6 +105,7 @@ export class Router {
       return false;
     }
 
+    this.cancelPending();
     this.destroyCurrent();
 
     const controller = new AbortController();
@@ -122,12 +124,15 @@ export class Router {
       signal: controller.signal,
     };
 
+    const pending = { page: null, behaviour: null, controller, route: routeContext, context, cleaned: false };
+    this.pending = pending;
     let page = null;
     let behaviour = null;
     let element = null;
 
     try {
       page = new match.route.page(context);
+      pending.page = page;
       element = page.render();
 
       if (!element || element.nodeType !== 1) {
@@ -135,7 +140,7 @@ export class Router {
       }
 
       if (version !== this.navigationVersion) {
-        this.cleanupInstances(behaviour, page, controller);
+        this.cleanupPending(pending);
         return false;
       }
 
@@ -143,6 +148,7 @@ export class Router {
 
       if (match.route.behaviour) {
         behaviour = new match.route.behaviour(page, context);
+        pending.behaviour = behaviour;
         const mountResult = behaviour.mount?.();
         if (mountResult && typeof mountResult.then === "function") await mountResult;
       }
@@ -153,6 +159,7 @@ export class Router {
       }
 
       this.current = { page, behaviour, controller, route: routeContext, context };
+      if (this.pending === pending) this.pending = null;
 
       if (!fromHistory) {
         const method = replace || initial ? "replaceState" : "pushState";
@@ -161,7 +168,7 @@ export class Router {
 
       return true;
     } catch (error) {
-      this.cleanupInstances(behaviour, page, controller);
+      this.cleanupPending(pending);
       if (version === this.navigationVersion) this.root.replaceChildren();
       this.handleError(error);
       return false;
@@ -236,6 +243,17 @@ export class Router {
     return true;
   }
 
+  cleanupPending(pending) {
+    if (!pending || pending.cleaned) return;
+    pending.cleaned = true;
+    this.cleanupInstances(pending.behaviour, pending.page, pending.controller);
+    if (this.pending === pending) this.pending = null;
+  }
+
+  cancelPending() {
+    if (this.pending) this.cleanupPending(this.pending);
+  }
+
   cleanupInstances(behaviour, page, controller) {
     controller?.abort();
 
@@ -281,6 +299,7 @@ export class Router {
     }
 
     this.navigationVersion += 1;
+    this.cancelPending();
     this.destroyCurrent();
     this.root.replaceChildren();
   }
