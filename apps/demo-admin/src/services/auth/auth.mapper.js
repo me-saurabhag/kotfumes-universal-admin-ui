@@ -20,7 +20,8 @@
  *   "data": { "challenge_id": "abc", "destination": "user@example.com" }
  * }
  */
-export function mapLoginResponse(apiResponse) {
+export class AuthResponseMapper {
+  static mapLoginResponse(apiResponse) {
   const body = apiResponse?.response;
 
   if (apiResponse?.httpStatus < 200 || apiResponse?.httpStatus >= 300) {
@@ -59,4 +60,5 @@ export function mapLoginResponse(apiResponse) {
     message: body?.message ?? "The login response was not recognized. Check auth.mapper.js.",
     httpStatus: apiResponse?.httpStatus ?? 0,
   };
+  }
 }
