@@ -1,17 +1,22 @@
+/**
+ * Class-based renderer for reusable authentication page UI.
+ * Backend integration remains in the consuming application.
+ */
+export class AuthPageRenderer {
 /** Shared authentication UI renderer. All rendering helpers are class methods. */
 export class AuthPageRenderer {
 /**
  * Shared, framework-independent renderer for the Demo Admin auth pages.
  * Uses DOM APIs and textContent; no backend assumptions or HTML string injection.
  */
-  static node(tag, className = "", text) {
+  static this.node(tag, className = "", text) {
   const element = document.createElement(tag);
   if (className) element.className = className;
   if (text !== undefined) element.textContent = String(text);
   return element;
 }
 
-  static safeAssetUrl(value) {
+  static this.safeAssetUrl(value) {
   if (!value) return "";
   try {
     const url = new URL(value, window.location.href);
@@ -21,7 +26,7 @@ export class AuthPageRenderer {
   }
 }
 
-  static mergeConfig(base, variant) {
+  static this.mergeConfig(base, variant) {
   return {
     ...base,
     ...variant,
@@ -30,7 +35,7 @@ export class AuthPageRenderer {
   };
 }
 
-  static appendBrand(root, config, appConfig, variant) {
+  static this.appendBrand(root, config, appConfig, variant) {
   const branding = config.branding ?? {};
   const panel = this.node("section", "uaui-auth-brand-panel");
   panel.setAttribute("aria-label", branding.panelLabel ?? "Application information");
@@ -83,7 +88,7 @@ export class AuthPageRenderer {
   return panel;
 }
 
-  static addTextField(form, field, { kind, required = true } = {}) {
+  static this.addTextField(form, field, { kind, required = true } = {}) {
   const group = this.node("div", "uaui-auth-field");
   const label = this.node("label", "form-label", field.label);
   label.htmlFor = field.id;
@@ -125,7 +130,7 @@ export class AuthPageRenderer {
   return input;
 }
 
-  static addCountryField(form, field) {
+  static this.addCountryField(form, field) {
   const group = this.node("div", "uaui-auth-field");
   const label = this.node("label", "form-label", field.label ?? "Country Code");
   label.htmlFor = field.id ?? "countryCode";
@@ -144,7 +149,7 @@ export class AuthPageRenderer {
   return select;
 }
 
-  static applyColors(page, colors = {}) {
+  static this.applyColors(page, colors = {}) {
   const vars = {
     buttonBackground: "--uaui-auth-button",
     buttonText: "--uaui-auth-button-text",
@@ -329,3 +334,7 @@ export class AuthPageRenderer {
 }
 
 }
+
+}
+
+export default AuthPageRenderer;
