@@ -13,7 +13,7 @@ import "./styles/auth/login.css";
 import "./styles/auth/auth-pages.css";
 import "./styles/components-playground.css";
 
-import { AdminUI } from "@universal-admin-ui/core";
+import { AdminUI, UIButton, UICard, UITextInput, UIStatCard } from "@universal-admin-ui/core";
 import appConfig from "./config/app.config.js";
 import { AuthService } from "./services/auth/auth.service.js";
 import { LoginRoutePage, LoginRouteBehaviour } from "./pages/auth/login-route.js";
@@ -48,6 +48,12 @@ const admin = new AdminUI({
     root.replaceChildren(message);
   },
 });
+
+admin
+  .component("button", UIButton)
+  .component("card", UICard)
+  .component("text-input", UITextInput)
+  .component("stat-card", UIStatCard);
 
 admin.router
   .register({ path: "/", page: LoginRoutePage, behaviour: LoginRouteBehaviour })
