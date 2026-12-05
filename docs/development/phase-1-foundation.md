@@ -2,7 +2,7 @@
 
 ## Scope
 
-Establish the repository and workspace foundation only. Do not implement the Component Engine, Router, State Manager, API Client, or Authentication Manager in this phase.
+Establish and verify the repository/workspace foundation only. Do not implement the Component Engine, Router, State Manager, API Client or Authentication Manager as Phase 1 work. Their agreed architectural contracts are documented separately and will be implemented in their planned phases.
 
 ## Initial structure tasks
 
@@ -14,12 +14,13 @@ Establish the repository and workspace foundation only. Do not implement the Com
 - [x] Add Demo Admin HTML and JavaScript entry points.
 - [x] Add initial architecture overview.
 - [x] Add changelog and ignore rules.
+- [x] Record the agreed Class-based Component, Page, Behaviour, Registry and Router lifecycle contracts.
 - [ ] Install dependencies and generate/commit the npm lockfile (requires npm registry access).
 - [ ] Verify workspace resolution after dependency installation.
 - [ ] Run Core and Demo production builds.
 - [x] Add Vitest configuration and a Core public-entry smoke test.
 - [x] Add Playwright configuration and a Demo Admin startup smoke test.
-- [ ] Review and approve public API contracts before Phase 2 implementation.
+- [ ] Review and approve the remaining Core initialization, State Manager, API Client and Auth integration contracts before implementing those modules.
 
 ## Exit criteria
 
@@ -28,7 +29,8 @@ Establish the repository and workspace foundation only. Do not implement the Com
 - Demo Admin resolves Core as a workspace dependency.
 - Baseline tests execute.
 - Core/Application separation is documented and maintained.
+- The agreed architecture contracts are documented and no implementation contradicts them.
 
 ## Notes
 
-This scaffold is not a completed framework and does not claim to provide runtime routing, rendering, authentication, or API functionality.
+This scaffold is not a completed framework and does not claim to provide a complete runtime Router, Component Engine, State Manager, Authentication Manager or API integration. Implement each module in its planned phase, one module at a time.
