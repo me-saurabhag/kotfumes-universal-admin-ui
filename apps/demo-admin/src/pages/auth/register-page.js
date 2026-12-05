@@ -11,7 +11,7 @@ export class RegisterPage {
 
   render() {
     if (this.element) return this.element;
-    this.element = AuthPageRenderer.AuthPageRenderer.AuthPageRenderer.renderAuthPage(this.root, {
+    this.element = AuthPageRenderer.renderAuthPage(this.root, {
       kind: "register",
       pageConfig: this.appConfig.auth?.register,
       appConfig: this.appConfig,
