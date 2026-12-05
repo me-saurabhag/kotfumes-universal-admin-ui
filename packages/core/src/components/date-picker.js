@@ -5,6 +5,52 @@
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 export default class DatePicker {
+  static pad(value) {
+    return String(value).padStart(2, "0");
+  }
+
+  static toISO(date) {
+    return `${date.getFullYear()}-${this.pad(date.getMonth() + 1)}-${this.pad(date.getDate())}`;
+  }
+
+  static parseISO(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return null;
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day
+      ? date
+      : null;
+  }
+
+  static formatDate(date, format) {
+    const values = {
+      Y: date.getFullYear(),
+      m: this.pad(date.getMonth() + 1),
+      d: this.pad(date.getDate()),
+      n: date.getMonth() + 1,
+      j: date.getDate(),
+    };
+    return String(format || "Y-m-d").replace(/[Ymdnj]/g, (token) => values[token]);
+  }
+
+  static parseDisplay(value, format) {
+    if (!value) return null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return this.parseISO(value);
+
+    const tokens = String(format || "Y-m-d").match(/[Ymdnj]/g) || [];
+    const parts = value.match(/\d+/g) || [];
+    if (tokens.length !== parts.length) return null;
+
+    const values = {};
+    tokens.forEach((token, index) => {
+      values[token] = Number(parts[index]);
+    });
+
+    return this.parseISO(
+      `${values.Y || new Date().getFullYear()}-${this.pad(values.m || values.n || 1)}-${this.pad(values.d || values.j || 1)}`,
+    );
+  }
+
   constructor(root) {
     this.root = typeof root === "string" ? document.querySelector(root) : root;
     if (!this.root) throw new Error("DatePicker: a valid root element is required.");
@@ -34,10 +80,10 @@ export default class DatePicker {
     this.view = this.selected
       ? new Date(this.selected.getFullYear(), this.selected.getMonth(), 1)
       : new Date();
-
     this.today = new Date();
     this.today.setHours(0, 0, 0, 0);
     this.opened = false;
+    this.destroyed = false;
 
     this.monthSelect.replaceChildren(...MONTHS.map((month, index) => {
       const option = document.createElement("option");
@@ -53,19 +99,22 @@ export default class DatePicker {
 
   bind() {
     const options = { signal: this.abortController.signal };
-
     this.root.addEventListener("click", (event) => this.handleClick(event), options);
+
     this.monthSelect.addEventListener("change", () => {
       this.view = new Date(this.view.getFullYear(), Number(this.monthSelect.value), 1);
       this.render();
     }, options);
+
     this.yearSelect.addEventListener("change", () => {
       this.view = new Date(Number(this.yearSelect.value), this.view.getMonth(), 1);
       this.render();
     }, options);
+
     document.addEventListener("click", (event) => {
       if (!this.root.contains(event.target)) this.close();
     }, options);
+
     this.root.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && this.opened) {
         this.close();
@@ -79,7 +128,7 @@ export default class DatePicker {
     return Boolean(
       (this.min && date < this.min)
       || (this.max && date > this.max)
-      || this.disabledDates.includes(iso)
+      || this.disabledDates.includes(iso),
     );
   }
 
@@ -127,7 +176,6 @@ export default class DatePicker {
 
   render() {
     this.monthSelect.value = String(this.view.getMonth());
-
     const year = this.view.getFullYear();
     const from = this.min ? Math.min(this.min.getFullYear(), year) : year - 100;
     const to = this.max ? Math.max(this.max.getFullYear(), year) : year + 20;
@@ -139,7 +187,6 @@ export default class DatePicker {
       option.textContent = String(value);
       this.yearSelect.append(option);
     }
-
     this.yearSelect.value = String(year);
     this.days.replaceChildren();
 
@@ -174,6 +221,7 @@ export default class DatePicker {
   }
 
   open() {
+    if (this.destroyed) return;
     this.opened = true;
     this.calendar.hidden = false;
     this.input.setAttribute("aria-expanded", "true");
@@ -182,12 +230,14 @@ export default class DatePicker {
 
   close() {
     this.opened = false;
-    this.calendar.hidden = true;
-    this.input.setAttribute("aria-expanded", "false");
+    if (this.calendar) this.calendar.hidden = true;
+    this.input?.setAttribute("aria-expanded", "false");
   }
 
   setDate(date) {
-    this.selected = date ? new Date(date.getFullYear(), date.getMonth(), date.getDate()) : null;
+    this.selected = date
+      ? new Date(date.getFullYear(), date.getMonth(), date.getDate())
+      : null;
     this.input.value = this.selected ? DatePicker.formatDate(this.selected, this.format) : "";
     this.input.dataset.isoValue = this.selected ? DatePicker.toISO(this.selected) : "";
     this.input.dispatchEvent(new Event("change", { bubbles: true }));
@@ -201,8 +251,10 @@ export default class DatePicker {
   }
 
   destroy() {
+    if (this.destroyed) return;
     this.abortController.abort();
     this.close();
+    this.destroyed = true;
     this.root = null;
     this.input = null;
     this.calendar = null;
