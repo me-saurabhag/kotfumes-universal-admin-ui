@@ -31,11 +31,9 @@ export class UITextInput extends UIComponent {
     if (this.props.value !== undefined) input.value = String(this.props.value);
     if (this.props.autocomplete) input.autocomplete = this.props.autocomplete;
 
-    if (typeof this.props.onChange === "function") {
-      input.addEventListener("change", (event) => this.props.onChange(event), {
-        signal: this.signal,
-      });
-    }
+    input.addEventListener("change", (event) => {
+      if (typeof this.props.onChange === "function") this.props.onChange(event);
+    }, { signal: this.signal });
 
     wrapper.append(input);
     this.input = input;
