@@ -20,6 +20,7 @@ HTML5, CSS3, Vanilla JavaScript, Bootstrap 5.3, Vite, Fetch API, Browser History
 - [Architecture overview](docs/architecture/overview.md)
 - [Agreed architecture decisions and implementation contracts](docs/architecture/decisions.md)
 - [Phase 1 — Project Foundation](docs/development/phase-1-foundation.md)
+- [Phase 1 — Foundation Audit](docs/development/phase-1-audit.md)
 
 ## Development phases
 
