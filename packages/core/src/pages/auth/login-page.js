@@ -1,6 +1,6 @@
 /** Login UI is rendered by a class while preserving its approved markup and CSS hooks. */
 export class LoginPage {
-  static spriteIcon(name, className = "uaui-icon", size = 18, spriteUrl = "/assets/svg/icons.svg") {
+  static spriteIcon(name, className = "uaui-icon", size = 18, spriteUrl = new URL("../../../assets/svg/icons.svg", import.meta.url).href) {
   const namespace = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(namespace, "svg");
   svg.setAttribute("class", className);
