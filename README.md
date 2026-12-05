@@ -32,6 +32,6 @@ npm run check
 
 ## Architecture contract
 
-See [Architecture Decisions](docs/architecture/overview.md) and [Class-based Page Architecture](docs/architecture/class-based-page-architecture.md).
+See [Architecture Decisions](docs/architecture/overview.md) and [Class-based Page Architecture](docs/architecture/class-based-contracts.md).
 
 The Login visual design is preserved during the architecture migration. Backend-specific authentication integration remains in the Demo Admin consumer application.
