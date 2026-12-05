@@ -1,5 +1,5 @@
 /**
- * Small class-based SPA router.
+ * Class-based SPA router.
  * Owns one active Page/Behaviour pair and their navigation lifetime.
  */
 export class Router {
@@ -14,10 +14,32 @@ export class Router {
     this.current = null;
     this.started = false;
     this.navigationVersion = 0;
+
     this.popStateHandler = () => {
       this.navigate(`${window.location.pathname}${window.location.search}${window.location.hash}`, {
         fromHistory: true,
       });
+    };
+
+    this.clickHandler = (event) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const anchor = event.target?.closest?.("a[href]");
+      if (!anchor || anchor.target || anchor.hasAttribute("download")) return;
+
+      let target;
+      try {
+        target = new URL(anchor.href, window.location.href);
+      } catch {
+        return;
+      }
+
+      if (target.origin !== window.location.origin) return;
+      if (!this.resolve(target)) return;
+
+      event.preventDefault();
+      this.navigate(target.href);
     };
   }
 
@@ -40,7 +62,7 @@ export class Router {
       path: normalizedPath,
       page,
       behaviour,
-      meta,
+      meta: { ...meta },
       matcher: this.createMatcher(normalizedPath),
     });
 
@@ -51,7 +73,9 @@ export class Router {
     if (this.started) return this;
 
     window.addEventListener("popstate", this.popStateHandler);
+    this.root.addEventListener("click", this.clickHandler);
     this.started = true;
+
     this.navigate(`${window.location.pathname}${window.location.search}`, {
       replace: true,
       initial: true,
@@ -62,39 +86,34 @@ export class Router {
 
   async navigate(target, { replace = false, fromHistory = false, initial = false } = {}) {
     const version = ++this.navigationVersion;
-    const url = new URL(target, window.location.origin);
+    let url;
 
-    if (url.origin !== window.location.origin) {
-      throw new Error("Router only supports same-origin navigation.");
-    }
-
-    const match = this.resolve(url);
-
-    if (!match) {
-      this.handleError(new Error(`No route registered for "${url.pathname}".`));
+    try {
+      url = new URL(target, window.location.origin);
+      if (url.origin !== window.location.origin) {
+        throw new Error("Router only supports same-origin navigation.");
+      }
+    } catch (error) {
+      this.handleError(error);
       return false;
     }
 
-    if (match.route.meta.enabled === false) {
-      this.handleError(new Error(`Route "${match.route.path}" is disabled.`));
+    const match = this.resolve(url);
+    if (!match) {
+      this.handleError(new Error(`No route registered for "${url.pathname}".`));
       return false;
     }
 
     this.destroyCurrent();
 
     const controller = new AbortController();
-    const active = { page: null, behaviour: null, controller, route: null };
-    this.current = active;
     const routeContext = {
       path: match.route.path,
       url,
       params: match.params,
       query: Object.fromEntries(url.searchParams.entries()),
-      meta: match.route.meta,
+      meta: { ...match.route.meta },
     };
-
-    active.route = routeContext;
-
     const context = {
       root: this.root,
       components: this.components,
@@ -105,21 +124,18 @@ export class Router {
 
     let page = null;
     let behaviour = null;
+    let element = null;
 
     try {
       page = new match.route.page(context);
-      active.page = page;
-      const element = page.render();
-      const ElementClass = this.root.ownerDocument?.defaultView?.Element ?? globalThis.Element;
+      element = page.render();
 
-      if (!ElementClass || !(element instanceof ElementClass)) {
+      if (!element || element.nodeType !== 1) {
         throw new TypeError("Page.render() must return a DOM Element.");
       }
 
-      if (version !== this.navigationVersion || controller.signal.aborted) {
-        page.destroy?.();
-        if (this.current === active) this.current = null;
-        controller.abort();
+      if (version !== this.navigationVersion) {
+        this.cleanupInstances(behaviour, page, controller);
         return false;
       }
 
@@ -127,24 +143,16 @@ export class Router {
 
       if (match.route.behaviour) {
         behaviour = new match.route.behaviour(page, context);
-        active.behaviour = behaviour;
         const mountResult = behaviour.mount?.();
-
-        if (mountResult && typeof mountResult.then === "function") {
-          await mountResult;
-        }
+        if (mountResult && typeof mountResult.then === "function") await mountResult;
       }
 
-      if (version !== this.navigationVersion || controller.signal.aborted) {
-        behaviour?.destroy?.();
-        page.destroy?.();
-        if (this.current === active) this.current = null;
-        controller.abort();
+      if (version !== this.navigationVersion) {
+        this.cleanupInstances(behaviour, page, controller);
         return false;
       }
 
-      active.page = page;
-      active.behaviour = behaviour;
+      this.current = { page, behaviour, controller, route: routeContext };
 
       if (!fromHistory) {
         const method = replace || initial ? "replaceState" : "pushState";
@@ -153,18 +161,7 @@ export class Router {
 
       return true;
     } catch (error) {
-      controller.abort();
-      if (this.current === active) this.current = null;
-      try {
-        behaviour?.destroy?.();
-      } catch (cleanupError) {
-        this.handleError(cleanupError);
-      }
-      try {
-        page?.destroy?.();
-      } catch (cleanupError) {
-        this.handleError(cleanupError);
-      }
+      this.cleanupInstances(behaviour, page, controller);
       if (version === this.navigationVersion) this.root.replaceChildren();
       this.handleError(error);
       return false;
@@ -172,14 +169,19 @@ export class Router {
   }
 
   resolve(url) {
+    const pathname = url instanceof URL ? url.pathname : String(url);
     for (const route of this.routes) {
-      const match = route.matcher.regex.exec(url.pathname);
+      const match = route.matcher.regex.exec(pathname);
       if (!match) continue;
 
       const params = {};
-      route.matcher.keys.forEach((key, index) => {
-        params[key] = decodeURIComponent(match[index + 1]);
-      });
+      try {
+        route.matcher.keys.forEach((key, index) => {
+          params[key] = decodeURIComponent(match[index + 1]);
+        });
+      } catch {
+        return null;
+      }
 
       return { route, params };
     }
@@ -192,8 +194,7 @@ export class Router {
       throw new TypeError("Route path must be an absolute path beginning with /.");
     }
 
-    if (path.length > 1) return path.replace(/\/+$/, "");
-    return path;
+    return path.length > 1 ? path.replace(/\/+$/, "") : path;
   }
 
   createMatcher(path) {
@@ -202,36 +203,51 @@ export class Router {
       .split("/")
       .map((segment) => {
         if (segment.startsWith(":")) {
-          keys.push(segment.slice(1));
+          const key = segment.slice(1);
+          if (!key || keys.includes(key)) {
+            throw new TypeError(`Invalid route parameter in "${path}".`);
+          }
+          keys.push(key);
           return "([^/]+)";
         }
         return segment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       })
       .join("/");
 
-    return {
-      keys,
-      regex: new RegExp(`^${escaped}/?$`),
-    };
+    return { keys, regex: new RegExp(`^${escaped}/?$`) };
+  }
+
+  cleanupInstances(behaviour, page, controller) {
+    controller?.abort();
+
+    try {
+      behaviour?.destroy?.();
+    } catch (error) {
+      this.handleError(error);
+    }
+
+    try {
+      page?.destroy?.();
+    } catch (error) {
+      this.handleError(error);
+    }
   }
 
   destroyCurrent() {
     if (!this.current) return;
 
-    const { behaviour, page, controller } = this.current;
-    controller.abort();
-
-    try {
-      behaviour?.destroy?.();
-    } finally {
-      page?.destroy?.();
-      this.current = null;
-    }
+    const current = this.current;
+    this.current = null;
+    this.cleanupInstances(current.behaviour, current.page, current.controller);
   }
 
   handleError(error) {
     if (typeof this.onError === "function") {
-      this.onError(error);
+      try {
+        this.onError(error);
+      } catch (handlerError) {
+        console.error("[Universal Admin UI Router error handler]", handlerError);
+      }
       return;
     }
 
@@ -241,6 +257,7 @@ export class Router {
   stop() {
     if (this.started) {
       window.removeEventListener("popstate", this.popStateHandler);
+      this.root.removeEventListener("click", this.clickHandler);
       this.started = false;
     }
 
