@@ -3,33 +3,36 @@
  * Dependency-free calendar input. Date values are stored as local YYYY-MM-DD.
  */
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const pad = (value) => String(value).padStart(2, "0");
-const toISO = (date) => `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
-
-function parseISO(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return null;
-  const [year, month, day] = value.split("-").map(Number);
-  const date = new Date(year, month - 1, day);
-  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : null;
-}
-
-function formatDate(date, format) {
-  const values = { Y: date.getFullYear(), m: pad(date.getMonth()+1), d: pad(date.getDate()), n: date.getMonth()+1, j: date.getDate() };
-  return String(format || "Y-m-d").replace(/[Ymdnj]/g, (token) => values[token]);
-}
-
-function parseDisplay(value, format) {
-  if (!value) return null;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return parseISO(value);
-  const tokens = String(format || "Y-m-d").match(/[Ymdnj]/g) || [];
-  const parts = value.match(/\d+/g) || [];
-  if (tokens.length !== parts.length) return null;
-  const values = {};
-  tokens.forEach((token, index) => { values[token] = Number(parts[index]); });
-  return parseISO(`${values.Y || new Date().getFullYear()}-${pad(values.m || values.n || 1)}-${pad(values.d || values.j || 1)}`);
-}
-
 export default class DatePicker {
+  static pad(value) { return String(value).padStart(2, "0"); }
+
+  static toISO(date) {
+    return `${date.getFullYear()}-${this.pad(date.getMonth() + 1)}-${this.pad(date.getDate())}`;
+  }
+
+  static parseISO(value) {
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value || "")) return null;
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : null;
+  }
+
+  static formatDate(date, format) {
+    const values = { Y: date.getFullYear(), m: this.pad(date.getMonth() + 1), d: this.pad(date.getDate()), n: date.getMonth() + 1, j: date.getDate() };
+    return String(format || "Y-m-d").replace(/[Ymdnj]/g, (token) => values[token]);
+  }
+
+  static parseDisplay(value, format) {
+    if (!value) return null;
+    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return this.DatePicker.parseISO(value);
+    const tokens = String(format || "Y-m-d").match(/[Ymdnj]/g) || [];
+    const parts = value.match(/\\d+/g) || [];
+    if (tokens.length !== parts.length) return null;
+    const values = {};
+    tokens.forEach((token, index) => { values[token] = Number(parts[index]); });
+    return this.DatePicker.parseISO(`${values.Y || new Date().getFullYear()}-${this.pad(values.m || values.n || 1)}-${this.pad(values.d || values.j || 1)}`);
+  }
+
   constructor(root) {
     this.root = typeof root === "string" ? document.querySelector(root) : root;
     if (!this.root) throw new Error("DatePicker: a valid root element is required.");
@@ -43,12 +46,12 @@ export default class DatePicker {
     }
 
     this.abort = new AbortController();
-    this.min = parseISO(this.root.dataset.min || "");
-    this.max = parseISO(this.root.dataset.max || "");
+    this.min = DatePicker.parseISO(this.root.dataset.min || "");
+    this.max = DatePicker.parseISO(this.root.dataset.max || "");
     try { this.disabledDates = JSON.parse(this.root.dataset.disabledDates || "[]"); }
     catch { this.disabledDates = []; }
     this.format = this.root.dataset.displayFormat || "Y-m-d";
-    this.selected = parseDisplay(this.input.value, this.format);
+    this.selected = DatePicker.parseDisplay(this.input.value, this.format);
     this.view = this.selected ? new Date(this.selected.getFullYear(), this.selected.getMonth(), 1) : new Date();
     this.today = new Date();
     this.today.setHours(0, 0, 0, 0);
@@ -87,7 +90,7 @@ export default class DatePicker {
   }
 
   isDisabled(date) {
-    const iso = toISO(date);
+    const iso = DatePicker.toISO(date);
     return (this.min && date < this.min) || (this.max && date > this.max) || this.disabledDates.includes(iso);
   }
 
@@ -115,7 +118,7 @@ export default class DatePicker {
     }
     const dayButton = target.closest("[data-date]");
     if (dayButton && !dayButton.disabled) {
-      const date = parseISO(dayButton.dataset.date);
+      const date = DatePicker.parseISO(dayButton.dataset.date);
       if (date) {
         this.view = new Date(date.getFullYear(), date.getMonth(), 1);
         this.setDate(date);
@@ -147,11 +150,11 @@ export default class DatePicker {
       button.type = "button";
       button.className = "rai-date-picker__day";
       button.textContent = String(date.getDate());
-      button.dataset.date = toISO(date);
+      button.dataset.date = DatePicker.toISO(date);
       button.setAttribute("aria-label", date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }));
       if (date.getMonth() !== this.view.getMonth()) button.classList.add("is-outside");
-      if (toISO(date) === toISO(this.today)) button.classList.add("is-today");
-      if (this.selected && toISO(date) === toISO(this.selected)) {
+      if (DatePicker.toISO(date) === DatePicker.toISO(this.today)) button.classList.add("is-today");
+      if (this.selected && DatePicker.toISO(date) === DatePicker.toISO(this.selected)) {
         button.classList.add("is-selected");
         button.setAttribute("aria-pressed", "true");
       }
@@ -175,14 +178,14 @@ export default class DatePicker {
 
   setDate(date) {
     this.selected = date ? new Date(date.getFullYear(), date.getMonth(), date.getDate()) : null;
-    this.input.value = this.selected ? formatDate(this.selected, this.format) : "";
-    this.input.dataset.isoValue = this.selected ? toISO(this.selected) : "";
+    this.input.value = this.selected ? DatePicker.formatDate(this.selected, this.format) : "";
+    this.input.dataset.isoValue = this.selected ? DatePicker.toISO(this.selected) : "";
     this.input.dispatchEvent(new Event("change", { bubbles: true }));
     this.input.dispatchEvent(new Event("input", { bubbles: true }));
     this.render();
     this.close();
   }
 
-  getValue() { return this.selected ? toISO(this.selected) : ""; }
+  getValue() { return this.selected ? DatePicker.toISO(this.selected) : ""; }
   destroy() { this.abort.abort(); this.close(); }
 }
