@@ -11,8 +11,6 @@ import "@universal-admin-ui/core/styles/otp-dialog.css";
 import "@universal-admin-ui/core/styles/auth/login.css";
 import "@universal-admin-ui/core/styles/auth/auth-pages.css";
 import "./styles/app.css";
-import "@universal-admin-ui/core/styles/auth/login.css";
-import "@universal-admin-ui/core/styles/auth/auth-pages.css";
 import "./styles/components-playground.css";
 
 import { AdminUI, UIButton, UICard, UITextInput, UIStatCard } from "@universal-admin-ui/core";
