@@ -10,7 +10,7 @@ static el(tag, className, text) {
 
 static componentCards = [];
 
-static renderPinInputCard() {
+static renderPinInputCard(owner) {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "pin-input";
   const header = this.el("div", "playground-card__header");
@@ -69,7 +69,7 @@ static renderPinInputCard() {
   const note = this.el("p", "playground-card__note", "Demo केवल local input को test करता है। PIN कहीं submit या store नहीं होता।");
   card.append(note);
 
-  const instance = new PinInput(pinRoot, { masked: true });
+  const instance = owner.own(new PinInput(pinRoot, { masked: true }));
   clear.addEventListener("click", () => {
     instance.clear();
     output.textContent = "PIN status: खाली";
@@ -88,7 +88,7 @@ static renderPinInputCard() {
   return card;
 }
 
-static renderDatePickerCard() {
+static renderDatePickerCard(owner) {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "date-picker";
   const header = this.el("div", "playground-card__header");
@@ -183,7 +183,7 @@ static renderDatePickerCard() {
 
   card.append(this.el("p", "playground-card__note", "Demo limits: 01/12/2026 से 31/12/2027। 25/12/2026 को disabled रखा गया है। Date local browser पर ही रहती है।"));
 
-  const instance = new DatePicker(picker);
+  const instance = owner.own(new DatePicker(picker));
   input.addEventListener("change", () => {
     output.textContent = instance.getValue()
       ? `Selected date: ${input.value} (ISO: ${instance.getValue()})`
@@ -398,7 +398,7 @@ static createOtpDialogMarkup() {
   return modal;
 }
 
-static renderOtpManagerCard() {
+static renderOtpManagerCard(owner) {
   const card = this.el("section", "playground-card playground-card--live");
   card.id = "otp-manager";
   const header = this.el("div", "playground-card__header");
@@ -429,7 +429,7 @@ static renderOtpManagerCard() {
   // Create OtpManager lazily on the first click, when its modal element exists.
   let manager = null;
   open.addEventListener("click", () => {
-    manager ??= new OtpManager({ modalId: "admin-ui-otp-modal", otpLength: 6, timer: 10 });
+    manager ??= owner.own(new OtpManager({ modalId: "admin-ui-otp-modal", otpLength: 6, timer: 10 }));
     manager.open({
       mobile: "+91 98765 43210",
       timer: 10,
@@ -477,7 +477,7 @@ static renderPendingCard(component) {
 }
 
 /** Render the shared Core component test bench inside the Demo Admin app. */
-static renderPage(root) {
+static renderPage(root, owner) {
   if (!root) throw new TypeError("A root element is required.");
 
   document.body.className = "playground-body";
@@ -504,7 +504,7 @@ static renderPage(root) {
   }
 
   const grid = this.el("div", "playground-grid");
-  grid.append(this.renderPinInputCard(), this.renderDatePickerCard(), this.renderStatusDialogCard(), this.renderOtpManagerCard());
+  grid.append(this.renderPinInputCard(owner), this.renderDatePickerCard(owner), this.renderStatusDialogCard(), this.renderOtpManagerCard(owner));
   for (const component of this.componentCards) grid.append(this.renderPendingCard(component));
 
   const footer = this.el("footer", "playground-footer");
@@ -520,12 +520,18 @@ static renderPage(root) {
     this.context = context;
     this.root = null;
     this.element = null;
+    this.instances = [];
+  }
+
+  own(instance) {
+    this.instances.push(instance);
+    return instance;
   }
 
   render() {
     if (this.element) return this.element;
     const detachedRoot = document.createElement("div");
-    ComponentsPlaygroundPage.renderPage(detachedRoot);
+    ComponentsPlaygroundPage.renderPage(detachedRoot, this);
     this.element = detachedRoot.firstElementChild;
     if (!this.element) throw new Error("Components Playground did not return a Page Element.");
     this.root = detachedRoot;
@@ -538,6 +544,9 @@ static renderPage(root) {
   }
 
   destroy() {
+    for (const instance of this.instances) instance.destroy?.();
+    this.instances = [];
+    StatusDialog.destroy();
     this.element?.remove();
     this.element = null;
     this.root = null;
