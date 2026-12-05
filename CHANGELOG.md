@@ -17,6 +17,7 @@ All notable project changes will be documented here.
 - Added the approved Architecture Decisions reference under docs/architecture.
 - Added the Core `AdminUI` facade, class-based Component Registry and SPA Router.
 - Added per-instance EventScope and component lifecycle ownership.
+- Moved reusable Login, Register and Forgot Password UI Pages plus their styles into Core; Demo Admin now consumes them through Core's public exports.
 - Added reusable Button, Card, Text Input and Statistics Card components.
 - Added separate Dashboard Page and Dashboard Behaviour classes using Bootstrap's responsive grid.
 - Registered Demo Admin pages through the Core Router while preserving the existing Login presentation.
