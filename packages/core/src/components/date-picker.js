@@ -24,13 +24,13 @@ export default class DatePicker {
 
   static parseDisplay(value, format) {
     if (!value) return null;
-    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return this.DatePicker.parseISO(value);
+    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return this.parseISO(value);
     const tokens = String(format || "Y-m-d").match(/[Ymdnj]/g) || [];
     const parts = value.match(/\\d+/g) || [];
     if (tokens.length !== parts.length) return null;
     const values = {};
     tokens.forEach((token, index) => { values[token] = Number(parts[index]); });
-    return this.DatePicker.parseISO(`${values.Y || new Date().getFullYear()}-${this.pad(values.m || values.n || 1)}-${this.pad(values.d || values.j || 1)}`);
+    return this.parseISO(`${values.Y || new Date().getFullYear()}-${this.pad(values.m || values.n || 1)}-${this.pad(values.d || values.j || 1)}`);
   }
 
   constructor(root) {
