@@ -40,22 +40,4 @@ export { UIStatCard } from "./components/stat-card.js";
 export { EventScope } from "./events/event-scope.js";
 export { Router } from "./router/router.js";
 
-export { AdminUI } from "./admin-ui.js";
-export { ComponentRegistry } from "./components/component-registry.js";
-export { UIComponent } from "./components/ui-component.js";
-export { UIButton } from "./components/button.js";
-export { UICard } from "./components/card.js";
-export { UITextInput } from "./components/text-input.js";
-export { UIStatCard } from "./components/stat-card.js";
-export { EventScope } from "./events/event-scope.js";
-export { Router } from "./router/router.js";
 
-export { AdminUI } from "./admin-ui.js";
-export { ComponentRegistry } from "./components/component-registry.js";
-export { UIComponent } from "./components/ui-component.js";
-export { UIButton } from "./components/button.js";
-export { UICard } from "./components/card.js";
-export { UITextInput } from "./components/text-input.js";
-export { UIStatCard } from "./components/stat-card.js";
-export { EventScope } from "./events/event-scope.js";
-export { Router } from "./router/router.js";
