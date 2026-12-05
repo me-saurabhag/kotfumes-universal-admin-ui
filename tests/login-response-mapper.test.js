@@ -3,7 +3,7 @@ import { AuthResponseMapper } from "../apps/demo-admin/src/services/auth/auth.ma
 
 describe("Demo Admin login response mapper", () => {
   it("maps a successful host backend response", () => {
-    const result = AuthResponseMapper.mapLoginResponse({
+    const result = AuthResponseMapper.mapper.mapLoginResponse({
       httpStatus: 200,
       response: {
         status: "success",
@@ -21,7 +21,7 @@ describe("Demo Admin login response mapper", () => {
   });
 
   it("maps an OTP challenge response", () => {
-    const result = AuthResponseMapper.mapLoginResponse({
+    const result = AuthResponseMapper.mapper.mapLoginResponse({
       httpStatus: 200,
       response: {
         status: "otp_required",
@@ -39,7 +39,7 @@ describe("Demo Admin login response mapper", () => {
   });
 
   it("maps HTTP errors without requiring a backend error schema", () => {
-    const result = AuthResponseMapper.mapLoginResponse({
+    const result = AuthResponseMapper.mapper.mapLoginResponse({
       httpStatus: 401,
       response: { message: "Invalid credentials" },
     });
@@ -52,7 +52,7 @@ describe("Demo Admin login response mapper", () => {
   });
 
   it("does not silently accept an unknown successful response shape", () => {
-    const result = AuthResponseMapper.mapLoginResponse({
+    const result = AuthResponseMapper.mapper.mapLoginResponse({
       httpStatus: 200,
       response: { unexpected: true },
     });
