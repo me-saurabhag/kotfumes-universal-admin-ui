@@ -3,7 +3,7 @@
 
 **Document purpose:** इस फाइल में अब तक चर्चा करके तय किए गए Architecture Decisions दर्ज हैं। इसे आगे की Architecture Design और Implementation के लिए Reference के रूप में इस्तेमाल किया जाएगा।
 
-**स्थिति:** चर्चा में सहमति प्राप्त निर्णयों का रिकॉर्ड। यह पूरे Framework की अंतिम Technical Specification नहीं है; जिन API signatures और implementation details पर अभी चर्चा नहीं हुई है, वे आगे अलग से तय होंगे।
+**स्थिति:** इस दस्तावेज़ में चर्चा के आधार पर स्वीकृत Architecture Decisions और Finalized Public Contracts दर्ज हैं। Backend-specific Integration और अन्य स्पष्ट रूप से लंबित विषय अलग Design चरण में तय होंगे।
 
 ---
 
