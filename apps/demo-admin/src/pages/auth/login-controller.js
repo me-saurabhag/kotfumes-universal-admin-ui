@@ -2,6 +2,7 @@
  * LoginController coordinates the Login Page with the Host Application.
  * It does not call fetch/apiClient and does not inspect backend response fields.
  */
+export class LoginController {
   static showFeedback(element, message, type = "danger") {
   if (!element) return;
   element.className = `alert alert-${type} mt-2`;
@@ -37,7 +38,6 @@
   });
 }
 
-export class LoginController {
 
   constructor(page, { authService, ...options } = {}) {
     if (!page) throw new TypeError("A rendered Login Page is required.");
