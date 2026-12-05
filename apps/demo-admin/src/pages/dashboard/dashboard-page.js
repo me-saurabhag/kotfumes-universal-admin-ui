@@ -1,4 +1,3 @@
-import { UIStatCard } from "@universal-admin-ui/core";
 
 /** Example consumer Page using Core components and Bootstrap's native grid. */
 export class DashboardPage {
@@ -37,7 +36,7 @@ export class DashboardPage {
       column.id = `dashboard-stat-${statistic.id}-column`;
       column.className = "col-12 col-sm-6 col-lg-3";
 
-      const component = new UIStatCard({
+      const component = this.context.components.create("stat-card", {
         id: `dashboard-stat-${statistic.id}`,
         label: statistic.label,
         value: statistic.value,
